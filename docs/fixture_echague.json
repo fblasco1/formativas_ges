@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "febamba_ges",
-  "generated_at": "2026-11-29T00:35:32-03:00",
+  "generated_at": "2026-11-29T16:04:18-03:00",
   "club": "PEDRO ECHAGUE",
   "partidos": [
     {
@@ -7515,7 +7515,7 @@
       "rival": "HARRODS",
       "localia": "Visitante",
       "direccion": "",
-      "resultado": "",
+      "resultado": "44-52",
       "espacio": null
     },
     {
@@ -7528,7 +7528,7 @@
       "rival": "ARGENTINOS JUNIORS",
       "localia": "Local",
       "direccion": "Portela 836, CABA (CP 1406)",
-      "resultado": "",
+      "resultado": "21-42",
       "espacio": null
     },
     {
@@ -7541,7 +7541,7 @@
       "rival": "HARRODS",
       "localia": "Visitante",
       "direccion": "",
-      "resultado": "",
+      "resultado": "22-53",
       "espacio": null
     },
     {
