@@ -91,6 +91,12 @@
         },
         {
           "clave": "UNIVERSIDAD DE BUENOS AIRES",
+          "region_2027": "NORTE",
+          "nivel_2027": 6,
+          "status": "DESCIENDE"
+        },
+        {
+          "clave": "ALL BOYS NEGRO",
           "region_2027": "CENTRO",
           "nivel_2027": 6,
           "status": "DESCIENDE"
@@ -158,7 +164,8 @@
         "ITALIANO DE JOSE PAZ C": "NORTE",
         "SAN MIGUEL BLANCO": "NORTE",
         "PORTENO ATLETICO CLUB B BLANCO": "NORTE",
-        "UNIVERSIDAD DE BUENOS AIRES": "CENTRO",
+        "UNIVERSIDAD DE BUENOS AIRES": "NORTE",
+        "ALL BOYS NEGRO": "CENTRO",
         "VELEZ SARSFIELD AZUL B": "CENTRO",
         "JOSE HERNANDEZ B": "CENTRO",
         "GEVP A BLANCO": "CENTRO",
@@ -2889,7 +2896,7 @@
           "region": "NORTE",
           "status": "DESCIENDE",
           "nivel_2027": 6,
-          "detalle": "Desciende a Nivel 6 (venía de NIVEL_2) · pos regional 29 · cupo 8/región (demote forzado)"
+          "detalle": "Desciende a Nivel 6 (venía de NIVEL_2) · pos regional 29 · cupo 8/región (demote forzado) · reequilibrio región → CENTRO · reequilibrio región → NORTE"
         },
         {
           "equipo": "UNIVERSIDAD DE BUENOS AIRES",
@@ -2902,10 +2909,10 @@
           "ganados": 20,
           "nivel_2026": "NIVEL_2",
           "zona_2026": "NORTE",
-          "region": "CENTRO",
+          "region": "NORTE",
           "status": "DESCIENDE",
           "nivel_2027": 6,
-          "detalle": "Desciende a Nivel 6 (venía de NIVEL_2) · pos regional 28 · cupo 8/región (demote forzado) · región 2027 NORTE→CENTRO (ajuste)"
+          "detalle": "Desciende a Nivel 6 (venía de NIVEL_2) · pos regional 28 · cupo 8/región (demote forzado)"
         },
         {
           "equipo": "NUEVA CHICAGO",
@@ -2934,10 +2941,10 @@
           "ganados": 5,
           "nivel_2026": "NIVEL_3",
           "zona_2026": "CENTRO",
-          "region": "NORTE",
+          "region": "CENTRO",
           "status": "DESCIENDE",
           "nivel_2027": 6,
-          "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 24 · reequilibrio región → NORTE"
+          "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 24"
         },
         {
           "equipo": "ALL BOYS SAAVEDRA",
@@ -4505,14 +4512,14 @@
       "nivel_2027": 6,
       "nivel_2026": "NIVEL_2",
       "region": "NORTE",
-      "detalle": "Desciende a Nivel 6 (venía de NIVEL_2) · pos regional 29 · cupo 8/región (demote forzado)"
+      "detalle": "Desciende a Nivel 6 (venía de NIVEL_2) · pos regional 29 · cupo 8/región (demote forzado) · reequilibrio región → CENTRO · reequilibrio región → NORTE"
     },
     "UNIVERSIDAD DE BUENOS AIRES": {
       "status": "DESCIENDE",
       "nivel_2027": 6,
       "nivel_2026": "NIVEL_2",
-      "region": "CENTRO",
-      "detalle": "Desciende a Nivel 6 (venía de NIVEL_2) · pos regional 28 · cupo 8/región (demote forzado) · región 2027 NORTE→CENTRO (ajuste)"
+      "region": "NORTE",
+      "detalle": "Desciende a Nivel 6 (venía de NIVEL_2) · pos regional 28 · cupo 8/región (demote forzado)"
     },
     "NUEVA CHICAGO": {
       "status": "DESCIENDE",
@@ -4525,8 +4532,8 @@
       "status": "DESCIENDE",
       "nivel_2027": 6,
       "nivel_2026": "NIVEL_3",
-      "region": "NORTE",
-      "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 24 · reequilibrio región → NORTE"
+      "region": "CENTRO",
+      "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 24"
     },
     "ALL BOYS SAAVEDRA": {
       "status": "DESCIENDE",
