@@ -103,7 +103,8 @@ NIVEL_OVERRIDES_2027: Dict[str, int] = {
     clave_equipo("HARRODS GATH Y CHAVES"): 3,
     clave_equipo("VICTORIA NEGRO"): 3,
     clave_equipo("DEFENSORES DE SANTOS LUGARES"): 3,
-    clave_equipo("CENTRO ESPANOL"): 4,
+    clave_equipo("CENTRO ESPANOL"): 5,
+    clave_equipo("ESTUDIANTIL PORTENO B"): 4,
     clave_equipo("PASO DEL REY"): 5,
     # GES N1 2026: techo de descenso N4 (no empujar más abajo por cupo).
     clave_equipo("YUPANQUI"): 4,

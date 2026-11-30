@@ -180,7 +180,8 @@
         "HARRODS GATH Y CHAVES": 3,
         "VICTORIA NEGRO": 3,
         "DEFENSORES DE SANTOS LUGARES": 3,
-        "CENTRO ESPANOL": 4,
+        "CENTRO ESPANOL": 5,
+        "ESTUDIANTIL PORTENO B": 4,
         "PASO DEL REY": 5,
         "YUPANQUI": 4,
         "ALL BOYS BLANCO": 4
@@ -2229,20 +2230,20 @@
           "detalle": "Asciende a Nivel 3 (venía de NIVEL_3) · pos regional 2 · nivel 2027 forzado (ajuste) 3→4"
         },
         {
-          "equipo": "CENTRO ESPANOL",
-          "clave": "CENTRO ESPANOL",
-          "pos_2026": 11,
-          "puntos": 91,
-          "pts_general": 77,
-          "pts_presentacion": 14,
+          "equipo": "ESTUDIANTIL PORTENO B",
+          "clave": "ESTUDIANTIL PORTENO B",
+          "pos_2026": 8,
+          "puntos": 92,
+          "pts_general": 92,
+          "pts_presentacion": 0,
           "pj_general": 56,
-          "ganados": 22,
+          "ganados": 37,
           "nivel_2026": "NIVEL_2",
           "zona_2026": "OESTE",
           "region": "OESTE",
           "status": "ASCIENDE",
           "nivel_2027": 4,
-          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 11 · tope descenso (ideal N4) · nivel 2027 forzado (ajuste) 5→4"
+          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 8 · tope descenso (ideal N4) · nivel 2027 forzado (ajuste) 5→4"
         },
         {
           "equipo": "LAS HERAS",
@@ -2604,6 +2605,22 @@
           "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 12 · tope descenso (ideal N4)"
         },
         {
+          "equipo": "CENTRO ESPANOL",
+          "clave": "CENTRO ESPANOL",
+          "pos_2026": 11,
+          "puntos": 91,
+          "pts_general": 77,
+          "pts_presentacion": 14,
+          "pj_general": 56,
+          "ganados": 22,
+          "nivel_2026": "NIVEL_2",
+          "zona_2026": "OESTE",
+          "region": "OESTE",
+          "status": "DESCIENDE",
+          "nivel_2027": 5,
+          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 11 · tope descenso (ideal N4)"
+        },
+        {
           "equipo": "SPORTIVO HAEDO",
           "clave": "SPORTIVO HAEDO",
           "pos_2026": 10,
@@ -2634,22 +2651,6 @@
           "status": "DESCIENDE",
           "nivel_2027": 5,
           "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 9 · tope descenso (ideal N4)"
-        },
-        {
-          "equipo": "ESTUDIANTIL PORTENO B",
-          "clave": "ESTUDIANTIL PORTENO B",
-          "pos_2026": 8,
-          "puntos": 92,
-          "pts_general": 92,
-          "pts_presentacion": 0,
-          "pj_general": 56,
-          "ganados": 37,
-          "nivel_2026": "NIVEL_2",
-          "zona_2026": "OESTE",
-          "region": "OESTE",
-          "status": "DESCIENDE",
-          "nivel_2027": 5,
-          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 8 · tope descenso (ideal N4)"
         },
         {
           "equipo": "PASO DEL REY",
@@ -4227,12 +4228,12 @@
       "region": "CENTRO",
       "detalle": "Asciende a Nivel 3 (venía de NIVEL_3) · pos regional 2 · nivel 2027 forzado (ajuste) 3→4"
     },
-    "CENTRO ESPANOL": {
+    "ESTUDIANTIL PORTENO B": {
       "status": "ASCIENDE",
       "nivel_2027": 4,
       "nivel_2026": "NIVEL_2",
       "region": "OESTE",
-      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 11 · tope descenso (ideal N4) · nivel 2027 forzado (ajuste) 5→4"
+      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 8 · tope descenso (ideal N4) · nivel 2027 forzado (ajuste) 5→4"
     },
     "LAS HERAS": {
       "status": "MANTIENE",
@@ -4388,6 +4389,13 @@
       "region": "OESTE",
       "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 12 · tope descenso (ideal N4)"
     },
+    "CENTRO ESPANOL": {
+      "status": "DESCIENDE",
+      "nivel_2027": 5,
+      "nivel_2026": "NIVEL_2",
+      "region": "OESTE",
+      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 11 · tope descenso (ideal N4)"
+    },
     "SPORTIVO HAEDO": {
       "status": "DESCIENDE",
       "nivel_2027": 5,
@@ -4401,13 +4409,6 @@
       "nivel_2026": "NIVEL_2",
       "region": "OESTE",
       "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 9 · tope descenso (ideal N4)"
-    },
-    "ESTUDIANTIL PORTENO B": {
-      "status": "DESCIENDE",
-      "nivel_2027": 5,
-      "nivel_2026": "NIVEL_2",
-      "region": "OESTE",
-      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 8 · tope descenso (ideal N4)"
     },
     "PASO DEL REY": {
       "status": "ASCIENDE",
