@@ -104,6 +104,15 @@ NIVEL_OVERRIDES_2027: Dict[str, int] = {
     clave_equipo("DEFENSORES DE SANTOS LUGARES"): 3,
     clave_equipo("CENTRO ESPANOL"): 4,
     clave_equipo("PASO DEL REY"): 5,
+    # GES N1 2026: techo de descenso N4 (no empujar más abajo por cupo).
+    clave_equipo("YUPANQUI"): 4,
+    clave_equipo("ALL BOYS BLANCO"): 4,
+}
+
+# Piso de nivel 2027 por origen 2026 (salvo override explícito).
+# GES Nivel 3 → no asciende por encima de N5 (equiv.); deja N3/N4 a GES N1/N2.
+CAP_MIN_NIVEL_POR_ORIGEN: Dict[str, int] = {
+    "NIVEL_3": 5,
 }
 
 # Bandas de permanencia / descenso en tabla regional N4 (pos 1-indexed).
@@ -272,39 +281,66 @@ def _status_vs_equiv(nivel_2026: str, nivel_2027: int) -> str:
     return "MANTIENE"
 
 
+def _mover_equipo_nivel(
+    niveles: Dict[int, List[dict]],
+    by_clave: Dict[str, Tuple[int, dict]],
+    ck: str,
+    dest: int,
+    motivo: str,
+) -> None:
+    if ck not in by_clave:
+        return
+    cur, e = by_clave[ck]
+    if cur == dest:
+        return
+    niveles[cur] = [x for x in niveles[cur] if x.get("clave") != ck]
+    prev = cur
+    e["nivel_2027"] = dest
+    if dest < prev:
+        e["status"] = "ASCIENDE"
+    elif dest > prev:
+        e["status"] = "DESCIENDE"
+    else:
+        e["status"] = _status_vs_equiv(e.get("nivel_2026") or "", dest)
+    extra = f" · {motivo} {prev}→{dest}"
+    det = e.get("detalle") or ""
+    if extra.strip() not in det:
+        e["detalle"] = det + extra
+    niveles.setdefault(dest, []).append(e)
+    by_clave[ck] = (dest, e)
+
+
 def _aplicar_nivel_overrides(niveles: Dict[int, List[dict]]) -> Dict[int, List[dict]]:
-    """Mueve equipos a su nivel forzado (NIVEL_OVERRIDES_2027)."""
-    if not NIVEL_OVERRIDES_2027:
-        return niveles
+    """Mueve equipos a su nivel forzado (NIVEL_OVERRIDES_2027 + caps por origen)."""
     by_clave: Dict[str, Tuple[int, dict]] = {}
     for n, eqs in niveles.items():
         for e in eqs:
             ck = e.get("clave") or clave_equipo(e.get("equipo") or "")
             e["clave"] = ck
             by_clave[ck] = (n, e)
+
     for ck, dest in NIVEL_OVERRIDES_2027.items():
-        if ck not in by_clave:
+        _mover_equipo_nivel(
+            niveles, by_clave, ck, dest, "nivel 2027 forzado (ajuste)"
+        )
+
+    # Caps por origen: p.ej. GES N3 2026 no queda por encima de N5,
+    # salvo override explícito.
+    fixed = set(NIVEL_OVERRIDES_2027.keys())
+    for ck, (cur, e) in list(by_clave.items()):
+        if ck in fixed:
             continue
-        cur, e = by_clave[ck]
-        if cur == dest:
-            # Igual fuerza región override ya aplicado después; solo anota.
+        origen = e.get("nivel_2026") or ""
+        piso = CAP_MIN_NIVEL_POR_ORIGEN.get(origen)
+        if piso is None or cur >= piso:
             continue
-        niveles[cur] = [x for x in niveles[cur] if x.get("clave") != ck]
-        prev = cur
-        e["nivel_2027"] = dest
-        # Status según el movimiento 2027 (no solo equivalencia 2026).
-        if dest < prev:
-            e["status"] = "ASCIENDE"
-        elif dest > prev:
-            e["status"] = "DESCIENDE"
-        else:
-            e["status"] = _status_vs_equiv(e.get("nivel_2026") or "", dest)
-        extra = f" · nivel 2027 forzado {prev}→{dest} (ajuste)"
-        det = e.get("detalle") or ""
-        if extra.strip() not in det:
-            e["detalle"] = det + extra
-        niveles.setdefault(dest, []).append(e)
-        by_clave[ck] = (dest, e)
+        _mover_equipo_nivel(
+            niveles,
+            by_clave,
+            ck,
+            piso,
+            f"tope origen {origen} (ajuste)",
+        )
     return niveles
 
 
@@ -319,11 +355,20 @@ def _reequilibrar_cupos_n3_a_n6(niveles: Dict[int, List[dict]]) -> Dict[int, Lis
     def _reg_count(n: int, reg: str) -> int:
         return sum(1 for e in niveles.get(n, []) if e.get("region") == reg)
 
-    def _cands(n: int, reg: str, *, worst_first: bool) -> List[dict]:
+    def _puede_ir_a(e: dict, dst: int) -> bool:
+        origen = e.get("nivel_2026") or ""
+        piso = CAP_MIN_NIVEL_POR_ORIGEN.get(origen)
+        if piso is not None and dst < piso:
+            return False
+        return True
+
+    def _cands(n: int, reg: str, *, worst_first: bool, dst: Optional[int] = None) -> List[dict]:
         xs = [
             e
             for e in niveles.get(n, [])
-            if e.get("region") == reg and (e.get("clave") or "") not in fixed
+            if e.get("region") == reg
+            and (e.get("clave") or "") not in fixed
+            and (dst is None or _puede_ir_a(e, dst))
         ]
         xs.sort(
             key=lambda e: (
@@ -351,7 +396,7 @@ def _reequilibrar_cupos_n3_a_n6(niveles: Dict[int, List[dict]]) -> Dict[int, Lis
             # Demotes: exceso en N3–N5 hacia el nivel inferior.
             for n_src, n_dst in ((3, 4), (4, 5), (5, 6)):
                 while _reg_count(n_src, reg) > CUPO_REGIONAL:
-                    cands = _cands(n_src, reg, worst_first=True)
+                    cands = _cands(n_src, reg, worst_first=True, dst=n_dst)
                     if not cands:
                         break
                     _move(
@@ -364,7 +409,7 @@ def _reequilibrar_cupos_n3_a_n6(niveles: Dict[int, List[dict]]) -> Dict[int, Lis
             # Promotes: faltante en N3–N5 desde el nivel inferior.
             for n_dst, n_src in ((3, 4), (4, 5), (5, 6)):
                 while _reg_count(n_dst, reg) < CUPO_REGIONAL:
-                    cands = _cands(n_src, reg, worst_first=False)
+                    cands = _cands(n_src, reg, worst_first=False, dst=n_dst)
                     if not cands:
                         break
                     _move(
@@ -817,7 +862,9 @@ def calcular(data: dict) -> dict:
 
     # 3) Cerrar cupos 8/región moviendo entre N3–N6 de la misma región.
     niveles = _reequilibrar_cupos_n3_a_n6(niveles)
-    # Reaplicar región fija (por si un promote/demote tocó overrides).
+    # Reaplicar overrides/caps y región (por si el cupo movió a alguien fijo).
+    niveles = _aplicar_nivel_overrides(niveles)
+    niveles = _reequilibrar_cupos_n3_a_n6(niveles)
     for n in (3, 4, 5):
         niveles[n] = _aplicar_overrides_y_reequilibrar_nivel(
             niveles[n], cupo=CUPO_REGIONAL, strict=True
