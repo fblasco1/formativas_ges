@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "febamba_ges",
-  "generated_at": "2026-11-30T01:02:43-03:00",
+  "generated_at": "2026-11-30T20:59:19-03:00",
   "club": "PEDRO ECHAGUE",
   "partidos": [
     {
@@ -7555,6 +7555,19 @@
       "localia": "Visitante",
       "direccion": "Av Centenario 1947, 1643",
       "resultado": "56-76",
+      "espacio": null
+    },
+    {
+      "source": "febamba_ges",
+      "external_id": "tOQmG-7jS83buU2fVffEcA",
+      "fecha": "2026-12-02",
+      "hora": "21:30",
+      "tira": "B",
+      "categoria": "SUP",
+      "rival": "CIRCULO URQUIZA",
+      "localia": "Local",
+      "direccion": "Portela 836, CABA (CP 1406)",
+      "resultado": "",
       "espacio": null
     },
     {
