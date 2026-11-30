@@ -1,7 +1,7 @@
 {
   "meta": {
     "fecha_calculo": "2026-11-30",
-    "fecha_standings": "24/11/2026",
+    "fecha_standings": "30/11/2026",
     "total_equipos": 193,
     "fuente_standings": "docs/formativas_2026_tabla_posiciones.html",
     "nota_u21": "U21 = LIGA PROXIMO MASCULINO (GES 5075): suma a la tabla general junto con U13/U15/U17. Presentación a la general: solo U11 (U9 informativa).",
@@ -32,8 +32,8 @@
         {
           "clave": "FERROCARRIL OESTE NARANJA",
           "region_2027": "CENTRO",
-          "nivel_2027": 5,
-          "status": "MANTIENE"
+          "nivel_2027": 6,
+          "status": "DESCIENDE"
         },
         {
           "clave": "EL TALAR",
@@ -50,8 +50,8 @@
         {
           "clave": "17 DE AGOSTO",
           "region_2027": "NORTE",
-          "nivel_2027": 5,
-          "status": "DESCIENDE"
+          "nivel_2027": 4,
+          "status": "MANTIENE"
         },
         {
           "clave": "COMUNICACIONES B NEGRO",
@@ -80,8 +80,8 @@
         {
           "clave": "SAN MIGUEL BLANCO",
           "region_2027": "NORTE",
-          "nivel_2027": 6,
-          "status": "DESCIENDE"
+          "nivel_2027": 5,
+          "status": "MANTIENE"
         },
         {
           "clave": "PORTENO ATLETICO CLUB B BLANCO",
@@ -129,11 +129,11 @@
           "clave": "VICTORIA NEGRO",
           "region_2027": "NORTE",
           "nivel_2027": 3,
-          "status": "MANTIENE"
+          "status": "ASCIENDE"
         }
       ],
-      "clampados_tope_descenso": 25,
-      "demotes_reequilibrio": 38,
+      "clampados_tope_descenso": 26,
+      "demotes_reequilibrio": 39,
       "demotes_forzados_cupo": 4
     },
     "reglas": {
@@ -1146,11 +1146,11 @@
           "equipo": "EL TALAR",
           "clave": "EL TALAR",
           "pos_2026": 1,
-          "puntos": 123,
-          "pts_general": 108,
-          "pts_presentacion": 15,
-          "pj_general": 66,
-          "ganados": 43,
+          "puntos": 133,
+          "pts_general": 117,
+          "pts_presentacion": 16,
+          "pj_general": 70,
+          "ganados": 47,
           "nivel_2026": "NIVEL_1",
           "zona_2026": "NORTE 1",
           "region": "CENTRO",
@@ -1159,14 +1159,14 @@
           "detalle": "Asciende a Interconferencia B / Nivel 2 · región 2027 NORTE→CENTRO (ajuste)"
         },
         {
-          "equipo": "U.V.V.A UNION VECINAL VILLA ADELINA",
-          "clave": "UVVA UNION VECINAL VILLA ADELINA",
+          "equipo": "SAN FERNANDO AZUL",
+          "clave": "SAN FERNANDO AZUL",
           "pos_2026": 2,
-          "puntos": 121,
-          "pts_general": 106,
-          "pts_presentacion": 15,
-          "pj_general": 67,
-          "ganados": 40,
+          "puntos": 128,
+          "pts_general": 123,
+          "pts_presentacion": 5,
+          "pj_general": 71,
+          "ganados": 52,
           "nivel_2026": "NIVEL_1",
           "zona_2026": "NORTE 1",
           "region": "NORTE",
@@ -1178,11 +1178,11 @@
           "equipo": "GEBA",
           "clave": "GEBA",
           "pos_2026": 1,
-          "puntos": 132,
-          "pts_general": 118,
-          "pts_presentacion": 14,
-          "pj_general": 60,
-          "ganados": 58,
+          "puntos": 141,
+          "pts_general": 126,
+          "pts_presentacion": 15,
+          "pj_general": 64,
+          "ganados": 62,
           "nivel_2026": "NIVEL_1",
           "zona_2026": "CENTRO 1",
           "region": "CENTRO",
@@ -1194,11 +1194,11 @@
           "equipo": "DEPORTIVO CROVARA A",
           "clave": "DEPORTIVO CROVARA A",
           "pos_2026": 2,
-          "puntos": 116,
-          "pts_general": 101,
-          "pts_presentacion": 15,
-          "pj_general": 60,
-          "ganados": 41,
+          "puntos": 124,
+          "pts_general": 108,
+          "pts_presentacion": 16,
+          "pj_general": 64,
+          "ganados": 44,
           "nivel_2026": "NIVEL_1",
           "zona_2026": "CENTRO 1",
           "region": "CENTRO",
@@ -1210,11 +1210,11 @@
           "equipo": "BERNAL",
           "clave": "BERNAL",
           "pos_2026": 1,
-          "puntos": 141,
-          "pts_general": 124,
-          "pts_presentacion": 17,
-          "pj_general": 68,
-          "ganados": 56,
+          "puntos": 150,
+          "pts_general": 132,
+          "pts_presentacion": 18,
+          "pj_general": 72,
+          "ganados": 60,
           "nivel_2026": "NIVEL_1",
           "zona_2026": "SUR 1",
           "region": "SUR",
@@ -1226,11 +1226,11 @@
           "equipo": "RACING CLUB",
           "clave": "RACING CLUB",
           "pos_2026": 2,
-          "puntos": 127,
-          "pts_general": 117,
-          "pts_presentacion": 10,
-          "pj_general": 67,
-          "ganados": 50,
+          "puntos": 135,
+          "pts_general": 124,
+          "pts_presentacion": 11,
+          "pj_general": 71,
+          "ganados": 53,
           "nivel_2026": "NIVEL_1",
           "zona_2026": "SUR 1",
           "region": "SUR",
@@ -1255,14 +1255,14 @@
           "detalle": "Asciende a Interconferencia B / Nivel 2"
         },
         {
-          "equipo": "A.F.A.L.P. A",
-          "clave": "AFALP A",
+          "equipo": "CLUB CEPA",
+          "clave": "CLUB CEPA",
           "pos_2026": 2,
-          "puntos": 101,
-          "pts_general": 89,
-          "pts_presentacion": 12,
+          "puntos": 108,
+          "pts_general": 97,
+          "pts_presentacion": 11,
           "pj_general": 56,
-          "ganados": 35,
+          "ganados": 41,
           "nivel_2026": "NIVEL_1",
           "zona_2026": "OESTE 1",
           "region": "OESTE",
@@ -1278,14 +1278,14 @@
       "n_equipos": 32,
       "equipos": [
         {
-          "equipo": "SAN FERNANDO AZUL",
-          "clave": "SAN FERNANDO AZUL",
+          "equipo": "U.V.V.A UNION VECINAL VILLA ADELINA",
+          "clave": "UVVA UNION VECINAL VILLA ADELINA",
           "pos_2026": 3,
-          "puntos": 119,
-          "pts_general": 115,
-          "pts_presentacion": 4,
-          "pj_general": 67,
-          "ganados": 49,
+          "puntos": 128,
+          "pts_general": 112,
+          "pts_presentacion": 16,
+          "pj_general": 71,
+          "ganados": 42,
           "nivel_2026": "NIVEL_1",
           "zona_2026": "NORTE 1",
           "region": "NORTE",
@@ -1294,14 +1294,14 @@
           "detalle": "Permanece en Nivel 3 (cupo mínimo GES N1 → N3, NORTE)"
         },
         {
-          "equipo": "BANCO PROVINCIA",
-          "clave": "BANCO PROVINCIA",
+          "equipo": "UNION VECINAL DE MUNRO",
+          "clave": "UNION VECINAL DE MUNRO",
           "pos_2026": 4,
-          "puntos": 111,
-          "pts_general": 95,
+          "puntos": 119,
+          "pts_general": 103,
           "pts_presentacion": 16,
-          "pj_general": 66,
-          "ganados": 29,
+          "pj_general": 71,
+          "ganados": 32,
           "nivel_2026": "NIVEL_1",
           "zona_2026": "NORTE 1",
           "region": "NORTE",
@@ -1313,11 +1313,11 @@
           "equipo": "COPELLO",
           "clave": "COPELLO",
           "pos_2026": 3,
-          "puntos": 110,
-          "pts_general": 95,
-          "pts_presentacion": 15,
-          "pj_general": 60,
-          "ganados": 35,
+          "puntos": 118,
+          "pts_general": 102,
+          "pts_presentacion": 16,
+          "pj_general": 64,
+          "ganados": 38,
           "nivel_2026": "NIVEL_1",
           "zona_2026": "CENTRO 1",
           "region": "CENTRO",
@@ -1329,11 +1329,11 @@
           "equipo": "PINOCHO BLANCO",
           "clave": "PINOCHO BLANCO",
           "pos_2026": 4,
-          "puntos": 109,
-          "pts_general": 95,
-          "pts_presentacion": 14,
-          "pj_general": 60,
-          "ganados": 35,
+          "puntos": 116,
+          "pts_general": 101,
+          "pts_presentacion": 15,
+          "pj_general": 64,
+          "ganados": 37,
           "nivel_2026": "NIVEL_1",
           "zona_2026": "CENTRO 1",
           "region": "CENTRO",
@@ -1342,30 +1342,14 @@
           "detalle": "Permanece en Nivel 3 (cupo mínimo GES N1 → N3, CENTRO)"
         },
         {
-          "equipo": "UNION VILLEGAS",
-          "clave": "UNION VILLEGAS",
-          "pos_2026": 3,
-          "puntos": 125,
-          "pts_general": 108,
-          "pts_presentacion": 17,
-          "pj_general": 68,
-          "ganados": 40,
-          "nivel_2026": "NIVEL_1",
-          "zona_2026": "SUR 1",
-          "region": "SUR",
-          "status": "MANTIENE",
-          "nivel_2027": 3,
-          "detalle": "Permanece en Nivel 3 (cupo mínimo GES N1 → N3, SUR)"
-        },
-        {
           "equipo": "BERAZATEGUI",
           "clave": "BERAZATEGUI",
-          "pos_2026": 4,
-          "puntos": 124,
-          "pts_general": 107,
-          "pts_presentacion": 17,
-          "pj_general": 67,
-          "ganados": 41,
+          "pos_2026": 3,
+          "puntos": 133,
+          "pts_general": 115,
+          "pts_presentacion": 18,
+          "pj_general": 71,
+          "ganados": 45,
           "nivel_2026": "NIVEL_1",
           "zona_2026": "SUR 1",
           "region": "SUR",
@@ -1374,13 +1358,29 @@
           "detalle": "Permanece en Nivel 3 (cupo mínimo GES N1 → N3, SUR)"
         },
         {
-          "equipo": "CLUB CEPA",
-          "clave": "CLUB CEPA",
+          "equipo": "C.S.D.Y C. MORENO",
+          "clave": "CSDY MORENO C",
+          "pos_2026": 4,
+          "puntos": 132,
+          "pts_general": 114,
+          "pts_presentacion": 18,
+          "pj_general": 70,
+          "ganados": 44,
+          "nivel_2026": "NIVEL_1",
+          "zona_2026": "SUR 1",
+          "region": "SUR",
+          "status": "MANTIENE",
+          "nivel_2027": 3,
+          "detalle": "Permanece en Nivel 3 (cupo mínimo GES N1 → N3, SUR)"
+        },
+        {
+          "equipo": "CEDEM",
+          "clave": "CEDEM",
           "pos_2026": 3,
-          "puntos": 100,
-          "pts_general": 90,
-          "pts_presentacion": 10,
-          "pj_general": 52,
+          "puntos": 107,
+          "pts_general": 94,
+          "pts_presentacion": 13,
+          "pj_general": 56,
           "ganados": 38,
           "nivel_2026": "NIVEL_1",
           "zona_2026": "OESTE 1",
@@ -1390,14 +1390,14 @@
           "detalle": "Permanece en Nivel 3 (cupo mínimo GES N1 → N3, OESTE)"
         },
         {
-          "equipo": "CEDEM",
-          "clave": "CEDEM",
+          "equipo": "A.F.A.L.P. A",
+          "clave": "AFALP A",
           "pos_2026": 4,
-          "puntos": 98,
-          "pts_general": 86,
+          "puntos": 101,
+          "pts_general": 89,
           "pts_presentacion": 12,
-          "pj_general": 52,
-          "ganados": 34,
+          "pj_general": 56,
+          "ganados": 35,
           "nivel_2026": "NIVEL_1",
           "zona_2026": "OESTE 1",
           "region": "OESTE",
@@ -1422,6 +1422,22 @@
           "detalle": "Asciende a Nivel 3 (venía de NIVEL_2) · pos regional 1"
         },
         {
+          "equipo": "BANCO PROVINCIA",
+          "clave": "BANCO PROVINCIA",
+          "pos_2026": 5,
+          "puntos": 119,
+          "pts_general": 102,
+          "pts_presentacion": 17,
+          "pj_general": 71,
+          "ganados": 31,
+          "nivel_2026": "NIVEL_1",
+          "zona_2026": "NORTE 1",
+          "region": "NORTE",
+          "status": "MANTIENE",
+          "nivel_2027": 3,
+          "detalle": "Permanece en Nivel 3 · pos regional 2"
+        },
+        {
           "equipo": "NAUTICO BUCHARDO A",
           "clave": "NAUTICO BUCHARDO A",
           "pos_2026": 2,
@@ -1435,33 +1451,17 @@
           "region": "NORTE",
           "status": "ASCIENDE",
           "nivel_2027": 3,
-          "detalle": "Asciende a Nivel 3 (venía de NIVEL_2) · pos regional 2"
-        },
-        {
-          "equipo": "UNION VECINAL DE MUNRO",
-          "clave": "UNION VECINAL DE MUNRO",
-          "pos_2026": 5,
-          "puntos": 108,
-          "pts_general": 93,
-          "pts_presentacion": 15,
-          "pj_general": 65,
-          "ganados": 28,
-          "nivel_2026": "NIVEL_1",
-          "zona_2026": "NORTE 1",
-          "region": "NORTE",
-          "status": "MANTIENE",
-          "nivel_2027": 3,
-          "detalle": "Permanece en Nivel 3 · pos regional 3"
+          "detalle": "Asciende a Nivel 3 (venía de NIVEL_2) · pos regional 3"
         },
         {
           "equipo": "HARRODS GATH Y CHAVES",
           "clave": "HARRODS GATH Y CHAVES",
           "pos_2026": 6,
-          "puntos": 108,
-          "pts_general": 93,
-          "pts_presentacion": 15,
-          "pj_general": 66,
-          "ganados": 27,
+          "puntos": 115,
+          "pts_general": 99,
+          "pts_presentacion": 16,
+          "pj_general": 70,
+          "ganados": 29,
           "nivel_2026": "NIVEL_1",
           "zona_2026": "NORTE 1",
           "region": "CENTRO",
@@ -1470,20 +1470,20 @@
           "detalle": "Permanece en Nivel 3 · pos regional 4 · región 2027 NORTE→CENTRO (ajuste)"
         },
         {
-          "equipo": "VICTORIA NEGRO",
-          "clave": "VICTORIA NEGRO",
+          "equipo": "SPORTIVO VILLA BALLESTER",
+          "clave": "SPORTIVO VILLA BALLESTER",
           "pos_2026": 7,
-          "puntos": 103,
-          "pts_general": 93,
-          "pts_presentacion": 10,
-          "pj_general": 66,
-          "ganados": 28,
+          "puntos": 113,
+          "pts_general": 96,
+          "pts_presentacion": 17,
+          "pj_general": 71,
+          "ganados": 25,
           "nivel_2026": "NIVEL_1",
           "zona_2026": "NORTE 1",
-          "region": "NORTE",
+          "region": "CENTRO",
           "status": "MANTIENE",
           "nivel_2027": 3,
-          "detalle": "Permanece en Nivel 3 · pos regional 5"
+          "detalle": "Permanece en Nivel 3 · pos regional 5 · reequilibrio región → CENTRO"
         },
         {
           "equipo": "BELLA VISTA",
@@ -1515,7 +1515,7 @@
           "region": "CENTRO",
           "status": "DESCIENDE",
           "nivel_2027": 3,
-          "detalle": "Desciende a Nivel 3 (venía de INTERCONFERENCIA_B) · pos regional 14 · tope descenso (ideal N4)"
+          "detalle": "Desciende a Nivel 3 (venía de INTERCONFERENCIA_B) · pos regional 16 · tope descenso (ideal N5)"
         },
         {
           "equipo": "FERROCARRIL OESTE BLANCA",
@@ -1531,7 +1531,7 @@
           "region": "CENTRO",
           "status": "DESCIENDE",
           "nivel_2027": 3,
-          "detalle": "Desciende a Nivel 3 (venía de INTERCONFERENCIA_B) · pos regional 21 · tope descenso (ideal N5)"
+          "detalle": "Desciende a Nivel 3 (venía de INTERCONFERENCIA_B) · pos regional 23 · tope descenso (ideal N6)"
         },
         {
           "equipo": "ARMENIA",
@@ -1547,17 +1547,17 @@
           "region": "CENTRO",
           "status": "DESCIENDE",
           "nivel_2027": 3,
-          "detalle": "Desciende a Nivel 3 (venía de INTERCONFERENCIA_B) · pos regional 26 · tope descenso (ideal N6)"
+          "detalle": "Desciende a Nivel 3 (venía de INTERCONFERENCIA_B) · pos regional 27 · tope descenso (ideal N6)"
         },
         {
-          "equipo": "LOS ANDES",
-          "clave": "LOS ANDES",
+          "equipo": "UNION VILLEGAS",
+          "clave": "UNION VILLEGAS",
           "pos_2026": 5,
-          "puntos": 114,
-          "pts_general": 97,
-          "pts_presentacion": 17,
-          "pj_general": 68,
-          "ganados": 29,
+          "puntos": 132,
+          "pts_general": 114,
+          "pts_presentacion": 18,
+          "pj_general": 72,
+          "ganados": 42,
           "nivel_2026": "NIVEL_1",
           "zona_2026": "SUR 1",
           "region": "SUR",
@@ -1566,20 +1566,52 @@
           "detalle": "Permanece en Nivel 3 · pos regional 1"
         },
         {
-          "equipo": "C.S.D.Y C. MORENO",
-          "clave": "CSDY MORENO C",
+          "equipo": "LOS ANDES",
+          "clave": "LOS ANDES",
           "pos_2026": 6,
-          "puntos": 113,
-          "pts_general": 97,
-          "pts_presentacion": 16,
-          "pj_general": 61,
-          "ganados": 36,
+          "puntos": 121,
+          "pts_general": 103,
+          "pts_presentacion": 18,
+          "pj_general": 72,
+          "ganados": 31,
           "nivel_2026": "NIVEL_1",
           "zona_2026": "SUR 1",
           "region": "SUR",
           "status": "MANTIENE",
           "nivel_2027": 3,
           "detalle": "Permanece en Nivel 3 · pos regional 2"
+        },
+        {
+          "equipo": "BOCA JUNIORS AMARILLO B",
+          "clave": "BOCA JUNIORS AMARILLO B",
+          "pos_2026": 7,
+          "puntos": 116,
+          "pts_general": 99,
+          "pts_presentacion": 17,
+          "pj_general": 69,
+          "ganados": 31,
+          "nivel_2026": "NIVEL_1",
+          "zona_2026": "SUR 1",
+          "region": "SUR",
+          "status": "MANTIENE",
+          "nivel_2027": 3,
+          "detalle": "Permanece en Nivel 3 · pos regional 3"
+        },
+        {
+          "equipo": "OLIMPO",
+          "clave": "OLIMPO",
+          "pos_2026": 8,
+          "puntos": 115,
+          "pts_general": 97,
+          "pts_presentacion": 18,
+          "pj_general": 72,
+          "ganados": 25,
+          "nivel_2026": "NIVEL_1",
+          "zona_2026": "SUR 1",
+          "region": "SUR",
+          "status": "MANTIENE",
+          "nivel_2027": 3,
+          "detalle": "Permanece en Nivel 3 · pos regional 4"
         },
         {
           "equipo": "VILLA ESPANA",
@@ -1595,23 +1627,7 @@
           "region": "SUR",
           "status": "ASCIENDE",
           "nivel_2027": 3,
-          "detalle": "Asciende a Nivel 3 (venía de NIVEL_2) · pos regional 3"
-        },
-        {
-          "equipo": "BOCA JUNIORS AMARILLO B",
-          "clave": "BOCA JUNIORS AMARILLO B",
-          "pos_2026": 7,
-          "puntos": 109,
-          "pts_general": 93,
-          "pts_presentacion": 16,
-          "pj_general": 64,
-          "ganados": 30,
-          "nivel_2026": "NIVEL_1",
-          "zona_2026": "SUR 1",
-          "region": "SUR",
-          "status": "MANTIENE",
-          "nivel_2027": 3,
-          "detalle": "Permanece en Nivel 3 · pos regional 4"
+          "detalle": "Asciende a Nivel 3 (venía de NIVEL_2) · pos regional 5"
         },
         {
           "equipo": "COOPERARIOS DE QUILMES",
@@ -1627,23 +1643,7 @@
           "region": "SUR",
           "status": "ASCIENDE",
           "nivel_2027": 3,
-          "detalle": "Asciende a Nivel 3 (venía de NIVEL_2) · pos regional 5"
-        },
-        {
-          "equipo": "OLIMPO",
-          "clave": "OLIMPO",
-          "pos_2026": 8,
-          "puntos": 108,
-          "pts_general": 91,
-          "pts_presentacion": 17,
-          "pj_general": 67,
-          "ganados": 24,
-          "nivel_2026": "NIVEL_1",
-          "zona_2026": "SUR 1",
-          "region": "SUR",
-          "status": "MANTIENE",
-          "nivel_2027": 3,
-          "detalle": "Permanece en Nivel 3 · pos regional 6"
+          "detalle": "Asciende a Nivel 3 (venía de NIVEL_2) · pos regional 6"
         },
         {
           "equipo": "VELEZ SARSFIELD AZUL - B",
@@ -1739,7 +1739,7 @@
           "region": "OESTE",
           "status": "DESCIENDE",
           "nivel_2027": 3,
-          "detalle": "Desciende a Nivel 3 (venía de INTERCONFERENCIA_B) · pos regional 28 · tope descenso (ideal N6)"
+          "detalle": "Desciende a Nivel 3 (venía de INTERCONFERENCIA_B) · pos regional 29 · tope descenso (ideal N6)"
         },
         {
           "equipo": "SAN ANDRES",
@@ -1758,6 +1758,22 @@
           "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 8 · tope descenso (ideal N4) · nivel 2027 forzado (ajuste) 5→3 · región 2027 CENTRO→NORTE (ajuste)"
         },
         {
+          "equipo": "VICTORIA NEGRO",
+          "clave": "VICTORIA NEGRO",
+          "pos_2026": 8,
+          "puntos": 108,
+          "pts_general": 97,
+          "pts_presentacion": 11,
+          "pj_general": 70,
+          "ganados": 28,
+          "nivel_2026": "NIVEL_1",
+          "zona_2026": "NORTE 1",
+          "region": "NORTE",
+          "status": "ASCIENDE",
+          "nivel_2027": 3,
+          "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 6 · tope descenso (ideal N3) · nivel 2027 forzado (ajuste) 4→3"
+        },
+        {
           "equipo": "DEFENSORES DE SANTOS LUGARES",
           "clave": "DEFENSORES DE SANTOS LUGARES",
           "pos_2026": 3,
@@ -1772,22 +1788,6 @@
           "status": "ASCIENDE",
           "nivel_2027": 3,
           "detalle": "Permanece en Nivel 4 · pos regional 3 · tope descenso (ideal N3) · nivel 2027 forzado (ajuste) 4→3"
-        },
-        {
-          "equipo": "ESTRELLA DE BOEDO",
-          "clave": "ESTRELLA DE BOEDO",
-          "pos_2026": 5,
-          "puntos": 106,
-          "pts_general": 92,
-          "pts_presentacion": 14,
-          "pj_general": 64,
-          "ganados": 30,
-          "nivel_2026": "NIVEL_1",
-          "zona_2026": "CENTRO 1",
-          "region": "CENTRO",
-          "status": "MANTIENE",
-          "nivel_2027": 3,
-          "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 9 · reequilibrio cupo CENTRO 4→3"
         }
       ]
     },
@@ -1800,17 +1800,33 @@
           "equipo": "ATLETICO PILAR",
           "clave": "ATLETICO PILAR",
           "pos_2026": 9,
-          "puntos": 101,
-          "pts_general": 97,
+          "puntos": 105,
+          "pts_general": 101,
           "pts_presentacion": 4,
-          "pj_general": 56,
-          "ganados": 45,
+          "pj_general": 59,
+          "ganados": 47,
           "nivel_2026": "NIVEL_1",
           "zona_2026": "NORTE 1",
           "region": "NORTE",
           "status": "DESCIENDE",
           "nivel_2027": 4,
           "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 7"
+        },
+        {
+          "equipo": "CAZA Y PESCA VERDE B",
+          "clave": "CAZA Y PESCA B VERDE",
+          "pos_2026": 10,
+          "puntos": 98,
+          "pts_general": 83,
+          "pts_presentacion": 15,
+          "pj_general": 70,
+          "ganados": 13,
+          "nivel_2026": "NIVEL_1",
+          "zona_2026": "NORTE 1",
+          "region": "NORTE",
+          "status": "DESCIENDE",
+          "nivel_2027": 4,
+          "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 8"
         },
         {
           "equipo": "COOP DE TORTUGUITAS",
@@ -1826,7 +1842,7 @@
           "region": "NORTE",
           "status": "MANTIENE",
           "nivel_2027": 4,
-          "detalle": "Permanece en Nivel 4 · pos regional 8"
+          "detalle": "Permanece en Nivel 4 · pos regional 9"
         },
         {
           "equipo": "INDEPENDIENTE DE ESCOBAR",
@@ -1842,7 +1858,7 @@
           "region": "NORTE",
           "status": "MANTIENE",
           "nivel_2027": 4,
-          "detalle": "Permanece en Nivel 4 · pos regional 9"
+          "detalle": "Permanece en Nivel 4 · pos regional 10"
         },
         {
           "equipo": "CIUDAD DE BUENOS AIRES B BLANCO",
@@ -1858,119 +1874,103 @@
           "region": "NORTE",
           "status": "MANTIENE",
           "nivel_2027": 4,
-          "detalle": "Permanece en Nivel 4 · pos regional 10"
+          "detalle": "Permanece en Nivel 4 · pos regional 11"
         },
         {
-          "equipo": "CAZA Y PESCA VERDE B",
-          "clave": "CAZA Y PESCA B VERDE",
-          "pos_2026": 10,
-          "puntos": 91,
-          "pts_general": 77,
+          "equipo": "ESTRELLA DE BOEDO",
+          "clave": "ESTRELLA DE BOEDO",
+          "pos_2026": 5,
+          "puntos": 104,
+          "pts_general": 90,
           "pts_presentacion": 14,
-          "pj_general": 65,
-          "ganados": 12,
-          "nivel_2026": "NIVEL_1",
-          "zona_2026": "NORTE 1",
-          "region": "NORTE",
-          "status": "DESCIENDE",
-          "nivel_2027": 4,
-          "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 11"
-        },
-        {
-          "equipo": "SPORTIVO VILLA BALLESTER",
-          "clave": "SPORTIVO VILLA BALLESTER",
-          "pos_2026": 8,
-          "puntos": 103,
-          "pts_general": 88,
-          "pts_presentacion": 15,
-          "pj_general": 66,
-          "ganados": 22,
-          "nivel_2026": "NIVEL_1",
-          "zona_2026": "NORTE 1",
-          "region": "NORTE",
-          "status": "DESCIENDE",
-          "nivel_2027": 4,
-          "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 6 · tope descenso (ideal N3)"
-        },
-        {
-          "equipo": "GEVP CELESTE B",
-          "clave": "GEVP B CELESTE",
-          "pos_2026": 6,
-          "puntos": 95,
-          "pts_general": 81,
-          "pts_presentacion": 14,
-          "pj_general": 59,
-          "ganados": 22,
+          "pj_general": 64,
+          "ganados": 29,
           "nivel_2026": "NIVEL_1",
           "zona_2026": "CENTRO 1",
           "region": "CENTRO",
           "status": "DESCIENDE",
           "nivel_2027": 4,
-          "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 13"
+          "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 10"
+        },
+        {
+          "equipo": "GEVP CELESTE B",
+          "clave": "GEVP B CELESTE",
+          "pos_2026": 6,
+          "puntos": 101,
+          "pts_general": 86,
+          "pts_presentacion": 15,
+          "pj_general": 63,
+          "ganados": 23,
+          "nivel_2026": "NIVEL_1",
+          "zona_2026": "CENTRO 1",
+          "region": "CENTRO",
+          "status": "DESCIENDE",
+          "nivel_2027": 4,
+          "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 12"
         },
         {
           "equipo": "ARQUITECTURA BLANCO B",
           "clave": "ARQUITECTURA B BLANCO",
           "pos_2026": 7,
-          "puntos": 90,
-          "pts_general": 79,
-          "pts_presentacion": 11,
-          "pj_general": 60,
+          "puntos": 95,
+          "pts_general": 83,
+          "pts_presentacion": 12,
+          "pj_general": 64,
           "ganados": 19,
           "nivel_2026": "NIVEL_1",
           "zona_2026": "CENTRO 1",
           "region": "CENTRO",
           "status": "DESCIENDE",
           "nivel_2027": 4,
-          "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 16 · tope descenso (ideal N5)"
+          "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 14"
         },
         {
           "equipo": "ALL BOYS BLANCO",
           "clave": "ALL BOYS BLANCO",
           "pos_2026": 8,
-          "puntos": 88,
-          "pts_general": 75,
-          "pts_presentacion": 13,
-          "pj_general": 60,
-          "ganados": 16,
+          "puntos": 95,
+          "pts_general": 81,
+          "pts_presentacion": 14,
+          "pj_general": 64,
+          "ganados": 18,
           "nivel_2026": "NIVEL_1",
           "zona_2026": "CENTRO 1",
           "region": "CENTRO",
           "status": "DESCIENDE",
           "nivel_2027": 4,
-          "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 19 · tope descenso (ideal N5)"
+          "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 15 · tope descenso (ideal N5)"
         },
         {
           "equipo": "YUPANQUI",
           "clave": "YUPANQUI",
           "pos_2026": 9,
-          "puntos": 81,
-          "pts_general": 74,
-          "pts_presentacion": 7,
-          "pj_general": 59,
-          "ganados": 15,
+          "puntos": 88,
+          "pts_general": 80,
+          "pts_presentacion": 8,
+          "pj_general": 63,
+          "ganados": 17,
           "nivel_2026": "NIVEL_1",
           "zona_2026": "CENTRO 1",
           "region": "CENTRO",
           "status": "DESCIENDE",
           "nivel_2027": 4,
-          "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 25 · tope descenso (ideal N6)"
+          "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 21 · tope descenso (ideal N5)"
         },
         {
           "equipo": "JUVENCIA",
           "clave": "JUVENCIA",
-          "pos_2026": 7,
-          "puntos": 71,
-          "pts_general": 63,
-          "pts_presentacion": 8,
-          "pj_general": 48,
-          "ganados": 15,
+          "pos_2026": 6,
+          "puntos": 80,
+          "pts_general": 70,
+          "pts_presentacion": 10,
+          "pj_general": 53,
+          "ganados": 17,
           "nivel_2026": "NIVEL_1",
           "zona_2026": "OESTE 1",
           "region": "CENTRO",
           "status": "DESCIENDE",
           "nivel_2027": 4,
-          "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 27 · tope descenso (ideal N6)"
+          "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 26 · tope descenso (ideal N6)"
         },
         {
           "equipo": "LANUS B",
@@ -1989,6 +1989,22 @@
           "detalle": "Permanece en Nivel 4 · pos regional 7"
         },
         {
+          "equipo": "COUNTRY BANFIELD A",
+          "clave": "COUNTRY BANFIELD A",
+          "pos_2026": 9,
+          "puntos": 107,
+          "pts_general": 89,
+          "pts_presentacion": 18,
+          "pj_general": 72,
+          "ganados": 19,
+          "nivel_2026": "NIVEL_1",
+          "zona_2026": "SUR 1",
+          "region": "SUR",
+          "status": "DESCIENDE",
+          "nivel_2027": 4,
+          "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 8"
+        },
+        {
           "equipo": "DEFENSORES DE GLEW",
           "clave": "DEFENSORES DE GLEW",
           "pos_2026": 4,
@@ -2002,7 +2018,7 @@
           "region": "SUR",
           "status": "MANTIENE",
           "nivel_2027": 4,
-          "detalle": "Permanece en Nivel 4 · pos regional 8"
+          "detalle": "Permanece en Nivel 4 · pos regional 9"
         },
         {
           "equipo": "JUVENTUD UNIDA",
@@ -2018,7 +2034,7 @@
           "region": "SUR",
           "status": "MANTIENE",
           "nivel_2027": 4,
-          "detalle": "Permanece en Nivel 4 · pos regional 9"
+          "detalle": "Permanece en Nivel 4 · pos regional 10"
         },
         {
           "equipo": "GUILLON BASQUET",
@@ -2034,7 +2050,7 @@
           "region": "SUR",
           "status": "MANTIENE",
           "nivel_2027": 4,
-          "detalle": "Permanece en Nivel 4 · pos regional 11"
+          "detalle": "Permanece en Nivel 4 · pos regional 12"
         },
         {
           "equipo": "SOCIAL LANUS",
@@ -2050,39 +2066,23 @@
           "region": "SUR",
           "status": "MANTIENE",
           "nivel_2027": 4,
-          "detalle": "Permanece en Nivel 4 · pos regional 12"
-        },
-        {
-          "equipo": "COUNTRY BANFIELD A",
-          "clave": "COUNTRY BANFIELD A",
-          "pos_2026": 9,
-          "puntos": 102,
-          "pts_general": 85,
-          "pts_presentacion": 17,
-          "pj_general": 68,
-          "ganados": 19,
-          "nivel_2026": "NIVEL_1",
-          "zona_2026": "SUR 1",
-          "region": "SUR",
-          "status": "DESCIENDE",
-          "nivel_2027": 4,
-          "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 13"
+          "detalle": "Permanece en Nivel 4 · pos regional 13"
         },
         {
           "equipo": "EZEIZA",
           "clave": "EZEIZA",
           "pos_2026": 10,
-          "puntos": 84,
-          "pts_general": 69,
-          "pts_presentacion": 15,
-          "pj_general": 64,
+          "puntos": 93,
+          "pts_general": 76,
+          "pts_presentacion": 17,
+          "pj_general": 71,
           "ganados": 6,
           "nivel_2026": "NIVEL_1",
           "zona_2026": "SUR 1",
           "region": "SUR",
           "status": "DESCIENDE",
           "nivel_2027": 4,
-          "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 26 · tope descenso (ideal N6)"
+          "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 19 · tope descenso (ideal N5)"
         },
         {
           "equipo": "SITAS ROJO",
@@ -2104,22 +2104,22 @@
           "equipo": "INSTITUCION SARMIENTO BLANCO B",
           "clave": "INSTITUCION SARMIENTO B BLANCO",
           "pos_2026": 5,
-          "puntos": 85,
-          "pts_general": 78,
+          "puntos": 83,
+          "pts_general": 76,
           "pts_presentacion": 7,
           "pj_general": 56,
-          "ganados": 22,
+          "ganados": 21,
           "nivel_2026": "NIVEL_1",
           "zona_2026": "OESTE 1",
           "region": "OESTE",
           "status": "DESCIENDE",
           "nivel_2027": 4,
-          "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 13"
+          "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 14"
         },
         {
           "equipo": "ALEM",
           "clave": "ALEM",
-          "pos_2026": 6,
+          "pos_2026": 7,
           "puntos": 75,
           "pts_general": 69,
           "pts_presentacion": 6,
@@ -2136,17 +2136,17 @@
           "equipo": "EL PORVENIR JOSE C. PAZ",
           "clave": "EL PORVENIR JOSE PAZ C",
           "pos_2026": 8,
-          "puntos": 59,
-          "pts_general": 51,
-          "pts_presentacion": 8,
-          "pj_general": 48,
-          "ganados": 5,
+          "puntos": 67,
+          "pts_general": 57,
+          "pts_presentacion": 10,
+          "pj_general": 53,
+          "ganados": 6,
           "nivel_2026": "NIVEL_1",
           "zona_2026": "OESTE 1",
           "region": "OESTE",
           "status": "DESCIENDE",
           "nivel_2027": 4,
-          "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 30 · tope descenso (ideal N6)"
+          "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 26 · tope descenso (ideal N6)"
         },
         {
           "equipo": "MORON BLANCO B",
@@ -2200,11 +2200,11 @@
           "equipo": "CLUB ATLETICO HURACAN DE PARQUE PATRICIOS",
           "clave": "CLUB ATLETICO HURACAN DE PARQUE PATRICIOS",
           "pos_2026": 3,
-          "puntos": 134,
-          "pts_general": 119,
-          "pts_presentacion": 15,
-          "pj_general": 69,
-          "ganados": 53,
+          "puntos": 139,
+          "pts_general": 123,
+          "pts_presentacion": 16,
+          "pj_general": 71,
+          "ganados": 55,
           "nivel_2026": "NIVEL_3",
           "zona_2026": "CENTRO",
           "region": "CENTRO",
@@ -2215,18 +2215,18 @@
         {
           "equipo": "CIRCULO URQUIZA",
           "clave": "CIRCULO URQUIZA",
-          "pos_2026": 1,
-          "puntos": 138,
-          "pts_general": 121,
+          "pos_2026": 2,
+          "puntos": 141,
+          "pts_general": 124,
           "pts_presentacion": 17,
-          "pj_general": 69,
-          "ganados": 52,
+          "pj_general": 71,
+          "ganados": 53,
           "nivel_2026": "NIVEL_3",
           "zona_2026": "CENTRO",
           "region": "CENTRO",
           "status": "DESCIENDE",
           "nivel_2027": 4,
-          "detalle": "Asciende a Nivel 3 (venía de NIVEL_3) · pos regional 1 · nivel 2027 forzado (ajuste) 3→4"
+          "detalle": "Asciende a Nivel 3 (venía de NIVEL_3) · pos regional 2 · nivel 2027 forzado (ajuste) 3→4"
         },
         {
           "equipo": "CENTRO ESPANOL",
@@ -2277,20 +2277,20 @@
           "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 16 · reequilibrio cupo NORTE 5→4"
         },
         {
-          "equipo": "ITALIANO B",
-          "clave": "ITALIANO B",
-          "pos_2026": 2,
-          "puntos": 101,
-          "pts_general": 88,
-          "pts_presentacion": 13,
-          "pj_general": 56,
-          "ganados": 34,
+          "equipo": "17 DE AGOSTO",
+          "clave": "17 DE AGOSTO",
+          "pos_2026": 8,
+          "puntos": 82,
+          "pts_general": 74,
+          "pts_presentacion": 8,
+          "pj_general": 46,
+          "ganados": 28,
           "nivel_2026": "NIVEL_2",
-          "zona_2026": "CENTRO",
-          "region": "CENTRO",
+          "zona_2026": "NORTE",
+          "region": "NORTE",
           "status": "MANTIENE",
           "nivel_2027": 4,
-          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 11 · tope descenso (ideal N4) · reequilibrio cupo CENTRO 5→4"
+          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 18 · reequilibrio cupo NORTE 5→4"
         },
         {
           "equipo": "PAMPERO",
@@ -2316,22 +2316,6 @@
       "n_equipos": 32,
       "equipos": [
         {
-          "equipo": "17 DE AGOSTO",
-          "clave": "17 DE AGOSTO",
-          "pos_2026": 8,
-          "puntos": 82,
-          "pts_general": 74,
-          "pts_presentacion": 8,
-          "pj_general": 46,
-          "ganados": 28,
-          "nivel_2026": "NIVEL_2",
-          "zona_2026": "NORTE",
-          "region": "NORTE",
-          "status": "DESCIENDE",
-          "nivel_2027": 5,
-          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 18"
-        },
-        {
           "equipo": "PLATENSE B",
           "clave": "PLATENSE B",
           "pos_2026": 9,
@@ -2345,7 +2329,7 @@
           "region": "NORTE",
           "status": "DESCIENDE",
           "nivel_2027": 5,
-          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 20"
+          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 19"
         },
         {
           "equipo": "SAN FERNANDO BLANCO",
@@ -2393,7 +2377,7 @@
           "region": "CENTRO",
           "status": "DESCIENDE",
           "nivel_2027": 5,
-          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 15"
+          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 17"
         },
         {
           "equipo": "IMPERIO NEGRO B",
@@ -2409,7 +2393,7 @@
           "region": "CENTRO",
           "status": "DESCIENDE",
           "nivel_2027": 5,
-          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 17"
+          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 19"
         },
         {
           "equipo": "PEDRO ECHAGUE AMARILLO",
@@ -2425,7 +2409,7 @@
           "region": "CENTRO",
           "status": "DESCIENDE",
           "nivel_2027": 5,
-          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 18"
+          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 20"
         },
         {
           "equipo": "ARGENTINOS JUNIORS",
@@ -2441,7 +2425,23 @@
           "region": "CENTRO",
           "status": "DESCIENDE",
           "nivel_2027": 5,
-          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 12 · tope descenso (ideal N4)"
+          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 13 · tope descenso (ideal N4)"
+        },
+        {
+          "equipo": "ITALIANO B",
+          "clave": "ITALIANO B",
+          "pos_2026": 2,
+          "puntos": 101,
+          "pts_general": 88,
+          "pts_presentacion": 13,
+          "pj_general": 56,
+          "ganados": 34,
+          "nivel_2026": "NIVEL_2",
+          "zona_2026": "CENTRO",
+          "region": "CENTRO",
+          "status": "DESCIENDE",
+          "nivel_2027": 5,
+          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 11 · tope descenso (ideal N4)"
         },
         {
           "equipo": "GIMNASIA Y ESGRIMA DE LOMAS DE ZAMORA B",
@@ -2489,7 +2489,7 @@
           "region": "SUR",
           "status": "DESCIENDE",
           "nivel_2027": 5,
-          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 19"
+          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 21"
         },
         {
           "equipo": "LUZ Y ARTE",
@@ -2505,7 +2505,7 @@
           "region": "SUR",
           "status": "DESCIENDE",
           "nivel_2027": 5,
-          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 20"
+          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 22"
         },
         {
           "equipo": "TAMBEROS UNIDOS",
@@ -2521,7 +2521,7 @@
           "region": "SUR",
           "status": "DESCIENDE",
           "nivel_2027": 5,
-          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 22"
+          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 23 · tope descenso (ideal N6)"
         },
         {
           "equipo": "DEFENSORES DE BANFIELD",
@@ -2537,7 +2537,7 @@
           "region": "SUR",
           "status": "DESCIENDE",
           "nivel_2027": 5,
-          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 23 · tope descenso (ideal N6)"
+          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 24 · tope descenso (ideal N6)"
         },
         {
           "equipo": "CIUDADELA NORTE",
@@ -2585,7 +2585,7 @@
           "region": "OESTE",
           "status": "DESCIENDE",
           "nivel_2027": 5,
-          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 14 · tope descenso (ideal N4)"
+          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 13 · tope descenso (ideal N4)"
         },
         {
           "equipo": "CLUB GEI BLANCO(B)",
@@ -2670,26 +2670,26 @@
         {
           "equipo": "MACABI",
           "clave": "MACABI",
-          "pos_2026": 2,
-          "puntos": 135,
-          "pts_general": 125,
-          "pts_presentacion": 10,
-          "pj_general": 67,
-          "ganados": 60,
+          "pos_2026": 1,
+          "puntos": 144,
+          "pts_general": 133,
+          "pts_presentacion": 11,
+          "pj_general": 71,
+          "ganados": 64,
           "nivel_2026": "NIVEL_3",
           "zona_2026": "CENTRO",
           "region": "CENTRO",
           "status": "DESCIENDE",
           "nivel_2027": 5,
-          "detalle": "Asciende a Nivel 3 (venía de NIVEL_3) · pos regional 2 · tope origen NIVEL_3 (ajuste) 3→5"
+          "detalle": "Asciende a Nivel 3 (venía de NIVEL_3) · pos regional 1 · tope origen NIVEL_3 (ajuste) 3→5"
         },
         {
           "equipo": "VICTORIA BLANCO",
           "clave": "VICTORIA BLANCO",
           "pos_2026": 1,
-          "puntos": 90,
+          "puntos": 89,
           "pts_general": 78,
-          "pts_presentacion": 12,
+          "pts_presentacion": 11,
           "pj_general": 48,
           "ganados": 31,
           "nivel_2026": "NIVEL_3",
@@ -2719,10 +2719,10 @@
           "equipo": "NAUTICO BUCHARDO CENTRO (B)",
           "clave": "NAUTICO BUCHARDO CENTRO B",
           "pos_2026": 5,
-          "puntos": 116,
-          "pts_general": 103,
+          "puntos": 117,
+          "pts_general": 104,
           "pts_presentacion": 13,
-          "pj_general": 69,
+          "pj_general": 70,
           "ganados": 34,
           "nivel_2026": "NIVEL_3",
           "zona_2026": "CENTRO",
@@ -2735,11 +2735,11 @@
           "equipo": "SAN LORENZO ROJO B",
           "clave": "SAN LORENZO B ROJO",
           "pos_2026": 4,
-          "puntos": 117,
-          "pts_general": 105,
-          "pts_presentacion": 12,
-          "pj_general": 69,
-          "ganados": 37,
+          "puntos": 121,
+          "pts_general": 108,
+          "pts_presentacion": 13,
+          "pj_general": 71,
+          "ganados": 38,
           "nivel_2026": "NIVEL_3",
           "zona_2026": "CENTRO",
           "region": "CENTRO",
@@ -2761,7 +2761,7 @@
           "region": "SUR",
           "status": "DESCIENDE",
           "nivel_2027": 5,
-          "detalle": "Asciende a Nivel 4 (venía de NIVEL_3) · pos regional 10 · tope origen NIVEL_3 (ajuste) 4→5"
+          "detalle": "Asciende a Nivel 4 (venía de NIVEL_3) · pos regional 11 · tope origen NIVEL_3 (ajuste) 4→5"
         },
         {
           "equipo": "SPORTIVO PILAR BLANCO B",
@@ -2796,20 +2796,20 @@
           "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 22 · tope descenso (ideal N5) · reequilibrio cupo NORTE 6→5"
         },
         {
-          "equipo": "FERROCARRIL OESTE NARANJA",
-          "clave": "FERROCARRIL OESTE NARANJA",
-          "pos_2026": 1,
-          "puntos": 78,
-          "pts_general": 70,
-          "pts_presentacion": 8,
+          "equipo": "SAN MIGUEL BLANCO",
+          "clave": "SAN MIGUEL BLANCO",
+          "pos_2026": 5,
+          "puntos": 61,
+          "pts_general": 57,
+          "pts_presentacion": 4,
           "pj_general": 39,
-          "ganados": 31,
+          "ganados": 19,
           "nivel_2026": "NIVEL_3",
           "zona_2026": "OESTE",
-          "region": "CENTRO",
+          "region": "NORTE",
           "status": "MANTIENE",
           "nivel_2027": 5,
-          "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 17 · tope descenso (ideal N5) · región 2027 OESTE→CENTRO (ajuste) · reequilibrio cupo CENTRO 6→5"
+          "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 27 · región 2027 OESTE→NORTE (ajuste) · reequilibrio cupo NORTE 6→5"
         },
         {
           "equipo": "CLUB ATLETICO Y PROGRESO DE BRANDSEN",
@@ -2870,9 +2870,9 @@
           "equipo": "PINOCHO VERDE",
           "clave": "PINOCHO VERDE",
           "pos_2026": 4,
-          "puntos": 82,
+          "puntos": 81,
           "pts_general": 74,
-          "pts_presentacion": 8,
+          "pts_presentacion": 7,
           "pj_general": 47,
           "ganados": 27,
           "nivel_2026": "NIVEL_3",
@@ -2880,7 +2880,7 @@
           "region": "CENTRO",
           "status": "DESCIENDE",
           "nivel_2027": 6,
-          "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 19 · tope descenso (ideal N5) · región 2027 NORTE→CENTRO (ajuste)"
+          "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 20 · tope descenso (ideal N5) · región 2027 NORTE→CENTRO (ajuste)"
         },
         {
           "equipo": "3 DE FEBRERO CELESTE C",
@@ -2915,28 +2915,12 @@
           "detalle": "Desciende a Nivel 6 (venía de NIVEL_2) · pos regional 28 · cupo 8/región (demote forzado)"
         },
         {
-          "equipo": "NUEVA CHICAGO",
-          "clave": "NUEVA CHICAGO",
-          "pos_2026": 9,
-          "puntos": 85,
-          "pts_general": 71,
-          "pts_presentacion": 14,
-          "pj_general": 59,
-          "ganados": 21,
-          "nivel_2026": "NIVEL_3",
-          "zona_2026": "CENTRO",
-          "region": "CENTRO",
-          "status": "DESCIENDE",
-          "nivel_2027": 6,
-          "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 23"
-        },
-        {
           "equipo": "ALL BOYS NEGRO",
           "clave": "ALL BOYS NEGRO",
           "pos_2026": 10,
-          "puntos": 82,
+          "puntos": 81,
           "pts_general": 74,
-          "pts_presentacion": 8,
+          "pts_presentacion": 7,
           "pj_general": 70,
           "ganados": 5,
           "nivel_2026": "NIVEL_3",
@@ -2944,23 +2928,39 @@
           "region": "CENTRO",
           "status": "DESCIENDE",
           "nivel_2027": 6,
-          "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 24"
+          "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 25"
+        },
+        {
+          "equipo": "NUEVA CHICAGO",
+          "clave": "NUEVA CHICAGO",
+          "pos_2026": 9,
+          "puntos": 90,
+          "pts_general": 74,
+          "pts_presentacion": 16,
+          "pj_general": 62,
+          "ganados": 21,
+          "nivel_2026": "NIVEL_3",
+          "zona_2026": "CENTRO",
+          "region": "NORTE",
+          "status": "DESCIENDE",
+          "nivel_2027": 6,
+          "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 18 · tope descenso (ideal N5) · reequilibrio región → NORTE"
         },
         {
           "equipo": "ALL BOYS SAAVEDRA",
           "clave": "ALL BOYS SAAVEDRA",
           "pos_2026": 8,
-          "puntos": 104,
-          "pts_general": 88,
-          "pts_presentacion": 16,
-          "pj_general": 69,
+          "puntos": 107,
+          "pts_general": 90,
+          "pts_presentacion": 17,
+          "pj_general": 71,
           "ganados": 22,
           "nivel_2026": "NIVEL_3",
           "zona_2026": "CENTRO",
           "region": "CENTRO",
           "status": "DESCIENDE",
           "nivel_2027": 6,
-          "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 10 · tope descenso (ideal N4)"
+          "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 9 · tope descenso (ideal N4)"
         },
         {
           "equipo": "ALDO BONZI",
@@ -2982,9 +2982,9 @@
           "equipo": "DEPORTIVO CROVARA B",
           "clave": "DEPORTIVO CROVARA B",
           "pos_2026": 6,
-          "puntos": 115,
+          "puntos": 114,
           "pts_general": 100,
-          "pts_presentacion": 15,
+          "pts_presentacion": 14,
           "pj_general": 71,
           "ganados": 30,
           "nivel_2026": "NIVEL_3",
@@ -3008,7 +3008,7 @@
           "region": "SUR",
           "status": "DESCIENDE",
           "nivel_2027": 6,
-          "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 25"
+          "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 26"
         },
         {
           "equipo": "TAPONAZO FUTBOL CLUB",
@@ -3062,17 +3062,17 @@
           "equipo": "GIMNASIA Y ESGRIMA LA PLATA B",
           "clave": "GIMNASIA Y ESGRIMA LA B PLATA",
           "pos_2026": 4,
-          "puntos": 90,
-          "pts_general": 90,
+          "puntos": 92,
+          "pts_general": 92,
           "pts_presentacion": 0,
           "pj_general": 56,
-          "ganados": 36,
+          "ganados": 37,
           "nivel_2026": "NIVEL_3",
           "zona_2026": "SUR",
           "region": "SUR",
           "status": "DESCIENDE",
           "nivel_2027": 6,
-          "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 21 · tope descenso (ideal N5)"
+          "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 20 · tope descenso (ideal N5)"
         },
         {
           "equipo": "TALLERES",
@@ -3123,22 +3123,6 @@
           "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 24"
         },
         {
-          "equipo": "SAN MIGUEL BLANCO",
-          "clave": "SAN MIGUEL BLANCO",
-          "pos_2026": 5,
-          "puntos": 61,
-          "pts_general": 57,
-          "pts_presentacion": 4,
-          "pj_general": 39,
-          "ganados": 19,
-          "nivel_2026": "NIVEL_3",
-          "zona_2026": "OESTE",
-          "region": "NORTE",
-          "status": "DESCIENDE",
-          "nivel_2027": 6,
-          "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 26 · región 2027 OESTE→NORTE (ajuste)"
-        },
-        {
           "equipo": "ITALIANO DE JOSE C PAZ",
           "clave": "ITALIANO DE JOSE PAZ C",
           "pos_2026": 6,
@@ -3152,7 +3136,7 @@
           "region": "NORTE",
           "status": "DESCIENDE",
           "nivel_2027": 6,
-          "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 27 · región 2027 OESTE→NORTE (ajuste)"
+          "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 28 · región 2027 OESTE→NORTE (ajuste)"
         },
         {
           "equipo": "DEFENSORES DE HURLINGHAM BLANCO",
@@ -3168,7 +3152,7 @@
           "region": "OESTE",
           "status": "DESCIENDE",
           "nivel_2027": 6,
-          "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 29"
+          "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 30"
         },
         {
           "equipo": "DEPORTIVO MORON B",
@@ -3267,6 +3251,22 @@
           "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 21 · tope descenso (ideal N5)"
         },
         {
+          "equipo": "FERROCARRIL OESTE NARANJA",
+          "clave": "FERROCARRIL OESTE NARANJA",
+          "pos_2026": 1,
+          "puntos": 78,
+          "pts_general": 70,
+          "pts_presentacion": 8,
+          "pj_general": 39,
+          "ganados": 31,
+          "nivel_2026": "NIVEL_3",
+          "zona_2026": "OESTE",
+          "region": "CENTRO",
+          "status": "DESCIENDE",
+          "nivel_2027": 6,
+          "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 17 · tope descenso (ideal N5) · región 2027 OESTE→CENTRO (ajuste)"
+        },
+        {
           "equipo": "PORTENO ATLETICO CLUB BLANCO B",
           "clave": "PORTENO ATLETICO CLUB B BLANCO",
           "pos_2026": 16,
@@ -3328,7 +3328,7 @@
           "region": "CENTRO",
           "status": "DESCIENDE",
           "nivel_2027": 6,
-          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 22 · reequilibrio cupo CENTRO 5→6"
+          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 24 · tope descenso (ideal N6) · reequilibrio cupo CENTRO 5→6"
         },
         {
           "equipo": "COMUNICACIONES NEGRO B",
@@ -3344,7 +3344,7 @@
           "region": "CENTRO",
           "status": "DESCIENDE",
           "nivel_2027": 6,
-          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 20 · reequilibrio cupo CENTRO 5→6"
+          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 22 · reequilibrio cupo CENTRO 5→6"
         },
         {
           "equipo": "EL FOGON",
@@ -3360,7 +3360,7 @@
           "region": "SUR",
           "status": "DESCIENDE",
           "nivel_2027": 6,
-          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 24 · tope descenso (ideal N6) · reequilibrio cupo SUR 5→6"
+          "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 25 · tope descenso (ideal N6) · reequilibrio cupo SUR 5→6"
         }
       ]
     }
@@ -3765,7 +3765,7 @@
       "region": "CENTRO",
       "detalle": "Asciende a Interconferencia B / Nivel 2 · región 2027 NORTE→CENTRO (ajuste)"
     },
-    "UVVA UNION VECINAL VILLA ADELINA": {
+    "SAN FERNANDO AZUL": {
       "status": "ASCIENDE",
       "nivel_2027": 2,
       "nivel_2026": "NIVEL_1",
@@ -3807,21 +3807,21 @@
       "region": "OESTE",
       "detalle": "Asciende a Interconferencia B / Nivel 2"
     },
-    "AFALP A": {
+    "CLUB CEPA": {
       "status": "ASCIENDE",
       "nivel_2027": 2,
       "nivel_2026": "NIVEL_1",
       "region": "OESTE",
       "detalle": "Asciende a Interconferencia B / Nivel 2"
     },
-    "SAN FERNANDO AZUL": {
+    "UVVA UNION VECINAL VILLA ADELINA": {
       "status": "MANTIENE",
       "nivel_2027": 3,
       "nivel_2026": "NIVEL_1",
       "region": "NORTE",
       "detalle": "Permanece en Nivel 3 (cupo mínimo GES N1 → N3, NORTE)"
     },
-    "BANCO PROVINCIA": {
+    "UNION VECINAL DE MUNRO": {
       "status": "MANTIENE",
       "nivel_2027": 3,
       "nivel_2026": "NIVEL_1",
@@ -3842,13 +3842,6 @@
       "region": "CENTRO",
       "detalle": "Permanece en Nivel 3 (cupo mínimo GES N1 → N3, CENTRO)"
     },
-    "UNION VILLEGAS": {
-      "status": "MANTIENE",
-      "nivel_2027": 3,
-      "nivel_2026": "NIVEL_1",
-      "region": "SUR",
-      "detalle": "Permanece en Nivel 3 (cupo mínimo GES N1 → N3, SUR)"
-    },
     "BERAZATEGUI": {
       "status": "MANTIENE",
       "nivel_2027": 3,
@@ -3856,14 +3849,21 @@
       "region": "SUR",
       "detalle": "Permanece en Nivel 3 (cupo mínimo GES N1 → N3, SUR)"
     },
-    "CLUB CEPA": {
+    "CSDY MORENO C": {
+      "status": "MANTIENE",
+      "nivel_2027": 3,
+      "nivel_2026": "NIVEL_1",
+      "region": "SUR",
+      "detalle": "Permanece en Nivel 3 (cupo mínimo GES N1 → N3, SUR)"
+    },
+    "CEDEM": {
       "status": "MANTIENE",
       "nivel_2027": 3,
       "nivel_2026": "NIVEL_1",
       "region": "OESTE",
       "detalle": "Permanece en Nivel 3 (cupo mínimo GES N1 → N3, OESTE)"
     },
-    "CEDEM": {
+    "AFALP A": {
       "status": "MANTIENE",
       "nivel_2027": 3,
       "nivel_2026": "NIVEL_1",
@@ -3877,19 +3877,19 @@
       "region": "NORTE",
       "detalle": "Asciende a Nivel 3 (venía de NIVEL_2) · pos regional 1"
     },
+    "BANCO PROVINCIA": {
+      "status": "MANTIENE",
+      "nivel_2027": 3,
+      "nivel_2026": "NIVEL_1",
+      "region": "NORTE",
+      "detalle": "Permanece en Nivel 3 · pos regional 2"
+    },
     "NAUTICO BUCHARDO A": {
       "status": "ASCIENDE",
       "nivel_2027": 3,
       "nivel_2026": "NIVEL_2",
       "region": "NORTE",
-      "detalle": "Asciende a Nivel 3 (venía de NIVEL_2) · pos regional 2"
-    },
-    "UNION VECINAL DE MUNRO": {
-      "status": "MANTIENE",
-      "nivel_2027": 3,
-      "nivel_2026": "NIVEL_1",
-      "region": "NORTE",
-      "detalle": "Permanece en Nivel 3 · pos regional 3"
+      "detalle": "Asciende a Nivel 3 (venía de NIVEL_2) · pos regional 3"
     },
     "HARRODS GATH Y CHAVES": {
       "status": "MANTIENE",
@@ -3898,12 +3898,12 @@
       "region": "CENTRO",
       "detalle": "Permanece en Nivel 3 · pos regional 4 · región 2027 NORTE→CENTRO (ajuste)"
     },
-    "VICTORIA NEGRO": {
+    "SPORTIVO VILLA BALLESTER": {
       "status": "MANTIENE",
       "nivel_2027": 3,
       "nivel_2026": "NIVEL_1",
-      "region": "NORTE",
-      "detalle": "Permanece en Nivel 3 · pos regional 5"
+      "region": "CENTRO",
+      "detalle": "Permanece en Nivel 3 · pos regional 5 · reequilibrio región → CENTRO"
     },
     "BELLA VISTA": {
       "status": "DESCIENDE",
@@ -3917,63 +3917,63 @@
       "nivel_2027": 3,
       "nivel_2026": "INTERCONFERENCIA_B",
       "region": "CENTRO",
-      "detalle": "Desciende a Nivel 3 (venía de INTERCONFERENCIA_B) · pos regional 14 · tope descenso (ideal N4)"
+      "detalle": "Desciende a Nivel 3 (venía de INTERCONFERENCIA_B) · pos regional 16 · tope descenso (ideal N5)"
     },
     "FERROCARRIL OESTE BLANCO": {
       "status": "DESCIENDE",
       "nivel_2027": 3,
       "nivel_2026": "INTERCONFERENCIA_B",
       "region": "CENTRO",
-      "detalle": "Desciende a Nivel 3 (venía de INTERCONFERENCIA_B) · pos regional 21 · tope descenso (ideal N5)"
+      "detalle": "Desciende a Nivel 3 (venía de INTERCONFERENCIA_B) · pos regional 23 · tope descenso (ideal N6)"
     },
     "ARMENIA": {
       "status": "DESCIENDE",
       "nivel_2027": 3,
       "nivel_2026": "INTERCONFERENCIA_B",
       "region": "CENTRO",
-      "detalle": "Desciende a Nivel 3 (venía de INTERCONFERENCIA_B) · pos regional 26 · tope descenso (ideal N6)"
+      "detalle": "Desciende a Nivel 3 (venía de INTERCONFERENCIA_B) · pos regional 27 · tope descenso (ideal N6)"
     },
-    "LOS ANDES": {
+    "UNION VILLEGAS": {
       "status": "MANTIENE",
       "nivel_2027": 3,
       "nivel_2026": "NIVEL_1",
       "region": "SUR",
       "detalle": "Permanece en Nivel 3 · pos regional 1"
     },
-    "CSDY MORENO C": {
+    "LOS ANDES": {
       "status": "MANTIENE",
       "nivel_2027": 3,
       "nivel_2026": "NIVEL_1",
       "region": "SUR",
       "detalle": "Permanece en Nivel 3 · pos regional 2"
     },
-    "VILLA ESPANA": {
-      "status": "ASCIENDE",
-      "nivel_2027": 3,
-      "nivel_2026": "NIVEL_2",
-      "region": "SUR",
-      "detalle": "Asciende a Nivel 3 (venía de NIVEL_2) · pos regional 3"
-    },
     "BOCA JUNIORS AMARILLO B": {
       "status": "MANTIENE",
       "nivel_2027": 3,
       "nivel_2026": "NIVEL_1",
       "region": "SUR",
-      "detalle": "Permanece en Nivel 3 · pos regional 4"
-    },
-    "COOPERARIOS DE QUILMES": {
-      "status": "ASCIENDE",
-      "nivel_2027": 3,
-      "nivel_2026": "NIVEL_2",
-      "region": "SUR",
-      "detalle": "Asciende a Nivel 3 (venía de NIVEL_2) · pos regional 5"
+      "detalle": "Permanece en Nivel 3 · pos regional 3"
     },
     "OLIMPO": {
       "status": "MANTIENE",
       "nivel_2027": 3,
       "nivel_2026": "NIVEL_1",
       "region": "SUR",
-      "detalle": "Permanece en Nivel 3 · pos regional 6"
+      "detalle": "Permanece en Nivel 3 · pos regional 4"
+    },
+    "VILLA ESPANA": {
+      "status": "ASCIENDE",
+      "nivel_2027": 3,
+      "nivel_2026": "NIVEL_2",
+      "region": "SUR",
+      "detalle": "Asciende a Nivel 3 (venía de NIVEL_2) · pos regional 5"
+    },
+    "COOPERARIOS DE QUILMES": {
+      "status": "ASCIENDE",
+      "nivel_2027": 3,
+      "nivel_2026": "NIVEL_2",
+      "region": "SUR",
+      "detalle": "Asciende a Nivel 3 (venía de NIVEL_2) · pos regional 6"
     },
     "VELEZ SARSFIELD AZUL B": {
       "status": "ASCIENDE",
@@ -4015,7 +4015,7 @@
       "nivel_2027": 3,
       "nivel_2026": "INTERCONFERENCIA_B",
       "region": "OESTE",
-      "detalle": "Desciende a Nivel 3 (venía de INTERCONFERENCIA_B) · pos regional 28 · tope descenso (ideal N6)"
+      "detalle": "Desciende a Nivel 3 (venía de INTERCONFERENCIA_B) · pos regional 29 · tope descenso (ideal N6)"
     },
     "SAN ANDRES": {
       "status": "ASCIENDE",
@@ -4024,19 +4024,19 @@
       "region": "NORTE",
       "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 8 · tope descenso (ideal N4) · nivel 2027 forzado (ajuste) 5→3 · región 2027 CENTRO→NORTE (ajuste)"
     },
+    "VICTORIA NEGRO": {
+      "status": "ASCIENDE",
+      "nivel_2027": 3,
+      "nivel_2026": "NIVEL_1",
+      "region": "NORTE",
+      "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 6 · tope descenso (ideal N3) · nivel 2027 forzado (ajuste) 4→3"
+    },
     "DEFENSORES DE SANTOS LUGARES": {
       "status": "ASCIENDE",
       "nivel_2027": 3,
       "nivel_2026": "NIVEL_2",
       "region": "OESTE",
       "detalle": "Permanece en Nivel 4 · pos regional 3 · tope descenso (ideal N3) · nivel 2027 forzado (ajuste) 4→3"
-    },
-    "ESTRELLA DE BOEDO": {
-      "status": "MANTIENE",
-      "nivel_2027": 3,
-      "nivel_2026": "NIVEL_1",
-      "region": "CENTRO",
-      "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 9 · reequilibrio cupo CENTRO 4→3"
     },
     "ATLETICO PILAR": {
       "status": "DESCIENDE",
@@ -4045,75 +4045,75 @@
       "region": "NORTE",
       "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 7"
     },
-    "COOP DE TORTUGUITAS": {
-      "status": "MANTIENE",
+    "CAZA Y PESCA B VERDE": {
+      "status": "DESCIENDE",
       "nivel_2027": 4,
-      "nivel_2026": "NIVEL_2",
+      "nivel_2026": "NIVEL_1",
       "region": "NORTE",
-      "detalle": "Permanece en Nivel 4 · pos regional 8"
+      "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 8"
     },
-    "INDEPENDIENTE DE ESCOBAR": {
+    "COOP DE TORTUGUITAS": {
       "status": "MANTIENE",
       "nivel_2027": 4,
       "nivel_2026": "NIVEL_2",
       "region": "NORTE",
       "detalle": "Permanece en Nivel 4 · pos regional 9"
     },
-    "CIUDAD DE BUENOS AIRES B BLANCO": {
+    "INDEPENDIENTE DE ESCOBAR": {
       "status": "MANTIENE",
       "nivel_2027": 4,
       "nivel_2026": "NIVEL_2",
       "region": "NORTE",
       "detalle": "Permanece en Nivel 4 · pos regional 10"
     },
-    "CAZA Y PESCA B VERDE": {
-      "status": "DESCIENDE",
+    "CIUDAD DE BUENOS AIRES B BLANCO": {
+      "status": "MANTIENE",
       "nivel_2027": 4,
-      "nivel_2026": "NIVEL_1",
+      "nivel_2026": "NIVEL_2",
       "region": "NORTE",
-      "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 11"
+      "detalle": "Permanece en Nivel 4 · pos regional 11"
     },
-    "SPORTIVO VILLA BALLESTER": {
+    "ESTRELLA DE BOEDO": {
       "status": "DESCIENDE",
       "nivel_2027": 4,
       "nivel_2026": "NIVEL_1",
-      "region": "NORTE",
-      "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 6 · tope descenso (ideal N3)"
+      "region": "CENTRO",
+      "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 10"
     },
     "GEVP B CELESTE": {
       "status": "DESCIENDE",
       "nivel_2027": 4,
       "nivel_2026": "NIVEL_1",
       "region": "CENTRO",
-      "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 13"
+      "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 12"
     },
     "ARQUITECTURA B BLANCO": {
       "status": "DESCIENDE",
       "nivel_2027": 4,
       "nivel_2026": "NIVEL_1",
       "region": "CENTRO",
-      "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 16 · tope descenso (ideal N5)"
+      "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 14"
     },
     "ALL BOYS BLANCO": {
       "status": "DESCIENDE",
       "nivel_2027": 4,
       "nivel_2026": "NIVEL_1",
       "region": "CENTRO",
-      "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 19 · tope descenso (ideal N5)"
+      "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 15 · tope descenso (ideal N5)"
     },
     "YUPANQUI": {
       "status": "DESCIENDE",
       "nivel_2027": 4,
       "nivel_2026": "NIVEL_1",
       "region": "CENTRO",
-      "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 25 · tope descenso (ideal N6)"
+      "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 21 · tope descenso (ideal N5)"
     },
     "JUVENCIA": {
       "status": "DESCIENDE",
       "nivel_2027": 4,
       "nivel_2026": "NIVEL_1",
       "region": "CENTRO",
-      "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 27 · tope descenso (ideal N6)"
+      "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 26 · tope descenso (ideal N6)"
     },
     "LANUS B": {
       "status": "MANTIENE",
@@ -4122,47 +4122,47 @@
       "region": "SUR",
       "detalle": "Permanece en Nivel 4 · pos regional 7"
     },
-    "DEFENSORES DE GLEW": {
-      "status": "MANTIENE",
+    "COUNTRY BANFIELD A": {
+      "status": "DESCIENDE",
       "nivel_2027": 4,
-      "nivel_2026": "NIVEL_2",
+      "nivel_2026": "NIVEL_1",
       "region": "SUR",
-      "detalle": "Permanece en Nivel 4 · pos regional 8"
+      "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 8"
     },
-    "JUVENTUD UNIDA": {
+    "DEFENSORES DE GLEW": {
       "status": "MANTIENE",
       "nivel_2027": 4,
       "nivel_2026": "NIVEL_2",
       "region": "SUR",
       "detalle": "Permanece en Nivel 4 · pos regional 9"
     },
-    "GUILLON BASQUET": {
+    "JUVENTUD UNIDA": {
       "status": "MANTIENE",
       "nivel_2027": 4,
       "nivel_2026": "NIVEL_2",
       "region": "SUR",
-      "detalle": "Permanece en Nivel 4 · pos regional 11"
+      "detalle": "Permanece en Nivel 4 · pos regional 10"
     },
-    "SOCIAL LANUS": {
+    "GUILLON BASQUET": {
       "status": "MANTIENE",
       "nivel_2027": 4,
       "nivel_2026": "NIVEL_2",
       "region": "SUR",
       "detalle": "Permanece en Nivel 4 · pos regional 12"
     },
-    "COUNTRY BANFIELD A": {
-      "status": "DESCIENDE",
+    "SOCIAL LANUS": {
+      "status": "MANTIENE",
       "nivel_2027": 4,
-      "nivel_2026": "NIVEL_1",
+      "nivel_2026": "NIVEL_2",
       "region": "SUR",
-      "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 13"
+      "detalle": "Permanece en Nivel 4 · pos regional 13"
     },
     "EZEIZA": {
       "status": "DESCIENDE",
       "nivel_2027": 4,
       "nivel_2026": "NIVEL_1",
       "region": "SUR",
-      "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 26 · tope descenso (ideal N6)"
+      "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 19 · tope descenso (ideal N5)"
     },
     "SITAS ROJO": {
       "status": "MANTIENE",
@@ -4176,7 +4176,7 @@
       "nivel_2027": 4,
       "nivel_2026": "NIVEL_1",
       "region": "OESTE",
-      "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 13"
+      "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 14"
     },
     "ALEM": {
       "status": "DESCIENDE",
@@ -4190,7 +4190,7 @@
       "nivel_2027": 4,
       "nivel_2026": "NIVEL_1",
       "region": "OESTE",
-      "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 30 · tope descenso (ideal N6)"
+      "detalle": "Desciende a Nivel 4 (venía de NIVEL_1) · pos regional 26 · tope descenso (ideal N6)"
     },
     "MORON B BLANCO": {
       "status": "MANTIENE",
@@ -4225,7 +4225,7 @@
       "nivel_2027": 4,
       "nivel_2026": "NIVEL_3",
       "region": "CENTRO",
-      "detalle": "Asciende a Nivel 3 (venía de NIVEL_3) · pos regional 1 · nivel 2027 forzado (ajuste) 3→4"
+      "detalle": "Asciende a Nivel 3 (venía de NIVEL_3) · pos regional 2 · nivel 2027 forzado (ajuste) 3→4"
     },
     "CENTRO ESPANOL": {
       "status": "ASCIENDE",
@@ -4248,12 +4248,12 @@
       "region": "NORTE",
       "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 16 · reequilibrio cupo NORTE 5→4"
     },
-    "ITALIANO B": {
+    "17 DE AGOSTO": {
       "status": "MANTIENE",
       "nivel_2027": 4,
       "nivel_2026": "NIVEL_2",
-      "region": "CENTRO",
-      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 11 · tope descenso (ideal N4) · reequilibrio cupo CENTRO 5→4"
+      "region": "NORTE",
+      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 18 · reequilibrio cupo NORTE 5→4"
     },
     "PAMPERO": {
       "status": "MANTIENE",
@@ -4262,19 +4262,12 @@
       "region": "SUR",
       "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 15 · reequilibrio cupo SUR 5→4"
     },
-    "17 DE AGOSTO": {
-      "status": "DESCIENDE",
-      "nivel_2027": 5,
-      "nivel_2026": "NIVEL_2",
-      "region": "NORTE",
-      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 18"
-    },
     "PLATENSE B": {
       "status": "DESCIENDE",
       "nivel_2027": 5,
       "nivel_2026": "NIVEL_2",
       "region": "NORTE",
-      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 20"
+      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 19"
     },
     "SAN FERNANDO BLANCO": {
       "status": "DESCIENDE",
@@ -4295,28 +4288,35 @@
       "nivel_2027": 5,
       "nivel_2026": "NIVEL_2",
       "region": "CENTRO",
-      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 15"
+      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 17"
     },
     "IMPERIO B NEGRO": {
       "status": "DESCIENDE",
       "nivel_2027": 5,
       "nivel_2026": "NIVEL_2",
       "region": "CENTRO",
-      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 17"
+      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 19"
     },
     "PEDRO ECHAGUE AMARILLO": {
       "status": "DESCIENDE",
       "nivel_2027": 5,
       "nivel_2026": "NIVEL_2",
       "region": "CENTRO",
-      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 18"
+      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 20"
     },
     "ARGENTINOS JUNIORS": {
       "status": "DESCIENDE",
       "nivel_2027": 5,
       "nivel_2026": "NIVEL_2",
       "region": "CENTRO",
-      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 12 · tope descenso (ideal N4)"
+      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 13 · tope descenso (ideal N4)"
+    },
+    "ITALIANO B": {
+      "status": "DESCIENDE",
+      "nivel_2027": 5,
+      "nivel_2026": "NIVEL_2",
+      "region": "CENTRO",
+      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 11 · tope descenso (ideal N4)"
     },
     "GIMNASIA Y ESGRIMA DE LOMAS DE ZAMORA B": {
       "status": "DESCIENDE",
@@ -4337,28 +4337,28 @@
       "nivel_2027": 5,
       "nivel_2026": "NIVEL_2",
       "region": "SUR",
-      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 19"
+      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 21"
     },
     "LUZ Y ARTE": {
       "status": "DESCIENDE",
       "nivel_2027": 5,
       "nivel_2026": "NIVEL_2",
       "region": "SUR",
-      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 20"
+      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 22"
     },
     "TAMBEROS UNIDOS": {
       "status": "DESCIENDE",
       "nivel_2027": 5,
       "nivel_2026": "NIVEL_2",
       "region": "SUR",
-      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 22"
+      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 23 · tope descenso (ideal N6)"
     },
     "DEFENSORES DE BANFIELD": {
       "status": "DESCIENDE",
       "nivel_2027": 5,
       "nivel_2026": "NIVEL_2",
       "region": "SUR",
-      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 23 · tope descenso (ideal N6)"
+      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 24 · tope descenso (ideal N6)"
     },
     "CIUDADELA NORTE": {
       "status": "DESCIENDE",
@@ -4379,7 +4379,7 @@
       "nivel_2027": 5,
       "nivel_2026": "NIVEL_2",
       "region": "OESTE",
-      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 14 · tope descenso (ideal N4)"
+      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 13 · tope descenso (ideal N4)"
     },
     "CLUB GEI B BLANCO": {
       "status": "DESCIENDE",
@@ -4421,7 +4421,7 @@
       "nivel_2027": 5,
       "nivel_2026": "NIVEL_3",
       "region": "CENTRO",
-      "detalle": "Asciende a Nivel 3 (venía de NIVEL_3) · pos regional 2 · tope origen NIVEL_3 (ajuste) 3→5"
+      "detalle": "Asciende a Nivel 3 (venía de NIVEL_3) · pos regional 1 · tope origen NIVEL_3 (ajuste) 3→5"
     },
     "VICTORIA BLANCO": {
       "status": "DESCIENDE",
@@ -4456,7 +4456,7 @@
       "nivel_2027": 5,
       "nivel_2026": "NIVEL_3",
       "region": "SUR",
-      "detalle": "Asciende a Nivel 4 (venía de NIVEL_3) · pos regional 10 · tope origen NIVEL_3 (ajuste) 4→5"
+      "detalle": "Asciende a Nivel 4 (venía de NIVEL_3) · pos regional 11 · tope origen NIVEL_3 (ajuste) 4→5"
     },
     "SPORTIVO PILAR B BLANCO": {
       "status": "MANTIENE",
@@ -4472,12 +4472,12 @@
       "region": "NORTE",
       "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 22 · tope descenso (ideal N5) · reequilibrio cupo NORTE 6→5"
     },
-    "FERROCARRIL OESTE NARANJA": {
+    "SAN MIGUEL BLANCO": {
       "status": "MANTIENE",
       "nivel_2027": 5,
       "nivel_2026": "NIVEL_3",
-      "region": "CENTRO",
-      "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 17 · tope descenso (ideal N5) · región 2027 OESTE→CENTRO (ajuste) · reequilibrio cupo CENTRO 6→5"
+      "region": "NORTE",
+      "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 27 · región 2027 OESTE→NORTE (ajuste) · reequilibrio cupo NORTE 6→5"
     },
     "CLUB ATLETICO Y PROGRESO DE BRANDSEN": {
       "status": "MANTIENE",
@@ -4505,7 +4505,7 @@
       "nivel_2027": 6,
       "nivel_2026": "NIVEL_3",
       "region": "CENTRO",
-      "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 19 · tope descenso (ideal N5) · región 2027 NORTE→CENTRO (ajuste)"
+      "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 20 · tope descenso (ideal N5) · región 2027 NORTE→CENTRO (ajuste)"
     },
     "3 DE FEBRERO C CELESTE": {
       "status": "DESCIENDE",
@@ -4521,26 +4521,26 @@
       "region": "NORTE",
       "detalle": "Desciende a Nivel 6 (venía de NIVEL_2) · pos regional 28 · cupo 8/región (demote forzado)"
     },
-    "NUEVA CHICAGO": {
-      "status": "DESCIENDE",
-      "nivel_2027": 6,
-      "nivel_2026": "NIVEL_3",
-      "region": "CENTRO",
-      "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 23"
-    },
     "ALL BOYS NEGRO": {
       "status": "DESCIENDE",
       "nivel_2027": 6,
       "nivel_2026": "NIVEL_3",
       "region": "CENTRO",
-      "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 24"
+      "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 25"
+    },
+    "NUEVA CHICAGO": {
+      "status": "DESCIENDE",
+      "nivel_2027": 6,
+      "nivel_2026": "NIVEL_3",
+      "region": "NORTE",
+      "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 18 · tope descenso (ideal N5) · reequilibrio región → NORTE"
     },
     "ALL BOYS SAAVEDRA": {
       "status": "DESCIENDE",
       "nivel_2027": 6,
       "nivel_2026": "NIVEL_3",
       "region": "CENTRO",
-      "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 10 · tope descenso (ideal N4)"
+      "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 9 · tope descenso (ideal N4)"
     },
     "ALDO BONZI": {
       "status": "DESCIENDE",
@@ -4561,7 +4561,7 @@
       "nivel_2027": 6,
       "nivel_2026": "NIVEL_3",
       "region": "SUR",
-      "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 25"
+      "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 26"
     },
     "TAPONAZO FUTBOL CLUB": {
       "status": "DESCIENDE",
@@ -4589,7 +4589,7 @@
       "nivel_2027": 6,
       "nivel_2026": "NIVEL_3",
       "region": "SUR",
-      "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 21 · tope descenso (ideal N5)"
+      "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 20 · tope descenso (ideal N5)"
     },
     "TALLERES": {
       "status": "DESCIENDE",
@@ -4612,26 +4612,19 @@
       "region": "OESTE",
       "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 24"
     },
-    "SAN MIGUEL BLANCO": {
-      "status": "DESCIENDE",
-      "nivel_2027": 6,
-      "nivel_2026": "NIVEL_3",
-      "region": "NORTE",
-      "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 26 · región 2027 OESTE→NORTE (ajuste)"
-    },
     "ITALIANO DE JOSE PAZ C": {
       "status": "DESCIENDE",
       "nivel_2027": 6,
       "nivel_2026": "NIVEL_3",
       "region": "NORTE",
-      "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 27 · región 2027 OESTE→NORTE (ajuste)"
+      "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 28 · región 2027 OESTE→NORTE (ajuste)"
     },
     "DEFENSORES DE HURLINGHAM BLANCO": {
       "status": "DESCIENDE",
       "nivel_2027": 6,
       "nivel_2026": "NIVEL_3",
       "region": "OESTE",
-      "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 29"
+      "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 30"
     },
     "DEPORTIVO MORON B": {
       "status": "DESCIENDE",
@@ -4675,6 +4668,13 @@
       "region": "OESTE",
       "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 21 · tope descenso (ideal N5)"
     },
+    "FERROCARRIL OESTE NARANJA": {
+      "status": "DESCIENDE",
+      "nivel_2027": 6,
+      "nivel_2026": "NIVEL_3",
+      "region": "CENTRO",
+      "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 17 · tope descenso (ideal N5) · región 2027 OESTE→CENTRO (ajuste)"
+    },
     "PORTENO ATLETICO CLUB B BLANCO": {
       "status": "DESCIENDE",
       "nivel_2027": 6,
@@ -4701,21 +4701,21 @@
       "nivel_2027": 6,
       "nivel_2026": "NIVEL_2",
       "region": "CENTRO",
-      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 22 · reequilibrio cupo CENTRO 5→6"
+      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 24 · tope descenso (ideal N6) · reequilibrio cupo CENTRO 5→6"
     },
     "COMUNICACIONES B NEGRO": {
       "status": "DESCIENDE",
       "nivel_2027": 6,
       "nivel_2026": "NIVEL_2",
       "region": "CENTRO",
-      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 20 · reequilibrio cupo CENTRO 5→6"
+      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 22 · reequilibrio cupo CENTRO 5→6"
     },
     "EL FOGON": {
       "status": "DESCIENDE",
       "nivel_2027": 6,
       "nivel_2026": "NIVEL_2",
       "region": "SUR",
-      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 24 · tope descenso (ideal N6) · reequilibrio cupo SUR 5→6"
+      "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 25 · tope descenso (ideal N6) · reequilibrio cupo SUR 5→6"
     }
   }
 }
