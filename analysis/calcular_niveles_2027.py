@@ -89,6 +89,8 @@ REGION_OVERRIDES_2027: Dict[str, str] = {
     clave_equipo("VELEZ SARSFIELD AZUL - B"): "CENTRO",
     clave_equipo("JOSE HERNANDEZ B"): "CENTRO",
     clave_equipo("GEVP BLANCO A"): "CENTRO",
+    clave_equipo("HARRODS GATH Y CHAVES"): "CENTRO",
+    clave_equipo("VICTORIA NEGRO"): "NORTE",
 }
 
 # Forzar nivel 2027 (clave → nivel). Se aplica antes del reequilibrio 8/región.
@@ -96,6 +98,12 @@ NIVEL_OVERRIDES_2027: Dict[str, int] = {
     clave_equipo("VELEZ SARSFIELD AZUL - B"): 3,
     clave_equipo("CLUB ATLETICO HURACAN DE PARQUE PATRICIOS"): 4,
     clave_equipo("SAN ANDRES"): 3,
+    clave_equipo("CIRCULO URQUIZA"): 4,
+    clave_equipo("HARRODS GATH Y CHAVES"): 3,
+    clave_equipo("VICTORIA NEGRO"): 3,
+    clave_equipo("DEFENSORES DE SANTOS LUGARES"): 3,
+    clave_equipo("CENTRO ESPANOL"): 4,
+    clave_equipo("PASO DEL REY"): 5,
 }
 
 # Bandas de permanencia / descenso en tabla regional N4 (pos 1-indexed).
