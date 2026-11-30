@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "febamba_ges",
-  "generated_at": "2026-11-29T16:04:18-03:00",
+  "generated_at": "2026-11-30T01:02:43-03:00",
   "club": "PEDRO ECHAGUE",
   "partidos": [
     {
@@ -7554,7 +7554,7 @@
       "rival": "BECCAR AZUL",
       "localia": "Visitante",
       "direccion": "Av Centenario 1947, 1643",
-      "resultado": "",
+      "resultado": "56-76",
       "espacio": null
     },
     {
