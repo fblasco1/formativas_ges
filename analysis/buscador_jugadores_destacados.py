@@ -801,28 +801,36 @@ def _build_html(
     .btn-pill:hover {{ border-color:var(--accent); color:var(--accent); }}
     .btn-pill.active {{ background:var(--accent-soft); border-color:var(--accent); color:var(--accent); font-weight:600; }}
     .presets {{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }}
-    details.ctxfilters {{ margin-top:12px; border:1px solid var(--line); border-radius:10px;
-      padding:10px 14px; background:#fafbfc; }}
-    details.ctxfilters > summary {{ cursor:pointer; font-size:13px; font-weight:600; color:var(--text);
-      list-style:none; }}
-    details.ctxfilters > summary::-webkit-details-marker {{ display:none; }}
-    details.ctxfilters > summary::before {{ content:"▸ "; color:var(--accent); }}
-    details.ctxfilters[open] > summary::before {{ content:"▾ "; }}
-    .chip-block {{ margin-top:12px; }}
-    .chip-block .chip-head {{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:6px; }}
-    .chip-block .chip-title {{ font-size:11px; color:var(--muted); text-transform:uppercase;
-      letter-spacing:.04em; font-weight:700; }}
-    .chip-actions {{ display:flex; gap:6px; }}
-    .chip-actions button {{ border:1px solid var(--line); background:#fff; border-radius:999px;
-      padding:3px 10px; font-size:11px; cursor:pointer; color:var(--muted); }}
-    .chip-actions button:hover {{ border-color:var(--accent); color:var(--accent); }}
-    .chip-row {{ display:flex; flex-wrap:wrap; gap:6px; }}
-    .chip {{ display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line);
-      border-radius:999px; padding:4px 10px; font-size:12px; background:#fff; cursor:pointer;
-      color:var(--text); user-select:none; }}
-    .chip:has(input:checked) {{ background:var(--accent-soft); border-color:var(--accent); color:var(--accent); font-weight:600; }}
-    .chip input {{ margin:0; }}
-    .chip-empty {{ font-size:12px; color:var(--muted); }}
+    .ms-combo {{ position:relative; min-width:180px; }}
+    .ms-combo .ms-btn {{
+      width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px;
+      border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:13px;
+      background:#fff; color:var(--text); cursor:pointer; text-align:left;
+    }}
+    .ms-combo .ms-btn:hover, .ms-combo.open .ms-btn {{ border-color:var(--accent); }}
+    .ms-combo .ms-btn .ms-label {{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }}
+    .ms-combo .ms-btn .ms-caret {{ color:var(--muted); font-size:10px; flex-shrink:0; }}
+    .ms-combo .ms-btn.active-filter {{ border-color:var(--accent); background:var(--accent-soft); color:var(--accent); font-weight:600; }}
+    .ms-combo .ms-panel {{
+      display:none; position:absolute; z-index:40; top:calc(100% + 4px); left:0; right:0;
+      min-width:240px; max-height:280px; overflow:auto; background:#fff;
+      border:1px solid var(--line); border-radius:10px; box-shadow:0 10px 28px rgba(15,23,42,.12);
+      padding:8px;
+    }}
+    .ms-combo.open .ms-panel {{ display:block; }}
+    .ms-combo .ms-actions {{ display:flex; gap:6px; margin-bottom:8px; position:sticky; top:0; background:#fff; padding-bottom:6px; }}
+    .ms-combo .ms-actions button {{
+      border:1px solid var(--line); background:#fff; border-radius:999px; padding:4px 10px;
+      font-size:11px; cursor:pointer; color:var(--muted);
+    }}
+    .ms-combo .ms-actions button:hover {{ border-color:var(--accent); color:var(--accent); }}
+    .ms-combo .ms-opt {{
+      display:flex; align-items:center; gap:8px; padding:6px 8px; border-radius:8px;
+      font-size:13px; cursor:pointer; user-select:none;
+    }}
+    .ms-combo .ms-opt:hover {{ background:#f8fafc; }}
+    .ms-combo .ms-opt input {{ margin:0; }}
+    .ms-combo .ms-empty {{ font-size:12px; color:var(--muted); padding:6px 8px; }}
     .tabs {{ display:flex; gap:8px; margin-bottom:16px; }}
     .tab-btn {{ border:1px solid var(--line); background:#fff; border-radius:999px; padding:8px 18px;
       font-size:13px; font-weight:600; cursor:pointer; color:var(--muted); }}
@@ -971,6 +979,15 @@ def _build_html(
         <label class="fld">Perfil
           <select id="f-perfil"><option value="">Todos</option>{perfil_opts}</select>
         </label>
+        <label class="fld">Camada
+          <div class="ms-combo" id="ms-camada" data-kind="camada"></div>
+        </label>
+        <label class="fld">Nivel
+          <div class="ms-combo" id="ms-nivel" data-kind="nivel"></div>
+        </label>
+        <label class="fld">Fase
+          <div class="ms-combo" id="ms-fase" data-kind="fase"></div>
+        </label>
         <label class="fld">Buscar jugador
           <input type="search" id="f-nombre" placeholder="Nombre…"/>
         </label>
@@ -983,44 +1000,11 @@ def _build_html(
         <span class="count"><b id="n-filas">0</b> jugadores · <b id="n-scout">0</b> en seguimiento</span>
       </div>
       <div class="presets" id="presets"></div>
-      <details class="ctxfilters" open>
-        <summary>Camada · Nivel · Fase (multi-selección; jugador con ≥1 partido en la opción)</summary>
-        <div class="chip-block" id="block-camada">
-          <div class="chip-head">
-            <span class="chip-title">Camada (año nac.)</span>
-            <span class="chip-actions">
-              <button type="button" data-chip-all="camada">Todas</button>
-              <button type="button" data-chip-none="camada">Ninguna</button>
-            </span>
-          </div>
-          <div class="chip-row" id="sel-camada"></div>
-        </div>
-        <div class="chip-block" id="block-nivel">
-          <div class="chip-head">
-            <span class="chip-title">Nivel</span>
-            <span class="chip-actions">
-              <button type="button" data-chip-all="nivel">Todos</button>
-              <button type="button" data-chip-none="nivel">Ninguno</button>
-            </span>
-          </div>
-          <div class="chip-row" id="sel-nivel"></div>
-        </div>
-        <div class="chip-block" id="block-fase">
-          <div class="chip-head">
-            <span class="chip-title">Fase</span>
-            <span class="chip-actions">
-              <button type="button" data-chip-all="fase">Todas</button>
-              <button type="button" data-chip-none="fase">Ninguna</button>
-            </span>
-          </div>
-          <div class="chip-row" id="sel-fase"></div>
-        </div>
-      </details>
       <details class="statfilters" open>
         <summary>Filtros por estadística (rango mín–máx, combinables)</summary>
         <div class="rangos-grid" id="rangos"></div>
       </details>
-      <p class="note">Marcá ⚖ (hasta 4) para comparar jugadores. Clic en encabezado para ordenar. TS% y eFG% son de temporada. Percentiles (Pct) son relativos a la categoría. Camada = año de nacimiento. Nivel/Fase filtran jugadores que jugaron al menos un partido ahí (los promedios siguen siendo de temporada completa). Perfiles vía clustering K-Means (PJ≥5). Seguimiento y notas se guardan en tu navegador.</p>
+      <p class="note">Marcá ⚖ (hasta 4) para comparar jugadores. Clic en encabezado para ordenar. TS% y eFG% son de temporada. Percentiles (Pct) son relativos a la categoría. Camada/Nivel/Fase son combo multi-selección (Todos = sin filtro, Ninguno = 0 resultados). Nivel/Fase exigen ≥1 partido en la opción; los promedios siguen siendo de temporada completa. Perfiles vía clustering K-Means (PJ≥5). Seguimiento y notas se guardan en tu navegador.</p>
       <div class="tablewrap">
         <table>
           <thead><tr id="thead"></tr></thead>
