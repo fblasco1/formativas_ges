@@ -28,8 +28,8 @@ NACIMIENTOS_JSON = ROOT / "outputs" / "nacimientos_formativas" / "resumen.json"
 CUMPLIMIENTO_JSON = ROOT / "outputs" / "cumplimiento" / "cumplimiento_plantillas.json"
 NIVELES_2027_JSON = ROOT / "data" / "niveles_2027.json"
 
-# Misma clave que el buscador cifrado (override con --password / PROPUESTA_PASSWORD).
-DEFAULT_PROPUESTA_PASSWORD = "FeBAMBA2026"
+# Override con --password / PROPUESTA_PASSWORD (distinta del buscador).
+DEFAULT_PROPUESTA_PASSWORD = "Formativas2027"
 AUTH_STORAGE_KEY = "febamba_propuesta_2027_auth"
 
 FASES_SEGUNDA = (
