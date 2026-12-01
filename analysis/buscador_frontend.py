@@ -84,7 +84,10 @@ def script_buscador(
     let sortKey = "pts_p", sortDir = -1;
     let soloFichajes = false, compareIds = [], activePresetId = null;
     let renderTimer = null, headBuilt = false, scrollBound = false;
-    let chipKeep = {{ camada: null, nivel: null, fase: null }};
+    // Multi-select: Set de valores. size==0 → Ninguno (0 filas); size==todas → sin filtro.
+    let msSel = {{ camada: new Set(), nivel: new Set(), fase: new Set() }};
+    let msOpts = {{ camada: [], nivel: [], fase: [] }};
+    let msReady = false;
 
     function esc(s) {{ return (s==null?"":String(s)).replace(/[&<>]/g, c => ({{"&":"&amp;","<":"&lt;",">":"&gt;"}}[c])); }}
     function v(row, k) {{ const i = KEY[k]; return i == null ? "" : row[i]; }}
@@ -232,42 +235,12 @@ def script_buscador(
       headBuilt = true;
     }}
 
-    function selectedChipValues(kind) {{
-      return [...document.querySelectorAll("#sel-" + kind + " input:checked")].map(i => i.value);
-    }}
-    function selectedChipIdx(kind, catalog) {{
-      const labels = selectedChipValues(kind);
-      if (!labels.length) return null; // null = sin filtro (todas)
-      const set = new Set();
-      labels.forEach(lab => {{
-        const i = catalog.indexOf(lab);
-        if (i >= 0) set.add(i);
-      }});
-      return set;
-    }}
     function intersectsIdx(rowVals, selected) {{
-      if (!selected) return true;
+      if (selected === null) return true;
+      if (!selected.size) return false;
       if (!Array.isArray(rowVals) || !rowVals.length) return false;
       for (const i of rowVals) if (selected.has(i)) return true;
       return false;
-    }}
-    function renderChipGroup(kind, options, checkedSet) {{
-      const root = document.getElementById("sel-" + kind);
-      if (!root) return;
-      if (!options.length) {{
-        root.innerHTML = `<span class="chip-empty">Sin opciones para la categoría elegida</span>`;
-        return;
-      }}
-      const keep = checkedSet && checkedSet.size ? checkedSet : new Set(options.map(String));
-      root.innerHTML = options.map(opt => {{
-        const val = String(opt);
-        const on = keep.has(val) ? "checked" : "";
-        return `<label class="chip"><input type="checkbox" value="${{esc(val)}}" ${{on}}/> ${{esc(val)}}</label>`;
-      }}).join("");
-      root.querySelectorAll("input").forEach(inp => inp.addEventListener("change", () => scheduleRender(true)));
-    }}
-    function currentChipChecked(kind) {{
-      return new Set(selectedChipValues(kind));
     }}
     function optionsCamada() {{ return CAMADAS.map(String); }}
     function optionsNivel(cat) {{
@@ -278,21 +251,118 @@ def script_buscador(
       if (cat && FASES_POR_CAT[cat]) return FASES_POR_CAT[cat].map(i => FASES[i]).filter(Boolean);
       return FASES.slice();
     }}
-    function rebuildContextChips(preserve) {{
+    function msOptions(kind) {{
       const cat = document.getElementById("f-cat").value;
-      const prevCamada = preserve ? currentChipChecked("camada") : (chipKeep.camada || new Set());
-      const prevNivel = preserve ? currentChipChecked("nivel") : (chipKeep.nivel || new Set());
-      const prevFase = preserve ? currentChipChecked("fase") : (chipKeep.fase || new Set());
-      renderChipGroup("camada", optionsCamada(), prevCamada);
-      renderChipGroup("nivel", optionsNivel(cat), prevNivel);
-      renderChipGroup("fase", optionsFase(cat), prevFase);
+      if (kind === "camada") return optionsCamada();
+      if (kind === "nivel") return optionsNivel(cat);
+      return optionsFase(cat);
     }}
-    function setAllChips(kind, on) {{
-      const cat = document.getElementById("f-cat").value;
-      const opts = kind === "camada" ? optionsCamada()
-        : (kind === "nivel" ? optionsNivel(cat) : optionsFase(cat));
-      renderChipGroup(kind, opts, on ? new Set(opts.map(String)) : new Set());
+    function msIsAll(kind) {{
+      const opts = msOpts[kind] || [];
+      return opts.length > 0 && msSel[kind].size >= opts.length;
+    }}
+    function msIsNone(kind) {{
+      return msReady && (msOpts[kind] || []).length > 0 && msSel[kind].size === 0;
+    }}
+    function msIsPartial(kind) {{
+      const opts = msOpts[kind] || [];
+      return opts.length > 0 && msSel[kind].size > 0 && msSel[kind].size < opts.length;
+    }}
+    function msSummary(kind) {{
+      const opts = msOpts[kind] || [];
+      if (!opts.length) return "Sin opciones";
+      if (!msReady || msIsAll(kind)) return "Todos";
+      if (msIsNone(kind)) return "Ninguno";
+      const sel = [...msSel[kind]];
+      if (sel.length <= 2) return sel.join(", ");
+      return sel.length + " seleccionados";
+    }}
+    function msActiveFilter(kind) {{
+      // null = sin filtro; Set vacío = 0 resultados; Set = filtro parcial.
+      const opts = msOpts[kind] || [];
+      if (!msReady || !opts.length) return null;
+      if (msSel[kind].size === 0) return new Set();
+      if (msSel[kind].size >= opts.length) return null;
+      if (kind === "camada") return new Set([...msSel[kind]].map(Number));
+      const catalog = kind === "nivel" ? NIVELES : FASES;
+      const out = new Set();
+      msSel[kind].forEach(lab => {{
+        const i = catalog.indexOf(lab);
+        if (i >= 0) out.add(i);
+      }});
+      return out;
+    }}
+    function syncMsSelection(kind, nextOpts, preserve) {{
+      const opts = nextOpts.map(String);
+      const prevOpts = msOpts[kind] || [];
+      const prev = msSel[kind] || new Set();
+      msOpts[kind] = opts;
+      if (!preserve || !msReady) {{
+        msSel[kind] = new Set(opts); // default: Todos
+        return;
+      }}
+      if (prev.size === 0) {{
+        msSel[kind] = new Set(); // mantener Ninguno
+        return;
+      }}
+      const prevWasAll = prevOpts.length > 0 && prev.size >= prevOpts.length;
+      if (prevWasAll) {{
+        msSel[kind] = new Set(opts);
+        return;
+      }}
+      const kept = new Set(opts.filter(o => prev.has(o)));
+      // Si por cambio de categoría no queda nada, volver a Todos (evitar tabla vacía accidental).
+      msSel[kind] = kept.size ? kept : new Set(opts);
+    }}
+    function renderMsCombo(kind) {{
+      const root = document.getElementById("ms-" + kind);
+      if (!root) return;
+      const opts = msOpts[kind] || [];
+      const open = root.classList.contains("open");
+      const active = msIsPartial(kind) || msIsNone(kind);
+      root.innerHTML = `
+        <button type="button" class="ms-btn${{active ? " active-filter" : ""}}" data-ms-toggle="${{kind}}">
+          <span class="ms-label">${{esc(msSummary(kind))}}</span>
+          <span class="ms-caret">▼</span>
+        </button>
+        <div class="ms-panel" data-ms-panel="${{kind}}">
+          <div class="ms-actions">
+            <button type="button" data-ms-all="${{kind}}">Todos</button>
+            <button type="button" data-ms-none="${{kind}}">Ninguno</button>
+          </div>
+          ${{opts.length ? opts.map(opt => {{
+            const val = String(opt);
+            const on = msSel[kind].has(val) ? "checked" : "";
+            return `<label class="ms-opt"><input type="checkbox" value="${{esc(val)}}" ${{on}}/> ${{esc(val)}}</label>`;
+          }}).join("") : `<div class="ms-empty">Sin opciones</div>`}}
+        </div>`;
+      if (open) root.classList.add("open");
+      else root.classList.remove("open");
+    }}
+    function rebuildMsCombos(preserve) {{
+      ["camada","nivel","fase"].forEach(kind => {{
+        syncMsSelection(kind, msOptions(kind), preserve);
+        renderMsCombo(kind);
+      }});
+      msReady = true;
+    }}
+    function setMsAll(kind, on) {{
+      const opts = msOpts[kind] || [];
+      msSel[kind] = on ? new Set(opts) : new Set();
+      renderMsCombo(kind);
       scheduleRender(true);
+    }}
+    function toggleMsValue(kind, value, checked) {{
+      if (checked) msSel[kind].add(value);
+      else msSel[kind].delete(value);
+      renderMsCombo(kind);
+      scheduleRender(true);
+    }}
+    function closeAllMs(exceptKind) {{
+      document.querySelectorAll(".ms-combo.open").forEach(el => {{
+        if (exceptKind && el.dataset.kind === exceptKind) return;
+        el.classList.remove("open");
+      }});
     }}
 
     function filtrarIndices() {{
@@ -303,28 +373,9 @@ def script_buscador(
       const scout = loadScout();
       const rangos = RANGOS.map(r => ({{key:r.key, min:_numVal("min-"+r.key), max:_numVal("max-"+r.key)}}))
         .filter(r => r.min !== null || r.max !== null);
-      // null = sin filtro; Set vacío = ninguna opción (0 resultados); Set parcial = filtro activo.
-      const camadasSel = selectedChipValues("camada");
-      const allCamadas = optionsCamada();
-      let filtroCamada = null;
-      if (allCamadas.length) {{
-        if (!camadasSel.length) filtroCamada = new Set();
-        else if (camadasSel.length < allCamadas.length) filtroCamada = new Set(camadasSel.map(Number));
-      }}
-      const nivelesSel = selectedChipValues("nivel");
-      const allNiveles = optionsNivel(cat);
-      let filtroNivel = null;
-      if (allNiveles.length) {{
-        if (!nivelesSel.length) filtroNivel = new Set();
-        else if (nivelesSel.length < allNiveles.length) filtroNivel = selectedChipIdx("nivel", NIVELES);
-      }}
-      const fasesSel = selectedChipValues("fase");
-      const allFases = optionsFase(cat);
-      let filtroFase = null;
-      if (allFases.length) {{
-        if (!fasesSel.length) filtroFase = new Set();
-        else if (fasesSel.length < allFases.length) filtroFase = selectedChipIdx("fase", FASES);
-      }}
+      const filtroCamada = msActiveFilter("camada");
+      const filtroNivel = msActiveFilter("nivel");
+      const filtroFase = msActiveFilter("fase");
       const out = [];
       for (let i = 0; i < ROWS.length; i++) {{
         const row = ROWS[i];
@@ -337,8 +388,8 @@ def script_buscador(
           const y = v(row,"anio_nac");
           if (y === "" || y == null || !filtroCamada.has(+y)) continue;
         }}
-        if (filtroNivel !== null && !intersectsIdx(v(row,"niveles"), filtroNivel)) continue;
-        if (filtroFase !== null && !intersectsIdx(v(row,"fases"), filtroFase)) continue;
+        if (!intersectsIdx(v(row,"niveles"), filtroNivel)) continue;
+        if (!intersectsIdx(v(row,"fases"), filtroFase)) continue;
         let ok = true;
         for (const r of rangos) {{
           const val = v(row, r.key);
@@ -636,14 +687,14 @@ def script_buscador(
       document.getElementById("f-nombre").value = "";
       document.getElementById("f-equipo").value = "";
       soloFichajes = false; activePresetId = null;
-      chipKeep = {{ camada: null, nivel: null, fase: null }};
+      msReady = false;
       document.getElementById("f-fichajes").classList.remove("active");
       document.querySelectorAll("#presets .btn-pill").forEach(b => b.classList.remove("active"));
       RANGOS.forEach(r => {{
         document.getElementById("min-" + r.key).value = r.def_min || "";
         document.getElementById("max-" + r.key).value = "";
       }});
-      rebuildContextChips(false);
+      rebuildMsCombos(false);
       scheduleRender(true);
     }}
 
@@ -691,7 +742,7 @@ def script_buscador(
     function iniciarApp() {{
       initTabs(); bindTableEvents();
       document.getElementById("f-cat").addEventListener("change", () => {{
-        rebuildContextChips(true);
+        rebuildMsCombos(true);
         scheduleRender(true);
       }});
       document.getElementById("f-perfil").addEventListener("change", () => scheduleRender(true));
@@ -704,11 +755,37 @@ def script_buscador(
       }});
       document.getElementById("f-export").addEventListener("click", exportCSV);
       document.getElementById("f-limpiar").addEventListener("click", limpiar);
-      document.querySelectorAll("[data-chip-all]").forEach(btn => {{
-        btn.addEventListener("click", () => setAllChips(btn.getAttribute("data-chip-all"), true));
+      document.addEventListener("click", e => {{
+        const toggle = e.target.closest("[data-ms-toggle]");
+        if (toggle) {{
+          e.preventDefault();
+          const kind = toggle.getAttribute("data-ms-toggle");
+          const root = document.getElementById("ms-" + kind);
+          const willOpen = root && !root.classList.contains("open");
+          closeAllMs();
+          if (willOpen) root.classList.add("open");
+          return;
+        }}
+        const allBtn = e.target.closest("[data-ms-all]");
+        if (allBtn) {{
+          e.preventDefault(); e.stopPropagation();
+          setMsAll(allBtn.getAttribute("data-ms-all"), true);
+          return;
+        }}
+        const noneBtn = e.target.closest("[data-ms-none]");
+        if (noneBtn) {{
+          e.preventDefault(); e.stopPropagation();
+          setMsAll(noneBtn.getAttribute("data-ms-none"), false);
+          return;
+        }}
+        if (!e.target.closest(".ms-combo")) closeAllMs();
       }});
-      document.querySelectorAll("[data-chip-none]").forEach(btn => {{
-        btn.addEventListener("click", () => setAllChips(btn.getAttribute("data-chip-none"), false));
+      document.addEventListener("change", e => {{
+        const inp = e.target;
+        if (!inp.matches || !inp.matches(".ms-combo input[type=checkbox]")) return;
+        const root = inp.closest(".ms-combo");
+        if (!root) return;
+        toggleMsValue(root.dataset.kind, inp.value, inp.checked);
       }});
       document.getElementById("detail-close").addEventListener("click", () => document.getElementById("detail-panel").classList.remove("open"));
       document.getElementById("cmp-clear").addEventListener("click", () => {{ compareIds = []; renderCompare(); scheduleRender(); }});
@@ -719,9 +796,12 @@ def script_buscador(
         window.print();
       }});
       document.addEventListener("keydown", e => {{
-        if (e.key === "Escape" && document.getElementById("compare-panel").classList.contains("open")) closeCompare();
+        if (e.key === "Escape") {{
+          closeAllMs();
+          if (document.getElementById("compare-panel").classList.contains("open")) closeCompare();
+        }}
       }});
-      buildRangos(); buildPresets(); rebuildContextChips(false); render(true);
+      buildRangos(); buildPresets(); rebuildMsCombos(false); render(true);
     }}
 {arranque}
 """
