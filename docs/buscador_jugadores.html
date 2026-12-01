@@ -100,11 +100,80 @@
     #detail-panel .stats-grid span { display:block; font-size:11px; color:var(--muted); }
     #detail-panel textarea { width:100%; min-height:80px; resize:vertical; margin-top:6px; }
     #detail-close { position:absolute; top:12px; right:14px; background:none; border:none; font-size:22px; cursor:pointer; color:var(--muted); }
-    #compare-panel { display:none; position:fixed; bottom:0; left:0; right:0; max-height:40vh; overflow:auto;
-      background:var(--paper); border-top:2px solid var(--accent); box-shadow:0 -4px 24px rgba(0,0,0,.1);
-      z-index:99; padding:12px 20px; }
-    #compare-panel.open { display:block; }
-    #compare-panel h4 { margin:0 0 10px; font-size:14px; }
+    #compare-panel { display:none; position:fixed; inset:0; z-index:120;
+      background:rgba(15,23,42,.45); padding:0; }
+    #compare-panel.open { display:flex; align-items:stretch; justify-content:stretch; }
+    #compare-panel .cmp-shell { flex:1; display:flex; flex-direction:column; background:var(--bg);
+      width:100%; height:100%; overflow:hidden; }
+    #compare-panel .cmp-bar { display:flex; flex-wrap:wrap; align-items:center; gap:10px;
+      padding:14px 20px; background:var(--paper); border-bottom:1px solid var(--line); flex-shrink:0; }
+    #compare-panel .cmp-bar h2 { margin:0; font-size:18px; flex:1; min-width:160px; }
+    #compare-panel .cmp-bar .cmp-actions { display:flex; flex-wrap:wrap; gap:8px; }
+    #compare-content { flex:1; overflow:auto; padding:20px; }
+    #compare-content .cmp-table-wrap { background:var(--paper); border:1px solid var(--line);
+      border-radius:14px; padding:18px 20px; max-width:1100px; margin:0 auto; }
+    #compare-content .cmp-meta { color:var(--muted); font-size:13px; margin:0 0 14px; }
+    #compare-content table { width:100%; border-collapse:collapse; font-size:14px; }
+    #compare-content th, #compare-content td { border-bottom:1px solid var(--line); padding:10px 12px;
+      text-align:center; }
+    #compare-content th:first-child, #compare-content td:first-child { text-align:left; }
+    #compare-content thead th { background:#f8fafc; position:sticky; top:0; z-index:1; font-size:13px;
+      text-transform:none; letter-spacing:0; color:var(--text); cursor:default; }
+    #compare-content thead th:hover { color:var(--text); }
+    #compare-content .cmp-win { font-weight:700; color:var(--accent); background:var(--accent-soft); }
+    #compare-content .cmp-player { font-size:15px; font-weight:700; }
+    #compare-content .cmp-sub { display:block; font-weight:400; color:var(--muted); font-size:12px; margin-top:2px; }
+    @media print {
+      @page { size: A4 portrait; margin: 8mm; }
+      html, body {
+        width: 100% !important; height: auto !important; margin: 0 !important; padding: 0 !important;
+        background: #fff !important; overflow: hidden !important;
+      }
+      body * { visibility: hidden !important; }
+      #compare-panel, #compare-panel * { visibility: visible !important; }
+      #loading, #detail-panel, .layout, #login { display: none !important; }
+      #compare-panel {
+        position: absolute !important; inset: 0 auto auto 0 !important;
+        display: block !important; width: 100% !important; height: auto !important;
+        max-height: none !important; background: #fff !important; padding: 0 !important;
+        box-shadow: none !important; overflow: visible !important;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+      }
+      #compare-panel .cmp-shell {
+        display: block !important; height: auto !important; overflow: visible !important;
+        background: #fff !important;
+      }
+      #compare-panel .cmp-bar {
+        padding: 0 0 4mm 0 !important; border: none !important; background: transparent !important;
+        gap: 0 !important;
+      }
+      #compare-panel .cmp-bar h2 { font-size: 13pt !important; }
+      #compare-panel .cmp-bar .cmp-actions { display: none !important; }
+      #compare-content {
+        overflow: visible !important; padding: 0 !important; flex: none !important;
+      }
+      #compare-content .cmp-table-wrap {
+        border: none !important; border-radius: 0 !important; max-width: none !important;
+        padding: 0 !important; margin: 0 !important; background: #fff !important;
+        page-break-inside: avoid !important; break-inside: avoid !important;
+      }
+      #compare-content .cmp-meta { font-size: 8pt !important; margin: 0 0 2mm 0 !important; }
+      #compare-content table {
+        width: 100% !important; font-size: 8.5pt !important; table-layout: fixed !important;
+        page-break-inside: avoid !important; break-inside: avoid !important;
+      }
+      #compare-content th, #compare-content td {
+        padding: 1.2mm 1.5mm !important; border-bottom: 0.3pt solid #cbd5e1 !important;
+        line-height: 1.15 !important; vertical-align: middle !important;
+      }
+      #compare-content thead th {
+        position: static !important; background: #f1f5f9 !important; font-size: 8pt !important;
+        padding-top: 2mm !important; padding-bottom: 2mm !important;
+      }
+      #compare-content .cmp-player { font-size: 9pt !important; }
+      #compare-content .cmp-sub { font-size: 7pt !important; margin-top: 0.5mm !important; }
+      #compare-content .cmp-win { background: #eff6ff !important; }
+    }
     @media (max-width:900px) { .rangos-grid { grid-template-columns:repeat(2,1fr); } }
     .login-wrap { max-width:420px; margin:6vh auto 0; }
     .login-card { background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:24px; }
@@ -123,7 +192,7 @@
   <div class="layout">
     <header>
       <h1>Scouting de jugadores</h1>
-      <p class="subtitle">Formativas + Mayores · Masculino · Analítica avanzada · Actualizado: 13/07/2026</p>
+      <p class="subtitle">Formativas + Mayores + Liga Metropolitana + Liga Federal · Masculino · Analítica avanzada · Actualizado: 01/12/2026</p>
     </header>
 
     <div id="login" class="login-wrap">
@@ -146,7 +215,7 @@
     <section>
       <div class="toolbar">
         <label class="fld">Categoría
-          <select id="f-cat"><option value="">Todas</option><option value="U13">U13</option><option value="U15">U15</option><option value="U17">U17</option><option value="U21">U21</option><option value="SUP">SUP</option></select>
+          <select id="f-cat"><option value="">Todas</option><option value="U13">U13</option><option value="U15">U15</option><option value="U17">U17</option><option value="U21">U21</option><option value="SUP">SUP</option><option value="METRO">METRO</option><option value="LF">LF</option></select>
         </label>
         <label class="fld">Perfil
           <select id="f-perfil"><option value="">Todos</option><option value="Especialista 3&D">Especialista 3&D</option><option value="Protector de Aro">Protector de Aro</option><option value="Base Conductor">Base Conductor</option><option value="Anotador de Volumen">Anotador de Volumen</option><option value="Generador Perimetral">Generador Perimetral</option><option value="Interno de Rol">Interno de Rol</option><option value="Muestra insuficiente">Muestra insuficiente</option></select>
@@ -167,7 +236,7 @@
         <summary>Filtros por estadística (rango mín–máx, combinables)</summary>
         <div class="rangos-grid" id="rangos"></div>
       </details>
-      <p class="note">Clic en encabezado para ordenar. TS% y eFG% son de temporada. Percentiles (Pct) son relativos a la categoría. Perfiles vía clustering K-Means (PJ≥5). Seguimiento y notas se guardan en tu navegador.</p>
+      <p class="note">Marcá ⚖ (hasta 4) para comparar jugadores. Clic en encabezado para ordenar. TS% y eFG% son de temporada. Percentiles (Pct) son relativos a la categoría. Perfiles vía clustering K-Means (PJ≥5). Seguimiento y notas se guardan en tu navegador.</p>
       <div class="tablewrap">
         <table>
           <thead><tr id="thead"></tr></thead>
@@ -223,14 +292,24 @@
     <button type="button" id="detail-close" title="Cerrar">×</button>
     <div id="detail-content"></div>
   </div>
-  <div id="compare-panel">
-    <h4>Comparador <button type="button" class="btn-pill" id="cmp-clear" style="margin-left:8px">Limpiar</button></h4>
-    <div id="compare-content"></div>
+  <div id="compare-panel" role="dialog" aria-modal="true" aria-labelledby="cmp-title">
+    <div class="cmp-shell">
+      <div class="cmp-bar">
+        <h2 id="cmp-title">Comparativa de jugadores</h2>
+        <div class="cmp-actions">
+          <button type="button" class="btn" id="cmp-copy">Copiar texto</button>
+          <button type="button" class="btn" id="cmp-print">Imprimir / PDF</button>
+          <button type="button" class="btn-pill" id="cmp-clear">Limpiar</button>
+          <button type="button" class="btn-pill" id="cmp-close" title="Cerrar">Cerrar</button>
+        </div>
+      </div>
+      <div id="compare-content"></div>
+    </div>
   </div>
 
   <script>
 
-    const DATA_BOOT = {"mode": "enc", "crypto": {"url": "buscador/data.enc", "salt": "8T7uNG2aFqdnk4PwJtx+TA==", "iv": "r6f0nT78Lhl0/gdZ", "iter": 200000, "dklen": 32}};
+    const DATA_BOOT = {"mode": "enc", "crypto": {"url": "buscador/data.enc", "salt": "AMfRKEXqb3mHPO94FvU2+Q==", "iv": "xRxIlEEysUJ8eFIs", "iter": 200000, "dklen": 32}};
     const SCOUT_KEY = "scouting_formativas_2026";
     const PERFIL_CLASS = {"Especialista 3&D": "perfil-Especialista-3-D", "Protector de Aro": "perfil-Protector-de-Aro", "Base Conductor": "perfil-Base-Conductor", "Anotador de Volumen": "perfil-Anotador-de-Volumen", "Generador Perimetral": "perfil-Generador-Perimetral", "Interno de Rol": "perfil-Interno-de-Rol", "Muestra insuficiente": "perfil-Muestra-insuficiente"};
     const ROW_H = 34;
@@ -306,7 +385,11 @@
     function v(row, k) { const i = KEY[k]; return i == null ? "" : row[i]; }
     function perfilName(row) { return PERFIL_NAMES[v(row,"pf")] || ""; }
     function perfilCls(p) { return PERFIL_CLASS[p] || "perfil-Muestra-insuficiente"; }
-    function playerIdRow(row) { return String(v(row,"pid") || v(row,"nombre_completo") + "|" + v(row,"cat")); }
+    // pid + cat + equipo: mismo jugador en Echagüe A y B (o SUP vs METRO) = filas distintas.
+    function playerIdRow(row) {
+      const base = String(v(row,"pid") || v(row,"nombre_completo") || "");
+      return base + "|" + String(v(row,"cat") || "") + "|" + String(v(row,"equipo") || "");
+    }
     function fichaUrl(purl) { if (!purl) return ""; return purl.startsWith("http") ? purl : "https://argentina.basketball" + purl; }
 
     function initData(pack) {
@@ -323,11 +406,23 @@
       throw new Error("El navegador no soporta descompresión gzip.");
     }
 
+    function _b64ToBuf(s) {
+      const bin = atob(s); const a = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+      return a.buffer;
+    }
+
     async function loadPlainData() {
       document.getElementById("loading").style.display = "flex";
-      const r = await fetch(DATA_BOOT.url, {cache:"no-cache"});
-      if (!r.ok) throw new Error("No se pudo cargar " + DATA_BOOT.url);
-      const gz = await r.arrayBuffer();
+      let gz;
+      if (DATA_BOOT.mode === "b64gz" && DATA_BOOT.data) {
+        // Embebido: funciona al abrir el HTML en file:// (sin servidor).
+        gz = _b64ToBuf(DATA_BOOT.data);
+      } else {
+        const r = await fetch(DATA_BOOT.url, {cache:"no-cache"});
+        if (!r.ok) throw new Error("No se pudo cargar " + DATA_BOOT.url + " (abrí el HTML vía http://localhost o usá la versión embebida)");
+        gz = await r.arrayBuffer();
+      }
       const raw = await gunzipBytes(gz);
       initData(JSON.parse(new TextDecoder().decode(raw)));
       document.getElementById("loading").style.display = "none";
@@ -588,26 +683,106 @@
       panel.classList.add("open");
     }
 
+    const CMP_METRICS = [
+      {key:"cat", label:"Categoría", higher:null},
+      {key:"pj", label:"PJ", higher:true},
+      {key:"edad", label:"Edad", higher:null},
+      {key:"min_p", label:"Min/p", higher:true},
+      {key:"pts_p", label:"Pts/p", higher:true},
+      {key:"ts_pct", label:"TS%", higher:true},
+      {key:"efg_pct", label:"eFG%", higher:true},
+      {key:"val_min", label:"Val/Min", higher:true},
+      {key:"reb_p", label:"Reb/p", higher:true},
+      {key:"ast_p", label:"Ast/p", higher:true},
+      {key:"ast_per", label:"Ast/Per", higher:true},
+      {key:"per_p", label:"Per/p", higher:false},
+      {key:"rob_p", label:"Rob/p", higher:true},
+      {key:"tap_p", label:"Tap/p", higher:true},
+      {key:"val_p", label:"Val/p", higher:true},
+      {key:"t2_pct", label:"2P%", higher:true},
+      {key:"t3_pct", label:"3P%", higher:true},
+      {key:"tl_pct", label:"TL%", higher:true},
+      {key:"perfil", label:"Perfil", higher:null},
+    ];
+
+    function compareRows() {
+      return compareIds.map(id => ROWS.find(r => playerIdRow(r) === id)).filter(Boolean);
+    }
+
+    function closeCompare() {
+      document.getElementById("compare-panel").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
     function renderCompare() {
       const panel = document.getElementById("compare-panel");
       const cont = document.getElementById("compare-content");
-      if (!compareIds.length) { panel.classList.remove("open"); cont.innerHTML = ""; return; }
-      const rows = compareIds.map(id => ROWS.find(r => playerIdRow(r) === id)).filter(Boolean);
-      if (!rows.length) { panel.classList.remove("open"); return; }
-      const metrics = ["cat","pj","min_p","pts_p","ts_pct","efg_pct","val_min","reb_p","ast_p","per_p","perfil"];
-      let html = "<table><thead><tr><th>Métrica</th>";
-      rows.forEach(r => { html += `<th>${esc(v(r,"nombre_completo"))}</th>`; });
+      if (!compareIds.length) { closeCompare(); cont.innerHTML = ""; return; }
+      const rows = compareRows();
+      if (!rows.length) { closeCompare(); return; }
+      const names = rows.map(r => v(r,"nombre_completo")).join(" · ");
+      let html = `<div class="cmp-table-wrap">
+        <p class="cmp-meta">Scouting Formativas GES · Comparativa · ${esc(names)}</p>
+        <table><thead><tr><th>Métrica</th>`;
+      rows.forEach(r => {
+        const eq = v(r,"equipo");
+        const edad = v(r,"edad");
+        html += `<th><span class="cmp-player">${esc(v(r,"nombre_completo"))}</span>
+          <span class="cmp-sub">${esc(v(r,"cat"))}${eq ? " · " + esc(eq) : ""}${edad ? " · " + edad + " años" : ""}</span></th>`;
+      });
       html += "</tr></thead><tbody>";
-      metrics.forEach(m => {
-        html += `<tr><td><b>${m}</b></td>`;
-        rows.forEach(r => {
-          const val = m === "perfil" ? perfilName(r) : v(r, m);
-          html += `<td>${esc(val!==""?val:"-")}</td>`;
+      CMP_METRICS.forEach(m => {
+        const vals = rows.map(r => m.key === "perfil" ? perfilName(r) : v(r, m.key));
+        let best = null;
+        if (m.higher !== null && rows.length > 1) {
+          const nums = vals.map(x => (x === "" || x == null || isNaN(+x)) ? null : +x);
+          const usable = nums.filter(x => x !== null);
+          if (usable.length) best = m.higher ? Math.max(...usable) : Math.min(...usable);
+        }
+        html += `<tr><td><b>${esc(m.label)}</b></td>`;
+        vals.forEach(val => {
+          const num = (val === "" || val == null || isNaN(+val)) ? null : +val;
+          const win = best !== null && num === best;
+          html += `<td class="${win ? "cmp-win" : ""}">${esc(val!==""&&val!=null?val:"-")}</td>`;
         });
         html += "</tr>";
       });
-      html += "</tbody></table>";
-      cont.innerHTML = html; panel.classList.add("open");
+      html += "</tbody></table></div>";
+      cont.innerHTML = html;
+      panel.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function copyCompareText() {
+      const rows = compareRows();
+      if (!rows.length) return;
+      const headers = ["Métrica"].concat(rows.map(r => {
+        const eq = v(r,"equipo");
+        return v(r,"nombre_completo") + " (" + v(r,"cat") + (eq ? " · " + eq : "") + ")";
+      }));
+      const lines = [headers.join("\t")];
+      CMP_METRICS.forEach(m => {
+        const vals = rows.map(r => {
+          const val = m.key === "perfil" ? perfilName(r) : v(r, m.key);
+          return val === "" || val == null ? "-" : String(val);
+        });
+        lines.push([m.label].concat(vals).join("\t"));
+      });
+      const text = lines.join("\n");
+      const btn = document.getElementById("cmp-copy");
+      const done = () => {
+        const prev = btn.textContent; btn.textContent = "¡Copiado!";
+        setTimeout(() => { btn.textContent = prev; }, 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => {
+          const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
+          ta.select(); document.execCommand("copy"); document.body.removeChild(ta); done();
+        });
+      } else {
+        const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta);
+        ta.select(); document.execCommand("copy"); document.body.removeChild(ta); done();
+      }
     }
 
     function exportCSV() {
@@ -674,7 +849,7 @@
         if (!tr) return;
         const id = playerIdRow(ROWS[+tr.dataset.idx]);
         if (e.target.checked) {
-          if (compareIds.length >= 3) { e.target.checked = false; return; }
+          if (compareIds.length >= 4) { e.target.checked = false; return; }
           compareIds.push(id);
         } else {
           compareIds = compareIds.filter(x => x !== id);
@@ -702,6 +877,15 @@
       document.getElementById("f-limpiar").addEventListener("click", limpiar);
       document.getElementById("detail-close").addEventListener("click", () => document.getElementById("detail-panel").classList.remove("open"));
       document.getElementById("cmp-clear").addEventListener("click", () => { compareIds = []; renderCompare(); scheduleRender(); });
+      document.getElementById("cmp-close").addEventListener("click", closeCompare);
+      document.getElementById("cmp-copy").addEventListener("click", copyCompareText);
+      document.getElementById("cmp-print").addEventListener("click", () => {
+        // Forzar una sola hoja A4: márgenes estrechos + layout compacto (CSS @media print).
+        window.print();
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && document.getElementById("compare-panel").classList.contains("open")) closeCompare();
+      });
       buildRangos(); buildPresets(); render(true);
     }
     const _b64d = s => {
