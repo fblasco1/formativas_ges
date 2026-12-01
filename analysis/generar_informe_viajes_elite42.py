@@ -20,7 +20,7 @@ import csv
 import json
 import statistics
 from pathlib import Path
-from typing import Dict, List, Optional, Set, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "outputs" / "viajes_elite42"
@@ -149,10 +149,25 @@ def _metricas_nivel(
             "grupo_mixto_alt": _grupo_mixto(c["region"], "NC_OS") if con_mixta else "",
             "lat": c["lat"],
             "lon": c["lon"],
+            # Sin regionalizar (todo el nivel) — aliases históricos
             "mas_lejana": "—",
             "dist_lejana": None,
             "mas_corta": "—",
             "dist_corta": None,
+            # Por región
+            "mas_lejana_region": "—",
+            "dist_lejana_region": None,
+            "mas_corta_region": "—",
+            "dist_corta_region": None,
+            # Por grupo mixto NO–CS / NC–OS
+            "mas_lejana_mixta": "—",
+            "dist_lejana_mixta": None,
+            "mas_corta_mixta": "—",
+            "dist_corta_mixta": None,
+            "mas_lejana_mixta_alt": "—",
+            "dist_lejana_mixta_alt": None,
+            "mas_corta_mixta_alt": "—",
+            "dist_corta_mixta_alt": None,
             "media_regionalizado": None,
             "media_sin_region": None,
             "media_mixta": None,
@@ -168,8 +183,11 @@ def _metricas_nivel(
             continue
 
         i = c["_idx"]
-        lejana_eq, lejana_d = "—", None
-        corta_eq, corta_d = "—", None
+        # [corta_eq, corta_d, lejana_eq, lejana_d]
+        ex_nivel: List[Any] = ["—", None, "—", None]
+        ex_region: List[Any] = ["—", None, "—", None]
+        ex_mixta: List[Any] = ["—", None, "—", None]
+        ex_mixta_alt: List[Any] = ["—", None, "—", None]
         dists_nivel: List[float] = []
         dists_region: List[float] = []
         dists_mixta: List[float] = []
@@ -178,6 +196,13 @@ def _metricas_nivel(
         dists_nc: List[float] = []
         dists_os: List[float] = []
         grupo = _grupo_mixto(c["region"], "NO_CS")
+        grupo_alt = _grupo_mixto(c["region"], "NC_OS")
+
+        def _upd_extremos(ex: List[Any], d: float, eq: str) -> None:
+            if ex[1] is None or d < ex[1]:
+                ex[0], ex[1] = eq, d
+            if ex[3] is None or d > ex[3]:
+                ex[2], ex[3] = eq, d
 
         for o in geo:
             if o["_idx"] == i:
@@ -186,16 +211,18 @@ def _metricas_nivel(
             if d is None:
                 continue
             dists_nivel.append(d)
-            if lejana_d is None or d > lejana_d:
-                lejana_d, lejana_eq = d, o["equipo"]
-            if corta_d is None or d < corta_d:
-                corta_d, corta_eq = d, o["equipo"]
+            _upd_extremos(ex_nivel, d, o["equipo"])
             if o["region"] == c["region"]:
                 dists_region.append(d)
+                _upd_extremos(ex_region, d, o["equipo"])
             if con_mixta:
                 o_grupo = _grupo_mixto(o["region"], "NO_CS")
+                o_grupo_alt = _grupo_mixto(o["region"], "NC_OS")
                 if o_grupo == grupo and grupo:
                     dists_mixta.append(d)
+                    _upd_extremos(ex_mixta, d, o["equipo"])
+                if o_grupo_alt == grupo_alt and grupo_alt:
+                    _upd_extremos(ex_mixta_alt, d, o["equipo"])
                 if o["region"] in GRUPO_NORTE_OESTE:
                     dists_no.append(d)
                 if o["region"] in GRUPO_CENTRO_SUR:
@@ -205,12 +232,37 @@ def _metricas_nivel(
                 if o["region"] in GRUPO_OESTE_SUR:
                     dists_os.append(d)
 
+        def _pack(ex: List[Any]) -> Tuple[str, Optional[float], str, Optional[float]]:
+            return (
+                ex[0],
+                round(ex[1], 1) if ex[1] is not None else None,
+                ex[2],
+                round(ex[3], 1) if ex[3] is not None else None,
+            )
+
+        c_n, d_cn, l_n, d_ln = _pack(ex_nivel)
+        c_r, d_cr, l_r, d_lr = _pack(ex_region)
+        c_m, d_cm, l_m, d_lm = _pack(ex_mixta)
+        c_a, d_ca, l_a, d_la = _pack(ex_mixta_alt)
+
         base.update(
             {
-                "mas_lejana": lejana_eq,
-                "dist_lejana": round(lejana_d, 1) if lejana_d is not None else None,
-                "mas_corta": corta_eq,
-                "dist_corta": round(corta_d, 1) if corta_d is not None else None,
+                "mas_corta": c_n,
+                "dist_corta": d_cn,
+                "mas_lejana": l_n,
+                "dist_lejana": d_ln,
+                "mas_corta_region": c_r,
+                "dist_corta_region": d_cr,
+                "mas_lejana_region": l_r,
+                "dist_lejana_region": d_lr,
+                "mas_corta_mixta": c_m,
+                "dist_corta_mixta": d_cm,
+                "mas_lejana_mixta": l_m,
+                "dist_lejana_mixta": d_lm,
+                "mas_corta_mixta_alt": c_a,
+                "dist_corta_mixta_alt": d_ca,
+                "mas_lejana_mixta_alt": l_a,
+                "dist_lejana_mixta_alt": d_la,
                 "media_regionalizado": (
                     round(statistics.mean(dists_region), 1) if dists_region else None
                 ),
@@ -540,8 +592,12 @@ def generar(out: Path = OUT_HTML) -> Path:
             <th>Región</th>
             <th class="mixta-only">Grupo mixto</th>
             <th>Dirección</th>
-            <th>Más lejana (km)</th>
-            <th>Más corta (km)</th>
+            <th>Más cerca · región</th>
+            <th>Más lejos · región</th>
+            <th class="mixta-only">Más cerca · mixto</th>
+            <th class="mixta-only">Más lejos · mixto</th>
+            <th>Más cerca · sin reg.</th>
+            <th>Más lejos · sin reg.</th>
             <th>Media km regionalizado</th>
             <th class="mixta-only">Media km Norte–Oeste</th>
             <th class="mixta-only">Media km Centro–Sur</th>
@@ -691,14 +747,11 @@ function renderTablaYMapa(n) {{
     `${{n.nombre}} (${{n.rango}}) · ${{equipos.length}}/${{n.n_equipos}} equipos${{filtroLabel}}`;
 
   const tbody = document.getElementById('tbody');
+  const pair = (nombre, dist) => dist == null
+    ? '—'
+    : `${{nombre || '—'}} <span class="num">(${{fmt(dist)}})</span>`;
   tbody.innerHTML = equipos.map(e => {{
     const color = COLORS[e.region] || '#64748b';
-    const lejana = e.dist_lejana == null
-      ? '—'
-      : `${{e.mas_lejana}} <span class="num">(${{fmt(e.dist_lejana)}})</span>`;
-    const corta = e.dist_corta == null
-      ? '—'
-      : `${{e.mas_corta}} <span class="num">(${{fmt(e.dist_corta)}})</span>`;
     const noVal = e.region === 'NORTE' || e.region === 'OESTE' ? fmt(e.media_norte_oeste) : '—';
     const csVal = e.region === 'CENTRO' || e.region === 'SUR' ? fmt(e.media_centro_sur) : '—';
     return `<tr>
@@ -709,8 +762,12 @@ function renderTablaYMapa(n) {{
       <td class="region" style="color:${{color}}">${{e.region}}</td>
       <td class="mixta-only">${{e.grupo_mixto || '—'}}</td>
       <td>${{e.direccion || '—'}}</td>
-      <td>${{lejana}}</td>
-      <td>${{corta}}</td>
+      <td>${{pair(e.mas_corta_region, e.dist_corta_region)}}</td>
+      <td>${{pair(e.mas_lejana_region, e.dist_lejana_region)}}</td>
+      <td class="mixta-only">${{pair(e.mas_corta_mixta, e.dist_corta_mixta)}}</td>
+      <td class="mixta-only">${{pair(e.mas_lejana_mixta, e.dist_lejana_mixta)}}</td>
+      <td>${{pair(e.mas_corta, e.dist_corta)}}</td>
+      <td>${{pair(e.mas_lejana, e.dist_lejana)}}</td>
       <td class="num">${{fmt(e.media_regionalizado)}}</td>
       <td class="mixta-only num">${{noVal}}</td>
       <td class="mixta-only num">${{csVal}}</td>
@@ -723,10 +780,10 @@ function renderTablaYMapa(n) {{
   const mNO = avg(equipos.filter(e => e.region === 'NORTE' || e.region === 'OESTE').map(e => e.media_norte_oeste));
   const mCS = avg(equipos.filter(e => e.region === 'CENTRO' || e.region === 'SUR').map(e => e.media_centro_sur));
   const colspanDir = n.con_mixta ? 7 : 6;
+  const padExt = n.con_mixta ? 6 : 4;
   document.getElementById('tfoot').innerHTML = `<tr>
     <td colspan="${{colspanDir}}"><strong>Promedio (${{equipos.length}} equipos)</strong></td>
-    <td class="num">—</td>
-    <td class="num">—</td>
+    ${{Array(padExt).fill('<td class="num">—</td>').join('')}}
     <td class="num"><strong>${{fmt(mReg)}}</strong></td>
     <td class="mixta-only num"><strong>${{fmt(mNO)}}</strong></td>
     <td class="mixta-only num"><strong>${{fmt(mCS)}}</strong></td>

@@ -1740,6 +1740,24 @@ function mediaMixtoClub(e, mixScheme) {
   return e.media_mixta;
 }
 
+function pairCercaLejos(nombre, dist) {
+  if (dist == null) return '—';
+  return `${nombre || '—'} <span class="num">(${fmtKm(dist)})</span>`;
+}
+
+function extremosMixto(e, mixScheme) {
+  if (mixScheme === 'NC_OS') {
+    return {
+      cerca: pairCercaLejos(e.mas_corta_mixta_alt, e.dist_corta_mixta_alt),
+      lejos: pairCercaLejos(e.mas_lejana_mixta_alt, e.dist_lejana_mixta_alt),
+    };
+  }
+  return {
+    cerca: pairCercaLejos(e.mas_corta_mixta, e.dist_corta_mixta),
+    lejos: pairCercaLejos(e.mas_lejana_mixta, e.dist_lejana_mixta),
+  };
+}
+
 function htmlClubsTable(dn, mixScheme) {
   const rows = (dn.equipos || []).map(e => {
     const color = COLORS[e.region] || '#64748b';
@@ -1749,22 +1767,21 @@ function htmlClubsTable(dn, mixScheme) {
     if (st === 'ASCIENDE') badge = '<span class="chip-r asc">ASC</span>';
     else if (st === 'DESCIENDE') badge = '<span class="chip-r desc">DESC</span>';
     else if (st === 'MANTIENE') badge = '<span class="chip-r keep">=</span>';
-    const cerca = e.dist_corta == null
-      ? '—'
-      : `${e.mas_corta || '—'} <span class="num">(${fmtKm(e.dist_corta)})</span>`;
-    const lejos = e.dist_lejana == null
-      ? '—'
-      : `${e.mas_lejana || '—'} <span class="num">(${fmtKm(e.dist_lejana)})</span>`;
+    const mix = extremosMixto(e, mixScheme);
     return `<tr>
       <td class="pos">${e.pos}</td>
       <td class="club">${e.equipo} ${badge}</td>
       <td class="region" style="color:${color}">${e.region}</td>
       <td>${g}</td>
       <td class="num">${fmtKm(e.media_regionalizado)}</td>
+      <td>${pairCercaLejos(e.mas_corta_region, e.dist_corta_region)}</td>
+      <td>${pairCercaLejos(e.mas_lejana_region, e.dist_lejana_region)}</td>
       <td class="num">${fmtKm(mediaMixtoClub(e, mixScheme))}</td>
+      <td>${mix.cerca}</td>
+      <td>${mix.lejos}</td>
       <td class="num">${fmtKm(e.media_sin_region)}</td>
-      <td>${cerca}</td>
-      <td>${lejos}</td>
+      <td>${pairCercaLejos(e.mas_corta, e.dist_corta)}</td>
+      <td>${pairCercaLejos(e.mas_lejana, e.dist_lejana)}</td>
     </tr>`;
   }).join('');
   return `
@@ -1775,10 +1792,14 @@ function htmlClubsTable(dn, mixScheme) {
             <th>#</th><th>Equipo (proyección 2027)</th><th>Región</th>
             <th>Grupo mixto</th>
             <th class="num">Media región</th>
+            <th>Más cerca · región</th>
+            <th>Más lejos · región</th>
             <th class="num">Media grupo mixto</th>
-            <th class="num">Sin regionalizar</th>
-            <th>Más cerca</th>
-            <th>Más lejos</th>
+            <th>Más cerca · mixto</th>
+            <th>Más lejos · mixto</th>
+            <th class="num">Media sin regionalizar</th>
+            <th>Más cerca · sin reg.</th>
+            <th>Más lejos · sin reg.</th>
           </tr>
         </thead>
         <tbody>${rows}</tbody>
@@ -1904,9 +1925,12 @@ function renderNvMap(equipos, mixScheme) {
       radius: 8, color: '#fff', weight: 2, fillColor: color, fillOpacity: 0.92
     }).addTo(layer);
     const g = mixScheme === 'NC_OS' ? (e.grupo_mixto_alt || '') : (e.grupo_mixto || '');
+    const mix = extremosMixto(e, mixScheme);
     mk.bindPopup(
       `<strong>${e.equipo}</strong><br>${e.region}${g ? ' · ' + g : ''}<br>` +
-      `<small>Media región ${fmtKm(e.media_regionalizado)} km · sin reg. ${fmtKm(e.media_sin_region)} km</small>`
+      `<small>Región: media ${fmtKm(e.media_regionalizado)} · cerca ${pairCercaLejos(e.mas_corta_region, e.dist_corta_region)} · lejos ${pairCercaLejos(e.mas_lejana_region, e.dist_lejana_region)}<br>` +
+      `Mixto: media ${fmtKm(mediaMixtoClub(e, mixScheme))} · cerca ${mix.cerca} · lejos ${mix.lejos}<br>` +
+      `Sin reg.: media ${fmtKm(e.media_sin_region)} · cerca ${pairCercaLejos(e.mas_corta, e.dist_corta)} · lejos ${pairCercaLejos(e.mas_lejana, e.dist_lejana)}</small>`
     );
     bounds.push([e.lat, e.lon]);
   }
