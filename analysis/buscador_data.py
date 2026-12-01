@@ -6,7 +6,7 @@ from __future__ import annotations
 import base64
 import gzip
 import json
-from typing import Dict, List, Tuple
+from typing import Dict, List, Sequence, Tuple
 
 from analysis.buscador_metrics import PERFILES, PERFIL_INSUFICIENTE
 
@@ -17,6 +17,7 @@ ROW_SCHEMA: Tuple[str, ...] = (
     "equipo",
     "cat",
     "edad",
+    "anio_nac",
     "pj",
     "min_p",
     "pts_p",
@@ -44,10 +45,35 @@ ROW_SCHEMA: Tuple[str, ...] = (
     "tl_pct",
     "pf",  # índice de perfil
     "purl",
+    "fases",  # índices al catálogo pack["f"]
+    "niveles",  # índices al catálogo pack["n"]
 )
 
 PERFIL_NAMES: Tuple[str, ...] = tuple(PERFILES) + (PERFIL_INSUFICIENTE,)
 _PERFIL_IDX: Dict[str, int] = {n: i for i, n in enumerate(PERFIL_NAMES)}
+
+# Orden preferido de niveles en filtros (el resto se agrega al final).
+NIVELES_ORDEN: Tuple[str, ...] = (
+    "Interconferencia A",
+    "Interconferencia B",
+    "Nivel 1",
+    "Nivel 2",
+    "Nivel 3",
+    "Clasificatorio",
+    "Reclasificación",
+    "Copa Oro",
+    "Copa Plata",
+    "Copa Bronce",
+    "Pre Liga",
+    "Reclasificación Superior",
+    "Clasificación LF",
+    "Playoffs Metro",
+    "Fase Regular",
+    "Playoffs LF",
+    "LFF",
+    "Playoffs",
+    "Otro",
+)
 
 
 def _cell(value: object) -> object:
@@ -56,7 +82,22 @@ def _cell(value: object) -> object:
     return value
 
 
-def row_from_jugador(j: Dict[str, object]) -> List[object]:
+def _idx_list(values: Sequence[object], catalog_idx: Dict[str, int]) -> List[int]:
+    out: List[int] = []
+    for raw in values or []:
+        key = str(raw)
+        i = catalog_idx.get(key)
+        if i is not None:
+            out.append(i)
+    return out
+
+
+def row_from_jugador(
+    j: Dict[str, object],
+    *,
+    fase_idx: Dict[str, int],
+    nivel_idx: Dict[str, int],
+) -> List[object]:
     perfil = str(j.get("perfil") or PERFIL_INSUFICIENTE)
     return [
         _cell(j.get("pid")),
@@ -64,6 +105,7 @@ def row_from_jugador(j: Dict[str, object]) -> List[object]:
         _cell(j.get("equipo")),
         _cell(j.get("cat")),
         _cell(j.get("edad")),
+        _cell(j.get("anio_nac")),
         _cell(j.get("pj")),
         _cell(j.get("min_p")),
         _cell(j.get("pts_p")),
@@ -91,15 +133,57 @@ def row_from_jugador(j: Dict[str, object]) -> List[object]:
         _cell(j.get("tl_pct")),
         _PERFIL_IDX.get(perfil, len(PERFIL_NAMES) - 1),
         _cell(j.get("purl")),
+        _idx_list(j.get("fases") or [], fase_idx),
+        _idx_list(j.get("niveles") or [], nivel_idx),
     ]
 
 
+def _catalogo_fases(jugadores: List[Dict[str, object]]) -> List[str]:
+    return sorted({str(f) for j in jugadores for f in (j.get("fases") or []) if f})
+
+
+def _catalogo_niveles(jugadores: List[Dict[str, object]]) -> List[str]:
+    presentes = {str(n) for j in jugadores for n in (j.get("niveles") or []) if n}
+    ordenados = [n for n in NIVELES_ORDEN if n in presentes]
+    extras = sorted(presentes - set(ordenados))
+    return ordenados + extras
+
+
+def _map_por_cat(
+    jugadores: List[Dict[str, object]],
+    campo: str,
+    catalog_idx: Dict[str, int],
+) -> Dict[str, List[int]]:
+    por_cat: Dict[str, set] = {}
+    for j in jugadores:
+        cat = str(j.get("cat") or "")
+        if not cat:
+            continue
+        bucket = por_cat.setdefault(cat, set())
+        for raw in j.get(campo) or []:
+            i = catalog_idx.get(str(raw))
+            if i is not None:
+                bucket.add(i)
+    return {cat: sorted(idxs) for cat, idxs in sorted(por_cat.items())}
+
+
 def pack_jugadores(jugadores: List[Dict[str, object]]) -> Dict[str, object]:
+    fases = _catalogo_fases(jugadores)
+    niveles = _catalogo_niveles(jugadores)
+    fase_idx = {f: i for i, f in enumerate(fases)}
+    nivel_idx = {n: i for i, n in enumerate(niveles)}
     return {
-        "v": 1,
+        "v": 2,
         "s": list(ROW_SCHEMA),
         "p": list(PERFIL_NAMES),
-        "d": [row_from_jugador(j) for j in jugadores],
+        "f": fases,
+        "n": niveles,
+        "fc": _map_por_cat(jugadores, "fases", fase_idx),
+        "nc": _map_por_cat(jugadores, "niveles", nivel_idx),
+        "d": [
+            row_from_jugador(j, fase_idx=fase_idx, nivel_idx=nivel_idx)
+            for j in jugadores
+        ],
     }
 
 
