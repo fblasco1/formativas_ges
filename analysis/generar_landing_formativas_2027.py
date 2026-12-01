@@ -2619,7 +2619,7 @@ def main() -> int:
     path = generar(payload, args.output, password=password)
     print(f"Landing: {path}")
     print(f"Equipos en payload: {payload.get('total_equipos')}")
-    print("Acceso: protegido por contraseña (misma clave que el buscador por defecto)")
+    print("Acceso: protegido por contraseña (independiente del buscador)")
     for n in payload["niveles"]:
         print(f"  {n['nombre']}: {n['n_equipos']} equipos")
     return 0
