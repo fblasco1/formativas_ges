@@ -142,6 +142,18 @@
           "region_2027": "CENTRO",
           "nivel_2027": 3,
           "status": "ASCIENDE"
+        },
+        {
+          "clave": "NUEVA CHICAGO",
+          "region_2027": "CENTRO",
+          "nivel_2027": 6,
+          "status": "DESCIENDE"
+        },
+        {
+          "clave": "ALL BOYS SAAVEDRA",
+          "region_2027": "NORTE",
+          "nivel_2027": 6,
+          "status": "DESCIENDE"
         }
       ],
       "clampados_tope_descenso": 26,
@@ -184,7 +196,9 @@
         "HARRODS GATH Y CHAVES": "CENTRO",
         "VICTORIA NEGRO": "NORTE",
         "SPORTIVO VILLA BALLESTER": "NORTE",
-        "NAUTICO BUCHARDO A": "CENTRO"
+        "NAUTICO BUCHARDO A": "CENTRO",
+        "NUEVA CHICAGO": "CENTRO",
+        "ALL BOYS SAAVEDRA": "NORTE"
       },
       "nivel_overrides_2027": {
         "VELEZ SARSFIELD AZUL B": 3,
@@ -2879,7 +2893,7 @@
           "region": "NORTE",
           "status": "DESCIENDE",
           "nivel_2027": 6,
-          "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 27"
+          "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 27 · reequilibrio región → CENTRO · reequilibrio región → NORTE"
         },
         {
           "equipo": "PINOCHO VERDE",
@@ -2956,10 +2970,10 @@
           "ganados": 21,
           "nivel_2026": "NIVEL_3",
           "zona_2026": "CENTRO",
-          "region": "NORTE",
+          "region": "CENTRO",
           "status": "DESCIENDE",
           "nivel_2027": 6,
-          "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 18 · tope descenso (ideal N5) · reequilibrio región → NORTE"
+          "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 18 · tope descenso (ideal N5)"
         },
         {
           "equipo": "ALL BOYS SAAVEDRA",
@@ -2972,10 +2986,10 @@
           "ganados": 22,
           "nivel_2026": "NIVEL_3",
           "zona_2026": "CENTRO",
-          "region": "CENTRO",
+          "region": "NORTE",
           "status": "DESCIENDE",
           "nivel_2027": 6,
-          "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 9 · tope descenso (ideal N4)"
+          "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 9 · tope descenso (ideal N4) · región 2027 CENTRO→NORTE (ajuste)"
         },
         {
           "equipo": "ALDO BONZI",
@@ -4513,7 +4527,7 @@
       "nivel_2027": 6,
       "nivel_2026": "NIVEL_3",
       "region": "NORTE",
-      "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 27"
+      "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 27 · reequilibrio región → CENTRO · reequilibrio región → NORTE"
     },
     "PINOCHO VERDE": {
       "status": "DESCIENDE",
@@ -4547,15 +4561,15 @@
       "status": "DESCIENDE",
       "nivel_2027": 6,
       "nivel_2026": "NIVEL_3",
-      "region": "NORTE",
-      "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 18 · tope descenso (ideal N5) · reequilibrio región → NORTE"
+      "region": "CENTRO",
+      "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 18 · tope descenso (ideal N5)"
     },
     "ALL BOYS SAAVEDRA": {
       "status": "DESCIENDE",
       "nivel_2027": 6,
       "nivel_2026": "NIVEL_3",
-      "region": "CENTRO",
-      "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 9 · tope descenso (ideal N4)"
+      "region": "NORTE",
+      "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 9 · tope descenso (ideal N4) · región 2027 CENTRO→NORTE (ajuste)"
     },
     "ALDO BONZI": {
       "status": "DESCIENDE",
