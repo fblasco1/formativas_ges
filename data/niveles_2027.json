@@ -130,6 +130,18 @@
           "region_2027": "NORTE",
           "nivel_2027": 3,
           "status": "ASCIENDE"
+        },
+        {
+          "clave": "SPORTIVO VILLA BALLESTER",
+          "region_2027": "NORTE",
+          "nivel_2027": 3,
+          "status": "MANTIENE"
+        },
+        {
+          "clave": "NAUTICO BUCHARDO A",
+          "region_2027": "CENTRO",
+          "nivel_2027": 3,
+          "status": "ASCIENDE"
         }
       ],
       "clampados_tope_descenso": 26,
@@ -170,7 +182,9 @@
         "JOSE HERNANDEZ B": "CENTRO",
         "GEVP A BLANCO": "CENTRO",
         "HARRODS GATH Y CHAVES": "CENTRO",
-        "VICTORIA NEGRO": "NORTE"
+        "VICTORIA NEGRO": "NORTE",
+        "SPORTIVO VILLA BALLESTER": "NORTE",
+        "NAUTICO BUCHARDO A": "CENTRO"
       },
       "nivel_overrides_2027": {
         "VELEZ SARSFIELD AZUL B": 3,
@@ -1449,10 +1463,10 @@
           "ganados": 49,
           "nivel_2026": "NIVEL_2",
           "zona_2026": "NORTE",
-          "region": "NORTE",
+          "region": "CENTRO",
           "status": "ASCIENDE",
           "nivel_2027": 3,
-          "detalle": "Asciende a Nivel 3 (venía de NIVEL_2) · pos regional 3"
+          "detalle": "Asciende a Nivel 3 (venía de NIVEL_2) · pos regional 3 · región 2027 NORTE→CENTRO (ajuste)"
         },
         {
           "equipo": "HARRODS GATH Y CHAVES",
@@ -1481,10 +1495,10 @@
           "ganados": 25,
           "nivel_2026": "NIVEL_1",
           "zona_2026": "NORTE 1",
-          "region": "CENTRO",
+          "region": "NORTE",
           "status": "MANTIENE",
           "nivel_2027": 3,
-          "detalle": "Permanece en Nivel 3 · pos regional 5 · reequilibrio región → CENTRO"
+          "detalle": "Permanece en Nivel 3 · pos regional 5"
         },
         {
           "equipo": "BELLA VISTA",
@@ -3889,8 +3903,8 @@
       "status": "ASCIENDE",
       "nivel_2027": 3,
       "nivel_2026": "NIVEL_2",
-      "region": "NORTE",
-      "detalle": "Asciende a Nivel 3 (venía de NIVEL_2) · pos regional 3"
+      "region": "CENTRO",
+      "detalle": "Asciende a Nivel 3 (venía de NIVEL_2) · pos regional 3 · región 2027 NORTE→CENTRO (ajuste)"
     },
     "HARRODS GATH Y CHAVES": {
       "status": "MANTIENE",
@@ -3903,8 +3917,8 @@
       "status": "MANTIENE",
       "nivel_2027": 3,
       "nivel_2026": "NIVEL_1",
-      "region": "CENTRO",
-      "detalle": "Permanece en Nivel 3 · pos regional 5 · reequilibrio región → CENTRO"
+      "region": "NORTE",
+      "detalle": "Permanece en Nivel 3 · pos regional 5"
     },
     "BELLA VISTA": {
       "status": "DESCIENDE",

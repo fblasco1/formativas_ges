@@ -92,6 +92,8 @@ REGION_OVERRIDES_2027: Dict[str, str] = {
     clave_equipo("GEVP BLANCO A"): "CENTRO",
     clave_equipo("HARRODS GATH Y CHAVES"): "CENTRO",
     clave_equipo("VICTORIA NEGRO"): "NORTE",
+    clave_equipo("SPORTIVO VILLA BALLESTER"): "NORTE",
+    clave_equipo("NAUTICO BUCHARDO A"): "CENTRO",
 }
 
 # Forzar nivel 2027 (clave → nivel). Se aplica antes del reequilibrio 8/región.
