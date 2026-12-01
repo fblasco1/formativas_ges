@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>FeBAMBA · Propuesta Formativas 2027</title>
   <meta name="description" content="Propuesta integral de formato competitivo por niveles para las categorías formativas FeBAMBA 2027."/>
+  <meta name="robots" content="noindex,nofollow"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet"/>
@@ -520,9 +521,45 @@
       #map { height: 380px; }
       .topnav nav { display: none; }
     }
+    .gate {
+      position: fixed; inset: 0; z-index: 10000;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(160deg, #0b1220 0%, #0f2a6b 55%, #1d4ed8 120%);
+      padding: 24px;
+    }
+    .gate[hidden] { display: none !important; }
+    .gate-card {
+      width: min(420px, 100%); background: #fff; border-radius: 16px;
+      padding: 28px 24px; box-shadow: 0 24px 48px -24px rgba(0,0,0,.45);
+    }
+    .gate-card h2 { margin: 0 0 6px; font-family: Outfit, sans-serif; font-size: 1.25rem; }
+    .gate-card p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+    .gate-row { display: flex; gap: 8px; }
+    .gate-row input {
+      flex: 1; border: 1px solid var(--line); border-radius: 10px;
+      padding: 10px 12px; font: inherit;
+    }
+    .gate-row button {
+      border: 0; border-radius: 10px; background: var(--brand); color: #fff;
+      font-weight: 700; padding: 10px 14px; cursor: pointer;
+    }
+    .gate-err { color: var(--bad); font-size: 13px; margin-top: 10px; min-height: 18px; }
+    body.is-locked #site { display: none; }
   </style>
 </head>
-<body>
+<body class="is-locked">
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-card">
+      <h2 id="gate-title">Acceso restringido</h2>
+      <p>Ingresá la contraseña para ver la propuesta Formativas 2027.</p>
+      <div class="gate-row">
+        <input type="password" id="gate-pw" placeholder="Contraseña" autocomplete="current-password" autofocus/>
+        <button type="button" id="gate-btn">Ingresar</button>
+      </div>
+      <div class="gate-err" id="gate-err"></div>
+    </div>
+  </div>
+  <div id="site">
   <div class="topnav">
     <div class="inner">
       <a class="logo" href="index.html">FeBAMBA · Formativas</a>
@@ -2119,6 +2156,60 @@ function renderU21(nivelActivo) {
   renderNivelFmt(start, 0);
 })();
 
+</script>
+  </div><!-- #site -->
+<script>
+(function initGate() {
+  const EXPECTED = "5cd7ef856baa52afb00aef1b3dc77ba2e56205744538cdab078eea30ebdcef8e";
+  const KEY = "febamba_propuesta_2027_auth";
+  const gate = document.getElementById("gate");
+  const site = document.getElementById("site");
+  const err = document.getElementById("gate-err");
+  const input = document.getElementById("gate-pw");
+  const btn = document.getElementById("gate-btn");
+
+  async function sha256Hex(text) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function unlock() {
+    document.body.classList.remove("is-locked");
+    if (gate) gate.hidden = true;
+    if (site) site.style.display = "";
+    try { sessionStorage.setItem(KEY, EXPECTED); } catch (e) {}
+    // Leaflet / layout tras mostrar el contenido
+    setTimeout(() => {
+      try {
+        if (window._nvMap) window._nvMap.invalidateSize();
+        window.dispatchEvent(new Event("resize"));
+      } catch (e) {}
+    }, 80);
+  }
+
+  async function tryUnlock(pass) {
+    err.textContent = "";
+    const dig = await sha256Hex(pass || "");
+    if (dig !== EXPECTED) {
+      err.textContent = "Contraseña incorrecta.";
+      return false;
+    }
+    unlock();
+    return true;
+  }
+
+  try {
+    if (sessionStorage.getItem(KEY) === EXPECTED) {
+      unlock();
+      return;
+    }
+  } catch (e) {}
+
+  btn.addEventListener("click", () => tryUnlock(input.value));
+  input.addEventListener("keydown", e => {
+    if (e.key === "Enter") tryUnlock(input.value);
+  });
+})();
 </script>
 </body>
 </html>
