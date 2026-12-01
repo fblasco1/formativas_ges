@@ -29,7 +29,7 @@ CUMPLIMIENTO_JSON = ROOT / "outputs" / "cumplimiento" / "cumplimiento_plantillas
 NIVELES_2027_JSON = ROOT / "data" / "niveles_2027.json"
 
 # Override con --password / PROPUESTA_PASSWORD (distinta del buscador).
-DEFAULT_PROPUESTA_PASSWORD = "Formativas2027"
+DEFAULT_PROPUESTA_PASSWORD = "Consejo2027"
 AUTH_STORAGE_KEY = "febamba_propuesta_2027_auth"
 
 FASES_SEGUNDA = (
