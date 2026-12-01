@@ -23,6 +23,7 @@ def script_buscador(
       {{key:"equipo", label:"Equipo", type:"text", cls:"eq"}},
       {{key:"cat", label:"Cat.", type:"cat"}},
       {{key:"edad", label:"Edad", type:"num"}},
+      {{key:"anio_nac", label:"Camada", type:"num"}},
       {{key:"pj", label:"PJ", type:"num"}},
       {{key:"min_p", label:"Min/p", type:"num"}},
       {{key:"pts_p", label:"Pts/p", type:"num", main:true}},
@@ -77,10 +78,13 @@ def script_buscador(
       {{id:"rot", label:"Eficiente rotación", ranges:{{min_p:{{max:18}}, val_min:{{min:0.6}}}}}},
     ];
     let ROWS = [], SCHEMA = [], KEY = {{}}, PERFIL_NAMES = [];
+    let FASES = [], NIVELES = [], FASES_POR_CAT = {{}}, NIVELES_POR_CAT = {{}};
+    let CAMADAS = [];
     let filteredIdx = [];
     let sortKey = "pts_p", sortDir = -1;
     let soloFichajes = false, compareIds = [], activePresetId = null;
     let renderTimer = null, headBuilt = false, scrollBound = false;
+    let chipKeep = {{ camada: null, nivel: null, fase: null }};
 
     function esc(s) {{ return (s==null?"":String(s)).replace(/[&<>]/g, c => ({{"&":"&amp;","<":"&lt;",">":"&gt;"}}[c])); }}
     function v(row, k) {{ const i = KEY[k]; return i == null ? "" : row[i]; }}
@@ -92,10 +96,21 @@ def script_buscador(
       return base + "|" + String(v(row,"cat") || "") + "|" + String(v(row,"equipo") || "");
     }}
     function fichaUrl(purl) {{ if (!purl) return ""; return purl.startsWith("http") ? purl : "https://argentina.basketball" + purl; }}
+    function labelsFromIdx(idxs, catalog) {{
+      if (!Array.isArray(idxs) || !idxs.length) return [];
+      return idxs.map(i => catalog[i]).filter(Boolean);
+    }}
+    function fasesRow(row) {{ return labelsFromIdx(v(row,"fases"), FASES); }}
+    function nivelesRow(row) {{ return labelsFromIdx(v(row,"niveles"), NIVELES); }}
 
     function initData(pack) {{
       SCHEMA = pack.s; PERFIL_NAMES = pack.p; ROWS = pack.d;
+      FASES = pack.f || []; NIVELES = pack.n || [];
+      FASES_POR_CAT = pack.fc || {{}}; NIVELES_POR_CAT = pack.nc || {{}};
       KEY = Object.fromEntries(SCHEMA.map((k,i) => [k,i]));
+      const years = new Set();
+      ROWS.forEach(r => {{ const y = v(r,"anio_nac"); if (y !== "" && y != null) years.add(+y); }});
+      CAMADAS = [...years].sort((a,b) => b - a);
       filteredIdx = ROWS.map((_,i) => i);
     }}
 
@@ -217,6 +232,69 @@ def script_buscador(
       headBuilt = true;
     }}
 
+    function selectedChipValues(kind) {{
+      return [...document.querySelectorAll("#sel-" + kind + " input:checked")].map(i => i.value);
+    }}
+    function selectedChipIdx(kind, catalog) {{
+      const labels = selectedChipValues(kind);
+      if (!labels.length) return null; // null = sin filtro (todas)
+      const set = new Set();
+      labels.forEach(lab => {{
+        const i = catalog.indexOf(lab);
+        if (i >= 0) set.add(i);
+      }});
+      return set;
+    }}
+    function intersectsIdx(rowVals, selected) {{
+      if (!selected) return true;
+      if (!Array.isArray(rowVals) || !rowVals.length) return false;
+      for (const i of rowVals) if (selected.has(i)) return true;
+      return false;
+    }}
+    function renderChipGroup(kind, options, checkedSet) {{
+      const root = document.getElementById("sel-" + kind);
+      if (!root) return;
+      if (!options.length) {{
+        root.innerHTML = `<span class="chip-empty">Sin opciones para la categoría elegida</span>`;
+        return;
+      }}
+      const keep = checkedSet && checkedSet.size ? checkedSet : new Set(options.map(String));
+      root.innerHTML = options.map(opt => {{
+        const val = String(opt);
+        const on = keep.has(val) ? "checked" : "";
+        return `<label class="chip"><input type="checkbox" value="${{esc(val)}}" ${{on}}/> ${{esc(val)}}</label>`;
+      }}).join("");
+      root.querySelectorAll("input").forEach(inp => inp.addEventListener("change", () => scheduleRender(true)));
+    }}
+    function currentChipChecked(kind) {{
+      return new Set(selectedChipValues(kind));
+    }}
+    function optionsCamada() {{ return CAMADAS.map(String); }}
+    function optionsNivel(cat) {{
+      if (cat && NIVELES_POR_CAT[cat]) return NIVELES_POR_CAT[cat].map(i => NIVELES[i]).filter(Boolean);
+      return NIVELES.slice();
+    }}
+    function optionsFase(cat) {{
+      if (cat && FASES_POR_CAT[cat]) return FASES_POR_CAT[cat].map(i => FASES[i]).filter(Boolean);
+      return FASES.slice();
+    }}
+    function rebuildContextChips(preserve) {{
+      const cat = document.getElementById("f-cat").value;
+      const prevCamada = preserve ? currentChipChecked("camada") : (chipKeep.camada || new Set());
+      const prevNivel = preserve ? currentChipChecked("nivel") : (chipKeep.nivel || new Set());
+      const prevFase = preserve ? currentChipChecked("fase") : (chipKeep.fase || new Set());
+      renderChipGroup("camada", optionsCamada(), prevCamada);
+      renderChipGroup("nivel", optionsNivel(cat), prevNivel);
+      renderChipGroup("fase", optionsFase(cat), prevFase);
+    }}
+    function setAllChips(kind, on) {{
+      const cat = document.getElementById("f-cat").value;
+      const opts = kind === "camada" ? optionsCamada()
+        : (kind === "nivel" ? optionsNivel(cat) : optionsFase(cat));
+      renderChipGroup(kind, opts, on ? new Set(opts.map(String)) : new Set());
+      scheduleRender(true);
+    }}
+
     function filtrarIndices() {{
       const cat = document.getElementById("f-cat").value;
       const perfil = document.getElementById("f-perfil").value;
@@ -225,6 +303,28 @@ def script_buscador(
       const scout = loadScout();
       const rangos = RANGOS.map(r => ({{key:r.key, min:_numVal("min-"+r.key), max:_numVal("max-"+r.key)}}))
         .filter(r => r.min !== null || r.max !== null);
+      // null = sin filtro; Set vacío = ninguna opción (0 resultados); Set parcial = filtro activo.
+      const camadasSel = selectedChipValues("camada");
+      const allCamadas = optionsCamada();
+      let filtroCamada = null;
+      if (allCamadas.length) {{
+        if (!camadasSel.length) filtroCamada = new Set();
+        else if (camadasSel.length < allCamadas.length) filtroCamada = new Set(camadasSel.map(Number));
+      }}
+      const nivelesSel = selectedChipValues("nivel");
+      const allNiveles = optionsNivel(cat);
+      let filtroNivel = null;
+      if (allNiveles.length) {{
+        if (!nivelesSel.length) filtroNivel = new Set();
+        else if (nivelesSel.length < allNiveles.length) filtroNivel = selectedChipIdx("nivel", NIVELES);
+      }}
+      const fasesSel = selectedChipValues("fase");
+      const allFases = optionsFase(cat);
+      let filtroFase = null;
+      if (allFases.length) {{
+        if (!fasesSel.length) filtroFase = new Set();
+        else if (fasesSel.length < allFases.length) filtroFase = selectedChipIdx("fase", FASES);
+      }}
       const out = [];
       for (let i = 0; i < ROWS.length; i++) {{
         const row = ROWS[i];
@@ -233,6 +333,12 @@ def script_buscador(
         if (soloFichajes) {{ const s = scout[playerIdRow(row)]; if (!s || !s.starred) continue; }}
         if (qn && !String(v(row,"nombre_completo")).toLowerCase().includes(qn)) continue;
         if (qe && !String(v(row,"equipo")).toLowerCase().includes(qe)) continue;
+        if (filtroCamada !== null) {{
+          const y = v(row,"anio_nac");
+          if (y === "" || y == null || !filtroCamada.has(+y)) continue;
+        }}
+        if (filtroNivel !== null && !intersectsIdx(v(row,"niveles"), filtroNivel)) continue;
+        if (filtroFase !== null && !intersectsIdx(v(row,"fases"), filtroFase)) continue;
         let ok = true;
         for (const r of rangos) {{
           const val = v(row, r.key);
@@ -360,8 +466,19 @@ def script_buscador(
       const note = (scout[id] && scout[id].note) || "";
       const url = fichaUrl(v(row,"purl"));
       const pf = perfilName(row);
+      const anio = v(row,"anio_nac");
+      const edad = v(row,"edad");
+      const nivs = nivelesRow(row);
+      const fasc = fasesRow(row);
+      const metaBits = [
+        esc(v(row,"equipo")),
+        esc(v(row,"cat")),
+        edad ? (edad + " años") : "",
+        anio ? ("camada " + anio) : "",
+      ].filter(Boolean).join(" · ");
       const stats = [
-        ["PJ", v(row,"pj")], ["Min/p", v(row,"min_p")], ["Pts/p", v(row,"pts_p")], ["TS%", v(row,"ts_pct")],
+        ["Camada", anio], ["Edad", edad], ["PJ", v(row,"pj")], ["Min/p", v(row,"min_p")],
+        ["Pts/p", v(row,"pts_p")], ["TS%", v(row,"ts_pct")],
         ["eFG%", v(row,"efg_pct")], ["Val/Min", v(row,"val_min")], ["Reb/p", v(row,"reb_p")],
         ["Ast/p", v(row,"ast_p")], ["Ast/Per", v(row,"ast_per")], ["Per/p", v(row,"per_p")],
         ["Rob/p", v(row,"rob_p")], ["Tap/p", v(row,"tap_p")], ["Val/p", v(row,"val_p")],
@@ -369,9 +486,11 @@ def script_buscador(
       ];
       document.getElementById("detail-content").innerHTML = `
         <h3>${{esc(v(row,"nombre_completo"))}}</h3>
-        <div class="meta">${{esc(v(row,"equipo"))}} · ${{esc(v(row,"cat"))}}${{v(row,"edad") ? " · " + v(row,"edad") + " años" : ""}}</div>
+        <div class="meta">${{metaBits}}</div>
         <span class="perfil-badge ${{perfilCls(pf)}}">${{esc(pf||"-")}}</span>
-        <div class="stats-grid">${{stats.map(([l,val]) => `<div><span>${{l}}</span><b>${{val!==""?val:"-"}}</b></div>`).join("")}}</div>
+        <div class="stats-grid">${{stats.map(([l,val]) => `<div><span>${{l}}</span><b>${{val!==""&&val!=null?val:"-"}}</b></div>`).join("")}}</div>
+        <div class="meta" style="margin-top:4px"><b>Niveles:</b> ${{nivs.length ? esc(nivs.join(", ")) : "-"}}</div>
+        <div class="meta"><b>Fases:</b> ${{fasc.length ? esc(fasc.join(", ")) : "-"}}</div>
         ${{url ? `<a class="btn" href="${{esc(url)}}" target="_blank" rel="noopener">Abrir ficha</a>` : ""}}
         <label class="fld" style="margin-top:14px">Notas de scouting<textarea id="detail-note">${{esc(note)}}</textarea></label>
         <button type="button" class="btn" id="detail-save" style="margin-top:8px">Guardar nota</button>`;
@@ -388,6 +507,7 @@ def script_buscador(
       {{key:"cat", label:"Categoría", higher:null}},
       {{key:"pj", label:"PJ", higher:true}},
       {{key:"edad", label:"Edad", higher:null}},
+      {{key:"anio_nac", label:"Camada", higher:null}},
       {{key:"min_p", label:"Min/p", higher:true}},
       {{key:"pts_p", label:"Pts/p", higher:true}},
       {{key:"ts_pct", label:"TS%", higher:true}},
@@ -428,8 +548,9 @@ def script_buscador(
       rows.forEach(r => {{
         const eq = v(r,"equipo");
         const edad = v(r,"edad");
+        const anio = v(r,"anio_nac");
         html += `<th><span class="cmp-player">${{esc(v(r,"nombre_completo"))}}</span>
-          <span class="cmp-sub">${{esc(v(r,"cat"))}}${{eq ? " · " + esc(eq) : ""}}${{edad ? " · " + edad + " años" : ""}}</span></th>`;
+          <span class="cmp-sub">${{esc(v(r,"cat"))}}${{eq ? " · " + esc(eq) : ""}}${{edad ? " · " + edad + " años" : ""}}${{anio ? " · " + anio : ""}}</span></th>`;
       }});
       html += "</tr></thead><tbody>";
       CMP_METRICS.forEach(m => {{
@@ -489,7 +610,7 @@ def script_buscador(
     function exportCSV() {{
       const indices = window._lastIdx || filteredIdx;
       const scout = loadScout();
-      const headers = ["pid","nombre_completo","equipo","cat","perfil","pj","min_p","pts_p","ts_pct","efg_pct","val_min","reb_p","ast_p","per_p","ast_per","pct_pts","pct_ts","nota_scouting","en_seguimiento"];
+      const headers = ["pid","nombre_completo","equipo","cat","edad","anio_nac","perfil","niveles","fases","pj","min_p","pts_p","ts_pct","efg_pct","val_min","reb_p","ast_p","per_p","ast_per","pct_pts","pct_ts","nota_scouting","en_seguimiento"];
       const lines = [headers.join(",")];
       indices.forEach(i => {{
         const row = ROWS[i]; const id = playerIdRow(row); const sc = scout[id] || {{}};
@@ -497,6 +618,8 @@ def script_buscador(
           if (h === "nota_scouting") return sc.note || "";
           if (h === "en_seguimiento") return sc.starred ? "1" : "0";
           if (h === "perfil") return perfilName(row);
+          if (h === "niveles") return nivelesRow(row).join(" | ");
+          if (h === "fases") return fasesRow(row).join(" | ");
           const val = v(row, h); const s = val == null ? "" : String(val);
           return s.includes(",") || s.includes('"') ? '"' + s.replace(/"/g, '""') + '"' : s;
         }});
@@ -513,12 +636,14 @@ def script_buscador(
       document.getElementById("f-nombre").value = "";
       document.getElementById("f-equipo").value = "";
       soloFichajes = false; activePresetId = null;
+      chipKeep = {{ camada: null, nivel: null, fase: null }};
       document.getElementById("f-fichajes").classList.remove("active");
       document.querySelectorAll("#presets .btn-pill").forEach(b => b.classList.remove("active"));
       RANGOS.forEach(r => {{
         document.getElementById("min-" + r.key).value = r.def_min || "";
         document.getElementById("max-" + r.key).value = "";
       }});
+      rebuildContextChips(false);
       scheduleRender(true);
     }}
 
@@ -565,7 +690,10 @@ def script_buscador(
 
     function iniciarApp() {{
       initTabs(); bindTableEvents();
-      document.getElementById("f-cat").addEventListener("change", () => scheduleRender(true));
+      document.getElementById("f-cat").addEventListener("change", () => {{
+        rebuildContextChips(true);
+        scheduleRender(true);
+      }});
       document.getElementById("f-perfil").addEventListener("change", () => scheduleRender(true));
       document.getElementById("f-nombre").addEventListener("input", () => scheduleRender(true));
       document.getElementById("f-equipo").addEventListener("input", () => scheduleRender(true));
@@ -576,6 +704,12 @@ def script_buscador(
       }});
       document.getElementById("f-export").addEventListener("click", exportCSV);
       document.getElementById("f-limpiar").addEventListener("click", limpiar);
+      document.querySelectorAll("[data-chip-all]").forEach(btn => {{
+        btn.addEventListener("click", () => setAllChips(btn.getAttribute("data-chip-all"), true));
+      }});
+      document.querySelectorAll("[data-chip-none]").forEach(btn => {{
+        btn.addEventListener("click", () => setAllChips(btn.getAttribute("data-chip-none"), false));
+      }});
       document.getElementById("detail-close").addEventListener("click", () => document.getElementById("detail-panel").classList.remove("open"));
       document.getElementById("cmp-clear").addEventListener("click", () => {{ compareIds = []; renderCompare(); scheduleRender(); }});
       document.getElementById("cmp-close").addEventListener("click", closeCompare);
@@ -587,7 +721,7 @@ def script_buscador(
       document.addEventListener("keydown", e => {{
         if (e.key === "Escape" && document.getElementById("compare-panel").classList.contains("open")) closeCompare();
       }});
-      buildRangos(); buildPresets(); render(true);
+      buildRangos(); buildPresets(); rebuildContextChips(false); render(true);
     }}
 {arranque}
 """

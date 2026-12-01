@@ -431,23 +431,106 @@ def _pct(a: int, i: int) -> float:
     return round(a / i * 100, 1) if i > 0 else 0.0
 
 
-def _edad_de_fnac(fnac: str) -> Optional[int]:
-    """Edad (años) a partir de una fecha de nacimiento en formatos comunes."""
+def _parse_fnac(fnac: str) -> Optional[date]:
+    """Parsea fecha de nacimiento en formatos comunes."""
     fnac = (fnac or "").strip()
     if not fnac:
         return None
-    dt = None
     for fmt in ("%Y-%m-%d", "%d/%m/%Y", "%d-%m-%Y", "%Y/%m/%d"):
         try:
-            dt = datetime.strptime(fnac[:10], fmt).date()
-            break
+            return datetime.strptime(fnac[:10], fmt).date()
         except ValueError:
             continue
+    return None
+
+
+def _edad_de_fnac(fnac: str) -> Optional[int]:
+    """Edad (años) a partir de una fecha de nacimiento en formatos comunes."""
+    dt = _parse_fnac(fnac)
     if dt is None:
         return None
     hoy = date.today()
     edad = hoy.year - dt.year - ((hoy.month, hoy.day) < (dt.month, dt.day))
     return edad if 0 < edad < 120 else None
+
+
+def _anio_de_fnac(fnac: str) -> Optional[int]:
+    """Año de nacimiento (camada) a partir de ``fnac``."""
+    dt = _parse_fnac(fnac)
+    if dt is not None and 1950 <= dt.year <= 2030:
+        return dt.year
+    # Fallback por token de 4 dígitos (dd/mm/yyyy u otros).
+    for part in (fnac or "").replace("-", "/").split("/"):
+        if len(part) == 4 and part.isdigit():
+            y = int(part)
+            if 1950 <= y <= 2030:
+                return y
+    return None
+
+
+def _nivel_de_fase(fase: str) -> str:
+    """
+    Agrupa la fase GES en un nivel usable para filtrar.
+
+    Formativas → Interconf / Nivel 1-3 / Clasificatorio / Reclasificación.
+    SUP / METRO / LF → buckets propios (copas, preliga, fase regular, playoffs).
+    """
+    f = (fase or "").strip().upper()
+    if not f:
+        return "Otro"
+    if "INTERCONFERENCIA A" in f or "INTERCONFERRENCIA A" in f:
+        return "Interconferencia A"
+    if "INTERCONFERENCIA B" in f or "INTERCONFERRENCIA B" in f:
+        return "Interconferencia B"
+    if f.startswith("NIVEL 1") or "FINAL NIVEL 1" in f or "PLAY OFF NIVEL 1" in f:
+        return "Nivel 1"
+    if f.startswith("NIVEL 2") or "FINAL NIVEL 2" in f or "PLAY OFF NIVEL 2" in f or "SEMIFINAL NIVEL 2" in f:
+        return "Nivel 2"
+    if (
+        f.startswith("NIVEL 3")
+        or "FINAL NIVEL 3" in f
+        or "PLAY OFF NIVEL 3" in f
+        or "PLAY OFF INIVEL 3" in f
+        or "PRECLASIFICATORIO NIVEL 3" in f
+    ):
+        return "Nivel 3"
+    if f in ("TORNEO DE CLASIFICACION",) or (
+        "CLASIFICACION" in f and "LFF" not in f and "LF" not in f and "RECLA" not in f
+    ):
+        return "Clasificatorio"
+    if "RECLASIFIC" in f and "SUPERIOR" not in f:
+        return "Reclasificación"
+    if "COPA ORO" in f:
+        return "Copa Oro"
+    if "COPA PLATA" in f:
+        return "Copa Plata"
+    if "COPA DE BRONCE" in f or "COPA BRONCE" in f:
+        return "Copa Bronce"
+    if "PRE LIGA" in f:
+        return "Pre Liga"
+    if "RECLASIFICACION SUPERIOR" in f:
+        return "Reclasificación Superior"
+    if "CLASIFICACION LF" in f:
+        return "Clasificación LF"
+    if f == "FASE REGULAR":
+        return "Fase Regular"
+    if "LFF" in f or "TRIANGULAR" in f:
+        return "LFF"
+    # Playoffs LF suelen traer región ("CENTRO | …") o cruces ("METRO v. LITORAL").
+    if "|" in f or " V. " in f or "FINAL FOUR" in f:
+        return "Playoffs LF"
+    # Metro: "PLAY OFF 1/2", Play-in, Super 4. Formativas: "PLAY OFF LLAVE…".
+    if (
+        f == "PLAY IN"
+        or 'SUPER "4"' in f
+        or f == "17 A 32"
+        or f.startswith("PLAY OFF 1")
+        or f.startswith("PLAY OFF 2")
+    ):
+        return "Playoffs Metro"
+    if "PLAY OFF" in f or "PLAYOFF" in f or f.startswith("LLAVE") or "REPECHAJE" in f:
+        return "Playoffs"
+    return "Otro"
 
 
 def agregar_jugadores(
@@ -468,6 +551,8 @@ def agregar_jugadores(
         box = boxscores.get(p["id_partido"])
         if not box or not box.get("ok"):
             continue
+        fase = (p.get("fase") or "").strip()
+        nivel = _nivel_de_fase(fase)
         equipos = box.get("equipos") or []
         # equipos[0] = local, equipos[1] = visitante (mapeo por índice del acta).
         lados = [
@@ -507,6 +592,8 @@ def agregar_jugadores(
                         "purl": j.get("purl"),
                         "pj": 0,
                         "seg": 0,
+                        "fases": set(),
+                        "niveles": set(),
                     }
                     for _, alias in _ACUM_CAMPOS:
                         a[alias] = 0
@@ -516,6 +603,10 @@ def agregar_jugadores(
                     acc[clave] = a
                 a["pj"] += 1
                 a["seg"] += seg
+                if fase:
+                    a["fases"].add(fase)
+                if nivel:
+                    a["niveles"].add(nivel)
                 if pid and not a.get("pid"):
                     a["pid"] = pid
                     a["purl"] = j.get("purl")
@@ -547,6 +638,7 @@ def agregar_jugadores(
         # Prioridad: ficha ("Nombre Apellido") > onclick ("APELLIDO, NOMBRE") > abreviado.
         nombre_completo = nombre_ficha or a.get("nc_oc") or a["nombre"]
         edad = _edad_de_fnac(fnac)
+        anio_nac = _anio_de_fnac(fnac)
 
         out.append(
             {
@@ -558,6 +650,9 @@ def agregar_jugadores(
                 "cat": a["categoria"],
                 "fnac": fnac,
                 "edad": edad if edad is not None else "",
+                "anio_nac": anio_nac if anio_nac is not None else "",
+                "fases": sorted(a.get("fases") or []),
+                "niveles": sorted(a.get("niveles") or []),
                 "pj": pj,
                 "min_p": round((a["seg"] / pj) / 60.0, 1),
                 "pts_p": avg(a["pts"]),
@@ -706,6 +801,28 @@ def _build_html(
     .btn-pill:hover {{ border-color:var(--accent); color:var(--accent); }}
     .btn-pill.active {{ background:var(--accent-soft); border-color:var(--accent); color:var(--accent); font-weight:600; }}
     .presets {{ display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }}
+    details.ctxfilters {{ margin-top:12px; border:1px solid var(--line); border-radius:10px;
+      padding:10px 14px; background:#fafbfc; }}
+    details.ctxfilters > summary {{ cursor:pointer; font-size:13px; font-weight:600; color:var(--text);
+      list-style:none; }}
+    details.ctxfilters > summary::-webkit-details-marker {{ display:none; }}
+    details.ctxfilters > summary::before {{ content:"▸ "; color:var(--accent); }}
+    details.ctxfilters[open] > summary::before {{ content:"▾ "; }}
+    .chip-block {{ margin-top:12px; }}
+    .chip-block .chip-head {{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:6px; }}
+    .chip-block .chip-title {{ font-size:11px; color:var(--muted); text-transform:uppercase;
+      letter-spacing:.04em; font-weight:700; }}
+    .chip-actions {{ display:flex; gap:6px; }}
+    .chip-actions button {{ border:1px solid var(--line); background:#fff; border-radius:999px;
+      padding:3px 10px; font-size:11px; cursor:pointer; color:var(--muted); }}
+    .chip-actions button:hover {{ border-color:var(--accent); color:var(--accent); }}
+    .chip-row {{ display:flex; flex-wrap:wrap; gap:6px; }}
+    .chip {{ display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line);
+      border-radius:999px; padding:4px 10px; font-size:12px; background:#fff; cursor:pointer;
+      color:var(--text); user-select:none; }}
+    .chip:has(input:checked) {{ background:var(--accent-soft); border-color:var(--accent); color:var(--accent); font-weight:600; }}
+    .chip input {{ margin:0; }}
+    .chip-empty {{ font-size:12px; color:var(--muted); }}
     .tabs {{ display:flex; gap:8px; margin-bottom:16px; }}
     .tab-btn {{ border:1px solid var(--line); background:#fff; border-radius:999px; padding:8px 18px;
       font-size:13px; font-weight:600; cursor:pointer; color:var(--muted); }}
@@ -866,11 +983,44 @@ def _build_html(
         <span class="count"><b id="n-filas">0</b> jugadores · <b id="n-scout">0</b> en seguimiento</span>
       </div>
       <div class="presets" id="presets"></div>
+      <details class="ctxfilters" open>
+        <summary>Camada · Nivel · Fase (multi-selección; jugador con ≥1 partido en la opción)</summary>
+        <div class="chip-block" id="block-camada">
+          <div class="chip-head">
+            <span class="chip-title">Camada (año nac.)</span>
+            <span class="chip-actions">
+              <button type="button" data-chip-all="camada">Todas</button>
+              <button type="button" data-chip-none="camada">Ninguna</button>
+            </span>
+          </div>
+          <div class="chip-row" id="sel-camada"></div>
+        </div>
+        <div class="chip-block" id="block-nivel">
+          <div class="chip-head">
+            <span class="chip-title">Nivel</span>
+            <span class="chip-actions">
+              <button type="button" data-chip-all="nivel">Todos</button>
+              <button type="button" data-chip-none="nivel">Ninguno</button>
+            </span>
+          </div>
+          <div class="chip-row" id="sel-nivel"></div>
+        </div>
+        <div class="chip-block" id="block-fase">
+          <div class="chip-head">
+            <span class="chip-title">Fase</span>
+            <span class="chip-actions">
+              <button type="button" data-chip-all="fase">Todas</button>
+              <button type="button" data-chip-none="fase">Ninguna</button>
+            </span>
+          </div>
+          <div class="chip-row" id="sel-fase"></div>
+        </div>
+      </details>
       <details class="statfilters" open>
         <summary>Filtros por estadística (rango mín–máx, combinables)</summary>
         <div class="rangos-grid" id="rangos"></div>
       </details>
-      <p class="note">Marcá ⚖ (hasta 4) para comparar jugadores. Clic en encabezado para ordenar. TS% y eFG% son de temporada. Percentiles (Pct) son relativos a la categoría. Perfiles vía clustering K-Means (PJ≥5). Seguimiento y notas se guardan en tu navegador.</p>
+      <p class="note">Marcá ⚖ (hasta 4) para comparar jugadores. Clic en encabezado para ordenar. TS% y eFG% son de temporada. Percentiles (Pct) son relativos a la categoría. Camada = año de nacimiento. Nivel/Fase filtran jugadores que jugaron al menos un partido ahí (los promedios siguen siendo de temporada completa). Perfiles vía clustering K-Means (PJ≥5). Seguimiento y notas se guardan en tu navegador.</p>
       <div class="tablewrap">
         <table>
           <thead><tr id="thead"></tr></thead>
