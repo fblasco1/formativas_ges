@@ -1100,15 +1100,6 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
         </div>
       </div>
 
-      <div class="note-box" style="margin-top:18px">
-        <strong>GES Nivel 1 → N3:</strong> por región ascienden 2 y <em>permanecen al menos 2</em>
-        en Nivel 3. El resto del GES N1 entra al pool regional (puede ir a N3–N6 según ranking
-        y tope de 1 descenso). Ejemplo Centro: GEBA y Crovara A → N2; los 3° y 4° de la tabla
-        Centro quedan en N3; del 5° en adelante compiten en el pool.
-        La tabla completa con destino 2027 está en
-        <a href="#explorador">Tabla de posiciones 2026</a> (fase Nivel 1).
-      </div>
-
       <h3 style="margin:32px 0 10px;font-size:1.05rem">Equipos por nivel 2027</h3>
       <div class="stats" id="mov-cupos"></div>
       <div class="nv-tabs" id="mov-n2027-tabs" role="tablist" aria-label="Niveles 2027"></div>
