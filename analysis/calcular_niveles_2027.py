@@ -996,24 +996,22 @@ def inyectar_badges_en_standings(payload: dict, html_paths: List[Path]) -> None:
     )
     legend = (
         '\n    <div class="mov-legend" id="mov-legend">\n'
-        '      <span><span class="badge-mov ASC">ASC</span> asciende → 2027</span>\n'
-        '      <span><span class="badge-mov DESC">DESC</span> desciende → 2027</span>\n'
-        '      <span><span class="badge-mov KEEP">N#</span> mantiene / proyectado</span>\n'
-        "      <span>Movilidad Fase 2 2026 → 6 niveles 2027</span>\n"
+        '      <span><span class="badge-mov KEEP">N#</span> nivel 2027 (solo Segunda fase)</span>\n'
         "    </div>\n"
     )
     helper_js = (
         f"\n    const MOVILIDAD_2027_EQ = {status_json};\n"
         "    function badgeMovEquipo(equipo) {\n"
+        '      if (typeof etapaActual !== "undefined" && etapaActual !== "SEGUNDA") return "";\n'
         "      const info = MOVILIDAD_2027_EQ[equipo];\n"
         '      if (!info) return "";\n'
-        '      const st = info.status || "";\n'
         "      const n = info.nivel_2027;\n"
-        '      let cls = "KEEP", lab = "N" + n;\n'
-        '      if (st === "ASCIENDE") { cls = "ASC"; lab = "ASC N" + n; }\n'
-        '      else if (st === "DESCIENDE") { cls = "DESC"; lab = "DESC N" + n; }\n'
-        '      const title = (info.detalle || st) + " (Nivel 2027: " + n + ")";\n'
-        "      return ` <span class=\"badge-mov ${cls}\" title=\"${title.replace(/\"/g, '&quot;')}\">${lab}</span>`;\n"
+        '      const st = info.status || "";\n'
+        '      let cls = "KEEP";\n'
+        '      if (st === "ASCIENDE") cls = "ASC";\n'
+        '      else if (st === "DESCIENDE") cls = "DESC";\n'
+        '      const title = "Nivel 2027: N" + n + (info.detalle ? " · " + info.detalle : "");\n'
+        "      return ` <span class=\"badge-mov ${cls}\" title=\"${title.replace(/\"/g, '&quot;')}\">N${n}</span>`;\n"
         "    }\n"
     )
 
