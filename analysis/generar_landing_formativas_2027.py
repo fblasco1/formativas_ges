@@ -945,7 +945,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
   <div id="site">
   <div class="topnav">
     <div class="inner">
-      <a class="logo" href="index.html">FeBAMBA · Formativas</a>
+      <span class="logo">FeBAMBA · Formativas</span>
       <nav>
         <a href="#vision">Visión</a>
         <a href="#calendario">Calendario</a>
