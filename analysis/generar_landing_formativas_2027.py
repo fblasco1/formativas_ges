@@ -13,7 +13,9 @@ por nivel (misma fuente que informe_viajes_niveles.html).
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -25,6 +27,10 @@ OUT_HTML = ROOT / "docs" / "propuesta_formativas_2027.html"
 NACIMIENTOS_JSON = ROOT / "outputs" / "nacimientos_formativas" / "resumen.json"
 CUMPLIMIENTO_JSON = ROOT / "outputs" / "cumplimiento" / "cumplimiento_plantillas.json"
 NIVELES_2027_JSON = ROOT / "data" / "niveles_2027.json"
+
+# Misma clave que el buscador cifrado (override con --password / PROPUESTA_PASSWORD).
+DEFAULT_PROPUESTA_PASSWORD = "FeBAMBA2026"
+AUTH_STORAGE_KEY = "febamba_propuesta_2027_auth"
 
 FASES_SEGUNDA = (
     "INTERCONFERENCIA_A",
@@ -335,7 +341,16 @@ def _cargar_cumplimiento() -> dict:
     }
 
 
-def generar(payload: dict, out: Path = OUT_HTML) -> Path:
+def _password_sha256(password: str) -> str:
+    return hashlib.sha256(password.encode("utf-8")).hexdigest()
+
+
+def generar(
+    payload: dict,
+    out: Path = OUT_HTML,
+    *,
+    password: str = DEFAULT_PROPUESTA_PASSWORD,
+) -> Path:
     data_js = json.dumps(payload, ensure_ascii=False)
     standings = _cargar_standings_segunda()
     standings_js = json.dumps(standings, ensure_ascii=False)
@@ -344,6 +359,7 @@ def generar(payload: dict, out: Path = OUT_HTML) -> Path:
     cumplimiento_js = json.dumps(_cargar_cumplimiento(), ensure_ascii=False)
     colores = payload["colores_region"]
     total = payload.get("total_equipos", sum(n["n_equipos"] for n in payload["niveles"]))
+    auth_hash = _password_sha256(password)
 
     html = (
         _HTML_TEMPLATE.replace("__TOTAL_EQUIPOS__", str(total))
@@ -356,6 +372,8 @@ def generar(payload: dict, out: Path = OUT_HTML) -> Path:
         .replace("__NIVELES_2027_JS__", niveles_2027_js)
         .replace("__NACIMIENTOS_JS__", nacimientos_js)
         .replace("__CUMPLIMIENTO_JS__", cumplimiento_js)
+        .replace("__AUTH_SHA256__", auth_hash)
+        .replace("__AUTH_STORAGE_KEY__", AUTH_STORAGE_KEY)
     )
 
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -370,6 +388,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>FeBAMBA · Propuesta Formativas 2027</title>
   <meta name="description" content="Propuesta integral de formato competitivo por niveles para las categorías formativas FeBAMBA 2027."/>
+  <meta name="robots" content="noindex,nofollow"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet"/>
@@ -885,9 +904,45 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
       #map { height: 380px; }
       .topnav nav { display: none; }
     }
+    .gate {
+      position: fixed; inset: 0; z-index: 10000;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(160deg, #0b1220 0%, #0f2a6b 55%, #1d4ed8 120%);
+      padding: 24px;
+    }
+    .gate[hidden] { display: none !important; }
+    .gate-card {
+      width: min(420px, 100%); background: #fff; border-radius: 16px;
+      padding: 28px 24px; box-shadow: 0 24px 48px -24px rgba(0,0,0,.45);
+    }
+    .gate-card h2 { margin: 0 0 6px; font-family: Outfit, sans-serif; font-size: 1.25rem; }
+    .gate-card p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+    .gate-row { display: flex; gap: 8px; }
+    .gate-row input {
+      flex: 1; border: 1px solid var(--line); border-radius: 10px;
+      padding: 10px 12px; font: inherit;
+    }
+    .gate-row button {
+      border: 0; border-radius: 10px; background: var(--brand); color: #fff;
+      font-weight: 700; padding: 10px 14px; cursor: pointer;
+    }
+    .gate-err { color: var(--bad); font-size: 13px; margin-top: 10px; min-height: 18px; }
+    body.is-locked #site { display: none; }
   </style>
 </head>
-<body>
+<body class="is-locked">
+  <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-card">
+      <h2 id="gate-title">Acceso restringido</h2>
+      <p>Ingresá la contraseña para ver la propuesta Formativas 2027.</p>
+      <div class="gate-row">
+        <input type="password" id="gate-pw" placeholder="Contraseña" autocomplete="current-password" autofocus/>
+        <button type="button" id="gate-btn">Ingresar</button>
+      </div>
+      <div class="gate-err" id="gate-err"></div>
+    </div>
+  </div>
+  <div id="site">
   <div class="topnav">
     <div class="inner">
       <a class="logo" href="index.html">FeBAMBA · Formativas</a>
@@ -2485,6 +2540,60 @@ function renderU21(nivelActivo) {
 })();
 
 </script>
+  </div><!-- #site -->
+<script>
+(function initGate() {
+  const EXPECTED = "__AUTH_SHA256__";
+  const KEY = "__AUTH_STORAGE_KEY__";
+  const gate = document.getElementById("gate");
+  const site = document.getElementById("site");
+  const err = document.getElementById("gate-err");
+  const input = document.getElementById("gate-pw");
+  const btn = document.getElementById("gate-btn");
+
+  async function sha256Hex(text) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+
+  function unlock() {
+    document.body.classList.remove("is-locked");
+    if (gate) gate.hidden = true;
+    if (site) site.style.display = "";
+    try { sessionStorage.setItem(KEY, EXPECTED); } catch (e) {}
+    // Leaflet / layout tras mostrar el contenido
+    setTimeout(() => {
+      try {
+        if (window._nvMap) window._nvMap.invalidateSize();
+        window.dispatchEvent(new Event("resize"));
+      } catch (e) {}
+    }, 80);
+  }
+
+  async function tryUnlock(pass) {
+    err.textContent = "";
+    const dig = await sha256Hex(pass || "");
+    if (dig !== EXPECTED) {
+      err.textContent = "Contraseña incorrecta.";
+      return false;
+    }
+    unlock();
+    return true;
+  }
+
+  try {
+    if (sessionStorage.getItem(KEY) === EXPECTED) {
+      unlock();
+      return;
+    }
+  } catch (e) {}
+
+  btn.addEventListener("click", () => tryUnlock(input.value));
+  input.addEventListener("keydown", e => {
+    if (e.key === "Enter") tryUnlock(input.value);
+  });
+})();
+</script>
 </body>
 </html>
 """
@@ -2494,11 +2603,23 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Genera landing Formativas 2027")
     ap.add_argument("--recalcular", action="store_true", help="Recalcula payload de viajes")
     ap.add_argument("--output", type=Path, default=OUT_HTML)
+    ap.add_argument(
+        "--password",
+        default="",
+        help="Contraseña de acceso (default: PROPUESTA_PASSWORD / BUSCADOR_PASSWORD / FeBAMBA2026)",
+    )
     args = ap.parse_args()
+    password = (
+        args.password
+        or os.environ.get("PROPUESTA_PASSWORD")
+        or os.environ.get("BUSCADOR_PASSWORD")
+        or DEFAULT_PROPUESTA_PASSWORD
+    )
     payload = _cargar_payload(recalcular=args.recalcular)
-    path = generar(payload, args.output)
+    path = generar(payload, args.output, password=password)
     print(f"Landing: {path}")
     print(f"Equipos en payload: {payload.get('total_equipos')}")
+    print("Acceso: protegido por contraseña (misma clave que el buscador por defecto)")
     for n in payload["niveles"]:
         print(f"  {n['nombre']}: {n['n_equipos']} equipos")
     return 0
