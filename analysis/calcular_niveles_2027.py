@@ -101,7 +101,8 @@ REGION_OVERRIDES_2027: Dict[str, str] = {
 # Forzar nivel 2027 (clave → nivel). Se aplica antes del reequilibrio 8/región.
 NIVEL_OVERRIDES_2027: Dict[str, int] = {
     clave_equipo("VELEZ SARSFIELD AZUL - B"): 3,
-    clave_equipo("CLUB ATLETICO HURACAN DE PARQUE PATRICIOS"): 4,
+    clave_equipo("CLUB ATLETICO HURACAN DE PARQUE PATRICIOS"): 5,
+    clave_equipo("MACABI"): 4,
     clave_equipo("SAN ANDRES"): 3,
     clave_equipo("CIRCULO URQUIZA"): 4,
     clave_equipo("HARRODS GATH Y CHAVES"): 3,

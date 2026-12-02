@@ -1,6 +1,6 @@
 {
   "meta": {
-    "fecha_calculo": "2026-12-01",
+    "fecha_calculo": "2026-12-02",
     "fecha_standings": "30/11/2026",
     "total_equipos": 193,
     "fuente_standings": "docs/formativas_2026_tabla_posiciones.html",
@@ -202,7 +202,8 @@
       },
       "nivel_overrides_2027": {
         "VELEZ SARSFIELD AZUL B": 3,
-        "CLUB ATLETICO HURACAN DE PARQUE PATRICIOS": 4,
+        "CLUB ATLETICO HURACAN DE PARQUE PATRICIOS": 5,
+        "MACABI": 4,
         "SAN ANDRES": 3,
         "CIRCULO URQUIZA": 4,
         "HARRODS GATH Y CHAVES": 3,
@@ -2226,20 +2227,20 @@
           "detalle": "Permanece en Nivel 4 · pos regional 4 · tope descenso (ideal N3)"
         },
         {
-          "equipo": "CLUB ATLETICO HURACAN DE PARQUE PATRICIOS",
-          "clave": "CLUB ATLETICO HURACAN DE PARQUE PATRICIOS",
-          "pos_2026": 3,
-          "puntos": 139,
-          "pts_general": 123,
-          "pts_presentacion": 16,
+          "equipo": "MACABI",
+          "clave": "MACABI",
+          "pos_2026": 1,
+          "puntos": 144,
+          "pts_general": 133,
+          "pts_presentacion": 11,
           "pj_general": 71,
-          "ganados": 55,
+          "ganados": 64,
           "nivel_2026": "NIVEL_3",
           "zona_2026": "CENTRO",
           "region": "CENTRO",
           "status": "DESCIENDE",
           "nivel_2027": 4,
-          "detalle": "Asciende a Nivel 3 (venía de NIVEL_3) · pos regional 3 · nivel 2027 forzado (ajuste) 3→4"
+          "detalle": "Asciende a Nivel 3 (venía de NIVEL_3) · pos regional 1 · nivel 2027 forzado (ajuste) 3→4"
         },
         {
           "equipo": "CIRCULO URQUIZA",
@@ -2681,6 +2682,22 @@
           "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 9 · tope descenso (ideal N4)"
         },
         {
+          "equipo": "CLUB ATLETICO HURACAN DE PARQUE PATRICIOS",
+          "clave": "CLUB ATLETICO HURACAN DE PARQUE PATRICIOS",
+          "pos_2026": 3,
+          "puntos": 139,
+          "pts_general": 123,
+          "pts_presentacion": 16,
+          "pj_general": 71,
+          "ganados": 55,
+          "nivel_2026": "NIVEL_3",
+          "zona_2026": "CENTRO",
+          "region": "CENTRO",
+          "status": "DESCIENDE",
+          "nivel_2027": 5,
+          "detalle": "Asciende a Nivel 3 (venía de NIVEL_3) · pos regional 3 · nivel 2027 forzado (ajuste) 3→5"
+        },
+        {
           "equipo": "PASO DEL REY",
           "clave": "PASO DEL REY",
           "pos_2026": 2,
@@ -2695,22 +2712,6 @@
           "status": "ASCIENDE",
           "nivel_2027": 5,
           "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 20 · tope descenso (ideal N5) · nivel 2027 forzado (ajuste) 6→5"
-        },
-        {
-          "equipo": "MACABI",
-          "clave": "MACABI",
-          "pos_2026": 1,
-          "puntos": 144,
-          "pts_general": 133,
-          "pts_presentacion": 11,
-          "pj_general": 71,
-          "ganados": 64,
-          "nivel_2026": "NIVEL_3",
-          "zona_2026": "CENTRO",
-          "region": "CENTRO",
-          "status": "DESCIENDE",
-          "nivel_2027": 5,
-          "detalle": "Asciende a Nivel 3 (venía de NIVEL_3) · pos regional 1 · tope origen NIVEL_3 (ajuste) 3→5"
         },
         {
           "equipo": "VICTORIA BLANCO",
@@ -4242,12 +4243,12 @@
       "region": "OESTE",
       "detalle": "Permanece en Nivel 4 · pos regional 4 · tope descenso (ideal N3)"
     },
-    "CLUB ATLETICO HURACAN DE PARQUE PATRICIOS": {
+    "MACABI": {
       "status": "DESCIENDE",
       "nivel_2027": 4,
       "nivel_2026": "NIVEL_3",
       "region": "CENTRO",
-      "detalle": "Asciende a Nivel 3 (venía de NIVEL_3) · pos regional 3 · nivel 2027 forzado (ajuste) 3→4"
+      "detalle": "Asciende a Nivel 3 (venía de NIVEL_3) · pos regional 1 · nivel 2027 forzado (ajuste) 3→4"
     },
     "CIRCULO URQUIZA": {
       "status": "DESCIENDE",
@@ -4438,19 +4439,19 @@
       "region": "OESTE",
       "detalle": "Desciende a Nivel 5 (venía de NIVEL_2) · pos regional 9 · tope descenso (ideal N4)"
     },
+    "CLUB ATLETICO HURACAN DE PARQUE PATRICIOS": {
+      "status": "DESCIENDE",
+      "nivel_2027": 5,
+      "nivel_2026": "NIVEL_3",
+      "region": "CENTRO",
+      "detalle": "Asciende a Nivel 3 (venía de NIVEL_3) · pos regional 3 · nivel 2027 forzado (ajuste) 3→5"
+    },
     "PASO DEL REY": {
       "status": "ASCIENDE",
       "nivel_2027": 5,
       "nivel_2026": "NIVEL_3",
       "region": "OESTE",
       "detalle": "Desciende a Nivel 6 (venía de NIVEL_3) · pos regional 20 · tope descenso (ideal N5) · nivel 2027 forzado (ajuste) 6→5"
-    },
-    "MACABI": {
-      "status": "DESCIENDE",
-      "nivel_2027": 5,
-      "nivel_2026": "NIVEL_3",
-      "region": "CENTRO",
-      "detalle": "Asciende a Nivel 3 (venía de NIVEL_3) · pos regional 1 · tope origen NIVEL_3 (ajuste) 3→5"
     },
     "VICTORIA BLANCO": {
       "status": "DESCIENDE",
