@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "febamba_ges",
-  "generated_at": "2026-12-03T10:13:21-03:00",
+  "generated_at": "2026-12-04T08:33:50-03:00",
   "club": "PEDRO ECHAGUE",
   "partidos": [
     {
@@ -7585,6 +7585,19 @@
     },
     {
       "source": "febamba_ges",
+      "external_id": "1Dl8Q3XKEG-pVHuKdQf2fg",
+      "fecha": "2026-12-09",
+      "hora": "21:30",
+      "tira": "B",
+      "categoria": "SUP",
+      "rival": "ITALIANO B",
+      "localia": "Local",
+      "direccion": "Portela 836, CABA (CP 1406)",
+      "resultado": "",
+      "espacio": null
+    },
+    {
+      "source": "febamba_ges",
       "external_id": "GhuKiOlof0qNI8Di3IIsmw",
       "fecha": "2026-12-13",
       "hora": "11:00",
@@ -7617,19 +7630,6 @@
       "tira": "—",
       "categoria": "U11 Fem",
       "rival": "U.V.V.A UNION VECINAL VILLA ADELINA",
-      "localia": "Local",
-      "direccion": "Portela 836, CABA (CP 1406)",
-      "resultado": "",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
-      "external_id": "1Dl8Q3XKEG-pVHuKdQf2fg",
-      "fecha": "2026-12-13",
-      "hora": "21:30",
-      "tira": "B",
-      "categoria": "SUP",
-      "rival": "ITALIANO B",
       "localia": "Local",
       "direccion": "Portela 836, CABA (CP 1406)",
       "resultado": "",
