@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "febamba_ges",
-  "generated_at": "2026-12-06T00:47:15-03:00",
+  "generated_at": "2026-12-06T16:09:31-03:00",
   "club": "PEDRO ECHAGUE",
   "partidos": [
     {
@@ -7580,7 +7580,7 @@
       "rival": "BANADE",
       "localia": "Local",
       "direccion": "Portela 836, CABA (CP 1406)",
-      "resultado": "",
+      "resultado": "54-14",
       "espacio": null
     },
     {
