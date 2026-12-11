@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "febamba_ges",
-  "generated_at": "2026-12-09T22:24:24-03:00",
+  "generated_at": "2026-12-11T01:17:14-03:00",
   "club": "PEDRO ECHAGUE",
   "partidos": [
     {
@@ -7593,46 +7593,7 @@
       "rival": "ITALIANO B",
       "localia": "Local",
       "direccion": "Portela 836, CABA (CP 1406)",
-      "resultado": "25-33",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
-      "external_id": "GhuKiOlof0qNI8Di3IIsmw",
-      "fecha": "2026-12-13",
-      "hora": "11:00",
-      "tira": "—",
-      "categoria": "U15 Fem",
-      "rival": "U.V.V.A UNION VECINAL VILLA ADELINA",
-      "localia": "Local",
-      "direccion": "Portela 836, CABA (CP 1406)",
-      "resultado": "",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
-      "external_id": "o0fEFMKj2370jloT29_jgw",
-      "fecha": "2026-12-13",
-      "hora": "12:30",
-      "tira": "—",
-      "categoria": "U13 Fem",
-      "rival": "U.V.V.A UNION VECINAL VILLA ADELINA",
-      "localia": "Local",
-      "direccion": "Portela 836, CABA (CP 1406)",
-      "resultado": "",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
-      "external_id": "3dqsuVBhPtSrcJXfgrVLkg",
-      "fecha": "2026-12-13",
-      "hora": "14:00",
-      "tira": "—",
-      "categoria": "U11 Fem",
-      "rival": "U.V.V.A UNION VECINAL VILLA ADELINA",
-      "localia": "Local",
-      "direccion": "Portela 836, CABA (CP 1406)",
-      "resultado": "",
+      "resultado": "50-55",
       "espacio": null
     }
   ]
