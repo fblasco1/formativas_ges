@@ -2,9 +2,9 @@
 """
 Landing pública: Propuesta de Competencias Formativas FeBAMBA 2027.
 
-Une la narrativa de la presentación (formato, fases, calendarios, escenarios
-de regionalización) con el explorador de mapas/distancias y tablas dinámicas
-por nivel (misma fuente que informe_viajes_niveles.html).
+Une la narrativa de la presentación (N1: F1 32 → Super 24; N2–N6 regionales,
+calendarios y visión a futuro) con el explorador de mapas/distancias y tablas
+dinámicas por nivel (misma fuente que informe_viajes_niveles.html).
 
   python analysis/generar_landing_formativas_2027.py
   python analysis/generar_landing_formativas_2027.py --recalcular
@@ -387,7 +387,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>FeBAMBA · Propuesta Formativas 2027</title>
-  <meta name="description" content="Propuesta integral de formato competitivo por niveles para las categorías formativas FeBAMBA 2027."/>
+  <meta name="description" content="Propuesta Formativas 2027: Nivel 1 Fase 1 (32) → Super 24; N2–N6 regionales FeBAMBA."/>
   <meta name="robots" content="noindex,nofollow"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -949,15 +949,15 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
       <nav>
         <a href="#vision">Visión</a>
         <a href="#calendario">Calendario</a>
-        <a href="#escenarios">Escenarios</a>
+        <a href="#horarios">Horarios</a>
+        <a href="#formato">Formato</a>
         <a href="#niveles">Niveles</a>
         <a href="#movilidad">Ascensos</a>
         <a href="#explorador">Posiciones 2026</a>
+        <a href="#futuro">Futuro</a>
         <a href="#nacimientos">Nacimientos</a>
         <a href="#cumplimiento">Plantillas</a>
         <a href="#u21">U19–U21</a>
-        <a href="#metricas">Tablas</a>
-        <a href="#horarios">Horarios</a>
       </nav>
     </div>
   </div>
@@ -968,18 +968,18 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
       <p class="brand-name">FeBAMBA 2027</p>
       <h1>Propuesta de competencias formativas</h1>
       <p class="lede">
-        Formato competitivo por niveles para las categorías formativas:
-        193 equipos, 6 niveles, dos fases regulares y playoffs.
+        Nivel 1 en dos fases: Fase 1 regional con 32 equipos (8 por región) y
+        Fase 2 Super 24 interregional (6 mejores por región, sorteo en 3×8).
+        Niveles 2 a 6 por región; playoffs desde octavos.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#niveles">Ver niveles y mapas</a>
-        <a class="btn btn-ghost" href="#calendario">Ver calendario</a>
+        <a class="btn btn-primary" href="#formato">Ver formato 2027</a>
+        <a class="btn btn-ghost" href="#niveles">Ver niveles</a>
       </div>
       <div class="kpi-strip">
         <div class="kpi"><b>__TOTAL_EQUIPOS__</b><span>Equipos participantes</span></div>
         <div class="kpi"><b>6</b><span>Niveles de competencia</span></div>
-        <div class="kpi"><b>2 + PO</b><span>Fases + Playoffs</span></div>
-        <div class="kpi"><b>28</b><span>Fechas de fase regular</span></div>
+        <div class="kpi"><b>28 + PO</b><span>Fechas + Playoffs</span></div>
       </div>
     </div>
   </header>
@@ -991,7 +991,10 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
       <p class="sec-lead">
         La jerarquía institucional (ascensos y descensos) se define por la tira.
         La excelencia por franja etaria (LFF, playoff y campeones) se define por categoría.
+        En 2027 el Nivel 1 arranca regional (32) y clasifica al Super 24;
+        los Niveles 2 a 6 se juegan por región (8 equipos por región).
       </p>
+      <div class="stats" id="vision-regiones" aria-label="Equipos por región"></div>
       <div class="dual">
         <div class="panel">
           <span class="tag tag-mid">Tabla por tira</span>
@@ -1050,18 +1053,230 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
     </div>
   </section>
 
-  <section class="block" id="escenarios">
+  <section class="block" id="horarios">
     <div class="wrap">
-      <p class="sec-kicker">Niveles 1 y 2 · Interregionales</p>
-      <h2 class="sec-title">Cómo armar las 4 zonas de 8</h2>
+      <p class="sec-kicker">Jornada</p>
+      <h2 class="sec-title">Horario de la jornada</h2>
       <p class="sec-lead">
-        32 equipos por nivel. Tres alternativas de regionalización; la recomendada prioriza paridad competitiva.
+        Ascendente etario: de 09:00 a 16:30, con 1 h 30 entre categorías.
       </p>
+      <div class="panel" style="max-width:420px">
+        <span class="tag tag-ok">Horario</span>
+        <h3>Ascendente etario</h3>
+        <ul class="horario-list">
+          <li>U9 <span>09:00</span></li>
+          <li>U11 <span>10:30</span></li>
+          <li>U13 <span>12:00</span></li>
+          <li>U15 <span>13:30</span></li>
+          <li>U17 <span>15:00</span></li>
+          <li>U21 <span>16:30</span></li>
+        </ul>
+        <ul>
+          <li class="check">✔ Continuidad entrenadores / dobles categorías</li>
+          <li class="check">✔ Adolescentes alineados al ritmo circadiano</li>
+          <li class="check">✔ Ventana 09:00–16:30 · 1 h 30 entre categorías</li>
+          <li class="cross">✖ U21 requiere dupla arbitral adicional</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block alt" id="formato">
+    <div class="wrap">
+      <p class="sec-kicker">Formato 2027</p>
+      <h2 class="sec-title">Nivel 1: Fase 1 (32) → Super 24 · N2 a N6 regionales</h2>
+      <p class="sec-lead">
+        Son fases distintas. En Nivel 1, la Fase 1 es regional con 32 equipos;
+        los 6 mejores de cada región clasifican al Super 24 (Fase 2 interregional).
+        Los Niveles 2 a 6 se disputan por región (8 por región). Playoffs desde octavos.
+      </p>
+      <div class="grid-2">
+        <div class="panel">
+          <span class="tag tag-mid">Nivel 1 · Fase 1</span>
+          <h3>32 equipos · regional</h3>
+          <p>
+            Norte, Oeste, Centro y Sur con 8 equipos cada uno.
+            Catorce fechas ida y vuelta.
+          </p>
+          <ul>
+            <li>Armado inicial: <strong>los 8 equipos Inter A 2026 por región</strong></li>
+            <li>Top 6 por región → Super 24</li>
+            <li>Últimos 2 por región → Fase 2 de Nivel 2</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <span class="tag tag-ok">Nivel 1 · Fase 2</span>
+          <h3>Super 24 · interregional</h3>
+          <p>
+            Los 6 mejores de cada región (24) juegan el Super 24:
+            sorteo en 3 zonas de 8.
+          </p>
+          <ul>
+            <li>Sorteo interregional (3 × 8)</li>
+            <li>Playoffs: 5 mejores de cada zona + mejor 6.º (16 a octavos)</li>
+            <li>Desempate del 6.º: goal average, +goles a favor, −goles en contra</li>
+            <li>A fin de año: movilidad ±2 por región con Nivel 2</li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:16px">
+        <div class="panel">
+          <span class="tag tag-mid">Niveles 2 → 6</span>
+          <h3>Regionales · 8 por región</h3>
+          <ul>
+            <li>4 regiones × 8 = 32 equipos por nivel</li>
+            <li>Fase 2 N2: incorpora los 2 no clasificados de N1 por región</li>
+            <li>2 ascensos / 2 descensos por región a fin de año</li>
+            <li>Playoffs desde octavos</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <span class="tag tag-warn">Armado inicial 2027</span>
+          <h3>Por origen 2026</h3>
+          <ul>
+            <li><strong>N1</strong>: Interconferencia A 2026 (8/región)</li>
+            <li><strong>N2</strong>: Interconferencia B 2026 (8/región)</li>
+            <li><strong>N3</strong>: 8 mejores GES Nivel 1 2026 por región</li>
+            <li><strong>N4–N6</strong>: resto GES N1 + mejores GES N2/N3 hasta completar 8/región; N6 absorbe el remanente</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="niveles">
+    <div class="wrap-wide">
+      <p class="sec-kicker">Desarrollo por nivel</p>
+      <h2 class="sec-title">Formato, clasificación y movilidad</h2>
+      <p class="sec-lead">
+        Elegí un nivel. En Nivel 1: Fase 1 regional (32) y Fase 2 Super 24.
+        En N2–N6: formato regional. Cupos LFF / playoffs por fase y zona.
+      </p>
+      <div class="nv-shell">
+        <div class="nv-tabs" id="nv-tabs" role="tablist" aria-label="Niveles 2027"></div>
+        <div id="nv-content"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="movilidad">
+    <div class="wrap-wide">
+      <p class="sec-kicker">Proyección 2027</p>
+      <h2 class="sec-title">Cómo se decide cada ascenso y descenso</h2>
+      <p class="sec-lead">
+        La movilidad de nivel se define con la <strong>tabla por tira</strong>
+        (suma U13 + U15 + U17 + U21; U11 solo aporta presentación).
+        Armado inicial 2027: <strong>Inter A → Nivel 1</strong>,
+        <strong>Inter B → Nivel 2</strong>,
+        <strong>8 mejores GES N1 → Nivel 3</strong>; el resto de GES N1 y los
+        mejores de GES N2/N3 completan N4–N5 (8/región) y N6 recibe el remanente.
+        Corte standings: <span id="mov-fecha">—</span>.
+      </p>
+      <div class="grid-2">
+        <div class="panel">
+          <span class="tag tag-ok">Nivel 1 · F1 → Super 24</span>
+          <h3>Armado y clasificación</h3>
+          <ul>
+            <li>Iniciales: equipos Interconferencia A 2026 (8/región · 32)</li>
+            <li>Fase 1 regional: top 6/región → Super 24</li>
+            <li>Fase 1: últimos 2/región → Fase 2 de Nivel 2</li>
+            <li>Super 24 playoff: 5 mejores/zona + mejor 6.º (GA / GF / GC)</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <span class="tag tag-mid">Nivel 2 · regional</span>
+          <h3>Armado Inter B + movilidad</h3>
+          <ul>
+            <li>Iniciales: equipos Interconferencia B 2026 (8/región · 32)</li>
+            <li>En Fase 2 recibe los 2 no clasificados de N1 por región</li>
+            <li>A fin de año: 2 ascensos a Nivel 1 por región</li>
+            <li>A fin de año: 2 descensos a Nivel 3 por región</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <span class="tag tag-mid">Niveles 3, 4 y 5</span>
+          <h3>Cascada GES 2026</h3>
+          <ul>
+            <li>N3: 8 mejores GES Nivel 1 2026 por región</li>
+            <li>N4: resto GES N1 + mejores GES N2 hasta 8/región</li>
+            <li>N5: resto GES N2 + mejores GES N3 hasta 8/región</li>
+            <li>2 ascensos y 2 descensos por región a fin de año</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <span class="tag tag-mid">Nivel 6 · piso</span>
+          <h3>Sin descenso de nivel</h3>
+          <ul>
+            <li>Recibe el remanente de GES N3 (+ 2 descendidos de N5 en el ciclo)</li>
+            <li>Disputa 2 ascensos hacia Nivel 5 por región</li>
+            <li>Último escalón del esquema formativo</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 style="margin:32px 0 10px;font-size:1.05rem">Equipos por nivel 2027</h3>
+      <div class="stats" id="mov-cupos"></div>
+      <div class="nv-tabs" id="mov-n2027-tabs" role="tablist" aria-label="Niveles 2027"></div>
+      <div id="mov-n2027-lista"></div>
+    </div>
+  </section>
+
+  <section class="block alt" id="explorador">
+    <div class="wrap-wide">
+      <p class="sec-kicker">Tabla de posiciones 2026</p>
+      <h2 class="sec-title">Segunda fase · Formativas (GES)</h2>
+      <p class="sec-lead">
+        Tablas de la Segunda Fase (corte al <span id="st-fecha">—</span>).
+        Elegí la fase y la zona: Interconferencia A/B o GES Niveles 1–3.
+        La columna <strong>2027</strong> muestra el nivel proyectado
+        (tira U13+U15+U17+U21; U11 solo presentación).
+      </p>
+      <div class="nv-shell">
+        <div class="nv-tabs" id="st-fase-tabs" role="tablist" aria-label="Fases Segunda 2026"></div>
+        <div class="nv-zone-tabs" id="st-zona-tabs" style="margin-bottom:12px"></div>
+        <div id="st-tabla-wrap"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="futuro">
+    <div class="wrap-wide">
+      <p class="sec-kicker">Sugerencia a futuro</p>
+      <h2 class="sec-title">Formato evolutivo · Super 32 interregional</h2>
+      <p class="sec-lead">
+        El esquema con Niveles 1 y 2 interregionales en Super 32 (zonas armadas
+        por paridad) queda documentado como hoja de ruta opcional para temporadas
+        posteriores, cuando la madurez competitiva y logística lo permitan.
+      </p>
+      <div class="grid-2">
+        <div class="panel">
+          <span class="tag tag-mid">Idea central</span>
+          <h3>Super 32 en N1 y N2</h3>
+          <ul>
+            <li>32 equipos por nivel · 4 zonas de 8 · 14 fechas por fase</li>
+            <li>Fase 1 y Fase 2 interregionales (sin anclar zona = región)</li>
+            <li>Reagrupación en Fase 2: no repetir rivales de Fase 1 en el mismo grupo</li>
+            <li>Playoff por categoría: top 4 de cada grupo · desde octavos</li>
+            <li>Movilidad por tira: ±2 por zona (8 ascensos / 8 descensos entre N1 y N2)</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <span class="tag tag-ok">Por qué conservarlo</span>
+          <h3>Paridad y desarrollo</h3>
+          <ul>
+            <li>Maximiza paridad competitiva entre zonas</li>
+            <li>Reduce el sesgo de fuerza desigual entre regiones</li>
+            <li>Mantiene el mismo calendario de 28 fechas + playoffs</li>
+            <li>Puede convivir con N3–N6 regionales (como en la propuesta original)</li>
+          </ul>
+        </div>
+      </div>
+      <h3 style="margin:28px 0 12px;font-size:1.05rem">Armado de zonas · tres planes</h3>
       <div class="grid-3">
         <div class="panel">
-          <span class="tag tag-ok">Plan A · recomendado</span>
+          <span class="tag tag-ok">Plan A · preferido a futuro</span>
           <h3>Sin regionalización</h3>
-          <p>Sorteo equilibrado en 4 copones según rendimiento 2026.</p>
+          <p>Sorteo equilibrado en 4 copones según rendimiento previo.</p>
           <ul>
             <li class="check">✔ Máxima paridad competitiva</li>
             <li class="check">✔ Alineado al desarrollo formativo</li>
@@ -1086,101 +1301,23 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
           </ul>
         </div>
       </div>
-    </div>
-  </section>
+      <div class="note-box" style="margin-top:18px">
+        Esta sección es una <strong>sugerencia evolutiva</strong>, no el reglamento 2027.
+      </div>
 
-  <section class="block alt" id="niveles">
-    <div class="wrap-wide">
-      <p class="sec-kicker">Desarrollo por nivel</p>
-      <h2 class="sec-title">Formato, clasificación y movilidad</h2>
-      <p class="sec-lead">
-        Elegí un nivel. Cada ficha incluye mapa, medias de viaje, proyección de distancias
-        y el esquema de cupos / playoffs.
+      <h3 style="margin:36px 0 10px;font-size:1.15rem">Mapa de equipos y distancias</h3>
+      <p class="sec-lead" style="margin-bottom:14px">
+        Explorá sedes y medias de viaje por nivel para evaluar los planes de armado
+        interregional (paridad vs logística).
       </p>
       <div class="nv-shell">
-        <div class="nv-tabs" id="nv-tabs" role="tablist" aria-label="Niveles 2027"></div>
-        <div id="nv-content"></div>
+        <div class="nv-tabs" id="futuro-map-tabs" role="tablist" aria-label="Mapas por nivel"></div>
+        <div id="futuro-map-content"></div>
       </div>
     </div>
   </section>
 
-  <section class="block" id="movilidad">
-    <div class="wrap-wide">
-      <p class="sec-kicker">Proyección 2027</p>
-      <h2 class="sec-title">Cómo se decide cada ascenso y descenso</h2>
-      <p class="sec-lead">
-        La movilidad de nivel se define con la <strong>tabla por tira</strong>
-        (suma U13 + U15 + U17 + U21; U11 solo aporta presentación). Equivalencia 2026→2027:
-        Inter A → N1 · Inter B → N2 · GES N1 → N3 · GES N2 → N4 · GES N3 → N5 · N6 nuevo.
-        Nadie desciende más de un escalón respecto de esa equivalencia.
-        Corte standings: <span id="mov-fecha">—</span>.
-      </p>
-      <div class="grid-2">
-        <div class="panel">
-          <span class="tag tag-ok">Nivel 1 · Inter A</span>
-          <h3>Permanencia y descenso</h3>
-          <ul>
-            <li>Permanecen los primeros 6 de cada zona (por tira)</li>
-            <li>Descienden los últimos 2 de cada zona → Nivel 2 (−8)</li>
-            <li>Entran 8 ascendidos desde Nivel 2 (top 2 de cada zona Inter B)</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <span class="tag tag-mid">Nivel 2 · Inter B</span>
-          <h3>Ascenso, permanencia y descenso</h3>
-          <ul>
-            <li>Ascienden los 2 primeros de cada zona → Nivel 1 (+8)</li>
-            <li>Descienden los últimos 2 de cada zona → Nivel 3 (−8)</li>
-            <li>Entran 8 desde Nivel 3 (2 por región) y 8 desde Nivel 1</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <span class="tag tag-mid">GES Nivel 1 2026 → N3</span>
-          <h3>Ascenso, permanencia mínima y pool</h3>
-          <ul>
-            <li>Ascienden los 2 primeros de cada región → Nivel 2</li>
-            <li>Permanecen al menos 2 por región en Nivel 3 (cupo mínimo)</li>
-            <li>El resto compite en el ranking regional N3–N6</li>
-            <li>Cupo N3–N5: 8 por región; N6 recibe el sobrante</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <span class="tag tag-mid">Niveles 4, 5 y 6</span>
-          <h3>Ranking regional del remanente</h3>
-          <ul>
-            <li>Se ordena toda la región (salvo ya ubicados en N1/N2)</li>
-            <li>Tope: máximo 1 descenso vs. la equivalencia 2026</li>
-            <li>Nivel 6 es el piso del esquema</li>
-          </ul>
-        </div>
-      </div>
-
-      <h3 style="margin:32px 0 10px;font-size:1.05rem">Equipos por nivel 2027</h3>
-      <div class="stats" id="mov-cupos"></div>
-      <div class="nv-tabs" id="mov-n2027-tabs" role="tablist" aria-label="Niveles 2027"></div>
-      <div id="mov-n2027-lista"></div>
-    </div>
-  </section>
-
-  <section class="block alt" id="explorador">
-    <div class="wrap-wide">
-      <p class="sec-kicker">Tabla de posiciones 2026</p>
-      <h2 class="sec-title">Segunda fase · Formativas (GES)</h2>
-      <p class="sec-lead">
-        Tablas de la Segunda Fase (corte al <span id="st-fecha">—</span>).
-        Elegí la fase y la zona: Interconferencia A/B o GES Niveles 1–3.
-        La columna <strong>2027</strong> y las marcas ASC/DESC muestran el destino proyectado
-        (tira U13+U15+U17+U21; U11 solo presentación).
-      </p>
-      <div class="nv-shell">
-        <div class="nv-tabs" id="st-fase-tabs" role="tablist" aria-label="Fases Segunda 2026"></div>
-        <div class="nv-zone-tabs" id="st-zona-tabs" style="margin-bottom:12px"></div>
-        <div id="st-tabla-wrap"></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="nacimientos">
+  <section class="block alt" id="nacimientos">
     <div class="wrap-wide">
       <p class="sec-kicker">Planteles 2026</p>
       <h2 class="sec-title">Jugadores por año de nacimiento</h2>
@@ -1197,7 +1334,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
     </div>
   </section>
 
-  <section class="block alt" id="cumplimiento">
+  <section class="block" id="cumplimiento">
     <div class="wrap-wide">
       <p class="sec-kicker">Cumplimiento 2026</p>
       <h2 class="sec-title">Completar plantilla por categoría y nivel</h2>
@@ -1225,7 +1362,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
     </div>
   </section>
 
-  <section class="block" id="u21">
+  <section class="block alt" id="u21">
     <div class="wrap-wide">
       <p class="sec-kicker">Liga Próximo · U21</p>
       <h2 class="sec-title">Minutos por año de nacimiento (U19–U21)</h2>
@@ -1238,69 +1375,6 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
       <div class="nv-tabs" id="u21-nivel-tabs" role="tablist" aria-label="Niveles U21"></div>
       <p class="st-meta" id="u21-nota"></p>
       <div id="u21-tabla"></div>
-    </div>
-  </section>
-
-  <section class="block alt" id="metricas">
-    <div class="wrap">
-      <p class="sec-kicker">Clasificaciones</p>
-      <h2 class="sec-title">Tabla por tira vs clasificación por categoría</h2>
-      <div class="dual">
-        <div class="panel">
-          <h3>Tabla por tira</h3>
-          <p>Define ascensos y descensos de nivel. Un club sube o baja por su desempeño conjunto como institución (U13+U15+U17+U21).</p>
-        </div>
-        <div class="panel">
-          <h3>Por categoría</h3>
-          <p>Define LFF, playoff y campeones. Premia el trabajo específico con cada generación (U11 a U21).</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="horarios">
-    <div class="wrap">
-      <p class="sec-kicker">Jornada</p>
-      <h2 class="sec-title">Horario de la jornada</h2>
-      <p class="sec-lead">Opción 2 (ascendente etario): de 09:00 a 16:30, con 1 h 30 entre categorías.</p>
-      <div class="horario-grid">
-        <div class="panel">
-          <span class="tag tag-ok">Elegida</span>
-          <h3>Ascendente etario</h3>
-          <ul class="horario-list">
-            <li>U9 <span>09:00</span></li>
-            <li>U11 <span>10:30</span></li>
-            <li>U13 <span>12:00</span></li>
-            <li>U15 <span>13:30</span></li>
-            <li>U17 <span>15:00</span></li>
-            <li>U21 <span>16:30</span></li>
-          </ul>
-          <ul>
-            <li class="check">✔ Continuidad entrenadores / dobles categorías</li>
-            <li class="check">✔ Adolescentes alineados al ritmo circadiano</li>
-            <li class="check">✔ Ventana 09:00–16:30 · 1 h 30 entre categorías</li>
-            <li class="cross">✖ U21 requiere dupla arbitral adicional</li>
-          </ul>
-        </div>
-        <div class="panel">
-          <span class="tag tag-mid">Descartada</span>
-          <h3>Mayores primero</h3>
-          <ul class="horario-list">
-            <li>U15 <span>09:30</span></li>
-            <li>U17 <span>11:00</span></li>
-            <li>U21 <span>12:30</span></li>
-            <li>U9 <span>14:00</span></li>
-            <li>U11 <span>15:30</span></li>
-            <li>U13 <span>17:00</span></li>
-          </ul>
-          <ul>
-            <li class="check">✔ Estímulo previo a la categoría siguiente</li>
-            <li class="check">✔ Dupla arbitral disponible para U21 (máx. 3 partidos)</li>
-            <li class="cross">✖ U13/U15 toda la jornada en el club</li>
-            <li class="cross">✖ Facultad sábado a.m. para U21</li>
-          </ul>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -1500,213 +1574,246 @@ const NIVELES_FMT = [
   {
     id: 1,
     tab: 'Nivel 1',
-    tabSub: 'Interregional',
-    titulo: 'Nivel 1 · Super 32',
-    sub: 'Interregional · 32 equipos · 4 zonas de 8 · 14 partidos ida y vuelta',
-    tipo: 'inter',
+    tabSub: 'F1 32 → Super 24',
+    titulo: 'Nivel 1 · Fase 1 (32) → Super 24',
+    sub: 'Fase 1 regional 4×8 · top 6/región al Super 24 (sorteo 3×8) · playoffs 5+mejor 6.º',
+    tipo: 'hybrid',
     kpis: [
-      ['32', 'equipos'],
-      ['4 × 8', 'zonas'],
-      ['20', 'plazas LFF (F1)'],
-      ['16', 'a playoff (F2)'],
+      ['32', 'Fase 1 (8×4)'],
+      ['5/región', 'LFF (F1 · cat.)'],
+      ['6/región', '→ Super 24'],
+      ['5+1', 'PO por zona (+ mejor 6.º)'],
     ],
     flow: [
-      ['up', 'Entran', '8 ascendidos desde Nivel 2 (Fase 2)'],
-      ['stay', 'Permanecen', 'Top 6 de cada zona (por tira)'],
-      ['down', 'Descienden', 'Últimos 2 de cada zona → Nivel 2 (−8)'],
+      ['stay', 'Armado F1', 'Equipos Interconferencia A 2026 (8/región · 32)'],
+      ['up', 'Super 24', 'Top 6 de cada región clasifican a Fase 2'],
+      ['down', 'A Nivel 2 (F2)', 'Últimos 2 de cada región (−8)'],
     ],
     fase1: {
-      title: 'Fase 1',
+      title: 'Fase 1 · Regional (32)',
       bullets: [
-        '4 zonas · 8 equipos · 14 fechas (ida y vuelta)',
-        'LFF por categoría: top 5 de cada zona (U11–U21) → 20 plazas',
-        'Descenso por tira: últimos 2 de cada grupo (−8 a Nivel 2)',
+        '4 regiones × 8 · 14 fechas (ida y vuelta)',
+        'Armado: Interconferencia A 2026 (8 por región)',
+        'LFF por categoría: top 5 de cada región',
+        'Top 6 por región → Super 24',
+        'Últimos 2 por región → Fase 2 de Nivel 2',
       ],
-      lffRows: 5,
+      s24Rows: 6,
       descRows: 2,
+      lffRows: 5,
       poRows: 0,
     },
     fase2: {
-      title: 'Fase 2',
+      title: 'Fase 2 · Super 24',
       bullets: [
-        'Reagrupación: no se repiten rivales de Fase 1 en el mismo grupo',
-        'Ingresan 8 ascendidos de Nivel 2',
-        'Playoff por categoría: top 4 de cada grupo',
-        'Descenso por tira: últimos 2 de cada zona (−8 a Nivel 2)',
+        '24 equipos · sorteo interregional en 3 zonas de 8',
+        'Playoffs por categoría: 5 mejores de cada zona + mejor 6.º → 16 a octavos',
+        'Empate por el 6.º: goal average, +goles a favor, −goles en contra',
+        'A fin de año: 2 plazas de ingreso por región desde Nivel 2',
       ],
       lffRows: 0,
-      descRows: 2,
-      poRows: 4,
+      descRows: 0,
+      poRows: 5,
+      poNote: 'Mejor 6.º entre zonas (GA / GF / GC)',
     },
-    zonas: ['Zona A', 'Zona B', 'Zona C', 'Zona D'],
+    zonas: ['Zona A', 'Zona B', 'Zona C'],
+    zonasF1: ['Norte', 'Oeste', 'Centro', 'Sur'],
     bracket: 'inter',
   },
   {
     id: 2,
     tab: 'Nivel 2',
-    tabSub: 'Interregional',
-    titulo: 'Nivel 2 · Interregional',
-    sub: '32 equipos · 4 zonas de 8 · 14 partidos ida y vuelta',
-    tipo: 'inter',
+    tabSub: 'Regional · 8/región',
+    titulo: 'Nivel 2 · Regional',
+    sub: '4 regiones × 8 · en F2 recibe 2 no clasificados de N1 · 2 ascensos/región a N1',
+    tipo: 'regional',
     kpis: [
       ['32', 'equipos'],
-      ['4 × 8', 'zonas'],
-      ['8', 'plazas LFF (F1)'],
-      ['16', 'a playoff (F2)'],
+      ['4 × 8', 'regiones'],
+      ['3/región', 'LFF (F1 · cat.)'],
+      ['2/región', 'ascensos a N1'],
     ],
     flow: [
-      ['up', 'Entran / ascienden', '8 desde N3 + 8 desde N1 (descenso)'],
-      ['stay', 'Permanecen', 'Mitad de tabla por tira'],
-      ['down', 'Descienden', 'Últimos 2/zona → Nivel 3 (−8)'],
+      ['up', 'Ascenso a N1', '2 por región a fin de año (1º–2º F2)'],
+      ['stay', 'Armado inicial', 'Interconferencia B 2026 (8/región)'],
+      ['down', 'Descenso a N3', '2 por región a fin de año (7º–8º F2)'],
     ],
     fase1: {
-      title: 'Fase 1',
+      title: 'Fase 1 · Regional',
       bullets: [
-        '4 zonas · 8 equipos · 14 fechas',
-        'LFF por categoría: top 2 de cada grupo → 8 plazas',
-        'Descenso por tira: últimos 2/grupo → Nivel 3',
+        'Armado: Interconferencia B 2026 (8 por región)',
+        '14 fechas ida y vuelta',
+        'LFF por categoría: top 3 de cada región',
+        'Top 6 → F2 Nivel 2 · últimos 2 → F2 Nivel 3',
       ],
-      lffRows: 2,
+      clasifRows: 6,
       descRows: 2,
+      lffRows: 3,
       poRows: 0,
     },
     fase2: {
-      title: 'Fase 2',
+      title: 'Fase 2 · Regional (32)',
       bullets: [
-        'Sin repetir rivales de Fase 1 en el mismo grupo',
-        'Ingresan 8 ascendidos de Nivel 3',
-        'Playoff: top 4 por categoría por grupo',
-        'Descenso: últimos 2/zona → Nivel 3',
+        'Por región: 2 N1 (7º–8º) + 6 N2 (1º–6º)',
+        '2 ascensos a Nivel 1 por región a fin de año',
+        '2 descensos a Nivel 3 por región a fin de año',
+        'Playoffs desde octavos',
       ],
-      lffRows: 0,
+      ascRows: 2,
       descRows: 2,
       poRows: 4,
+      lffRows: 0,
     },
-    zonas: ['Zona A', 'Zona B', 'Zona C', 'Zona D'],
+    zonas: ['Norte', 'Oeste', 'Centro', 'Sur'],
     bracket: 'inter',
   },
   {
     id: 3,
     tab: 'Nivel 3',
-    tabSub: 'Regional',
+    tabSub: 'Regional · 8/región',
     titulo: 'Nivel 3 · Regional',
-    sub: '4 regiones × 8 · cupo 32 · re-regionalización si hay descendidos interregionales',
+    sub: 'Armado F2: 2 N2 (7º–8º) + 6 N3 (1º–6º) · 2 ASC/DESC por región',
     tipo: 'regional',
     kpis: [
       ['32', 'equipos'],
       ['4 × 8', 'regiones'],
-      ['4', 'plazas LFF (F1)'],
-      ['FF', 'Final Four'],
+      ['1/región', 'LFF (F1 · cat.)'],
+      ['2/región', 'ascensos a N2'],
     ],
     flow: [
-      ['up', 'Ascenso', '1° y 2° por tira → Nivel 2'],
-      ['stay', 'Mantienen', '3°, 4° y 5°'],
-      ['down', 'Descenso', '6°, 7° y 8° → Nivel 4'],
+      ['up', 'Ascenso a N2', '2 por región a fin de año (1º–2º F2)'],
+      ['stay', 'Armado F2', '2 N2 (7º–8º) + 6 N3 (1º–6º)'],
+      ['down', 'Descenso a N4', '2 por región a fin de año (7º–8º F2)'],
     ],
     fase1: {
-      title: 'Fase 1',
+      title: 'Fase 1 · Regional',
       bullets: [
-        'Regiones Norte · Oeste · Centro · Sur',
-        '14 partidos ida y vuelta por región',
-        'LFF: 1° por categoría de cada región (4 equipos)',
+        'Norte · Oeste · Centro · Sur · 8 por región',
+        '14 fechas ida y vuelta',
+        'LFF por categoría: 1 clasificado por región',
+        'Top 6 → F2 Nivel 3 · últimos 2 → F2 Nivel 4',
       ],
+      clasifRows: 6,
+      descRows: 2,
       lffRows: 1,
-      descRows: 3,
       poRows: 0,
-      ascRows: 2,
     },
     fase2: {
-      title: 'Fase 2',
+      title: 'Fase 2 · Regional',
       bullets: [
-        '14 fechas por región',
-        'Playoff regional: top 4 por categoría',
-        'Final Four: campeones de las 4 regiones → campeón Nivel 3',
+        'Por región: 2 N2 (7º–8º) + 6 N3 (1º–6º)',
+        '2 ascensos a Nivel 2 por región a fin de año',
+        '2 descensos a Nivel 4 por región a fin de año',
+        'Playoffs desde octavos',
       ],
-      lffRows: 0,
-      descRows: 3,
-      poRows: 4,
       ascRows: 2,
+      descRows: 2,
+      poRows: 4,
+      lffRows: 0,
     },
     zonas: ['Norte', 'Oeste', 'Centro', 'Sur'],
-    bracket: 'ff',
+    bracket: 'inter',
   },
   {
     id: 4,
     tab: 'Nivel 4',
-    tabSub: 'Regional',
+    tabSub: 'Regional · 8/región',
     titulo: 'Nivel 4 · Regional',
-    sub: '4 regiones × 8 · cupo 32',
+    sub: 'Armado F2: 2 N3 (7º–8º) + 6 N4 (1º–6º) · 2 ASC/DESC por región',
     tipo: 'regional',
-    kpis: [['32', 'equipos'], ['4 × 8', 'regiones'], ['Playoff', 'regional'], ['FF', 'Final Four']],
+    kpis: [['32', 'equipos'], ['4 × 8', 'regiones'], ['2/región', 'ascensos a N3'], ['PO', 'desde octavos']],
     flow: [
-      ['up', 'Ascenso', '1°, 2° y 3° por tira → Nivel 3'],
-      ['stay', 'Mantienen', '4° y 5°'],
-      ['down', 'Descenso', '6°, 7° y 8° → Nivel 5'],
+      ['up', 'Ascenso a N3', '2 por región a fin de año (1º–2º F2)'],
+      ['stay', 'Armado F2', '2 N3 (7º–8º) + 6 N4 (1º–6º)'],
+      ['down', 'Descenso a N5', '2 por región a fin de año (7º–8º F2)'],
     ],
     fase1: {
-      title: 'Fase 1',
-      bullets: ['8 por región · 14 fechas', 'Movilidad por tira al cierre'],
-      lffRows: 0, descRows: 3, poRows: 0, ascRows: 3,
+      title: 'Fase 1 · Regional',
+      bullets: [
+        '8 por región · 14 fechas',
+        'Top 6 → F2 Nivel 4 · últimos 2 → F2 Nivel 5',
+      ],
+      clasifRows: 6, descRows: 2, lffRows: 0, poRows: 0,
     },
     fase2: {
-      title: 'Fase 2',
-      bullets: ['Playoff regional top 4 por categoría', 'Final Four de campeones regionales'],
-      lffRows: 0, descRows: 3, poRows: 4, ascRows: 3,
+      title: 'Fase 2 · Regional',
+      bullets: [
+        'Por región: 2 N3 (7º–8º) + 6 N4 (1º–6º)',
+        '2 ascensos a N3 por región',
+        '2 descensos a N5 por región',
+        'Playoffs desde octavos',
+      ],
+      ascRows: 2, descRows: 2, poRows: 4, lffRows: 0,
     },
     zonas: ['Norte', 'Oeste', 'Centro', 'Sur'],
-    bracket: 'ff',
+    bracket: 'inter',
   },
   {
     id: 5,
     tab: 'Nivel 5',
-    tabSub: 'Regional',
+    tabSub: 'Regional · 8/región',
     titulo: 'Nivel 5 · Regional',
-    sub: '4 regiones × 8 · cupo 32',
+    sub: 'Armado F2: 2 N4 (7º–8º) + 6 N5 (1º–6º) · 2 ASC/DESC por región',
     tipo: 'regional',
-    kpis: [['32', 'equipos'], ['4 × 8', 'regiones'], ['Playoff', 'regional'], ['FF', 'Final Four']],
+    kpis: [['32', 'equipos'], ['4 × 8', 'regiones'], ['2/región', 'ascensos a N4'], ['PO', 'desde octavos']],
     flow: [
-      ['up', 'Ascenso', '1°, 2° y 3° → Nivel 4'],
-      ['stay', 'Mantienen', '4° y 5°'],
-      ['down', 'Descenso', '6°, 7° y 8° → Nivel 6'],
+      ['up', 'Ascenso a N4', '2 por región a fin de año (1º–2º F2)'],
+      ['stay', 'Armado F2', '2 N4 (7º–8º) + 6 N5 (1º–6º)'],
+      ['down', 'Descenso a N6', '2 por región a fin de año (7º–8º F2)'],
     ],
     fase1: {
-      title: 'Fase 1',
-      bullets: ['8 por región · 14 fechas', 'Movilidad por tira'],
-      lffRows: 0, descRows: 3, poRows: 0, ascRows: 3,
+      title: 'Fase 1 · Regional',
+      bullets: [
+        '8 por región · 14 fechas',
+        'Top 6 → F2 Nivel 5 · últimos 2 → F2 Nivel 6',
+      ],
+      clasifRows: 6, descRows: 2, lffRows: 0, poRows: 0,
     },
     fase2: {
-      title: 'Fase 2',
-      bullets: ['Playoff regional + Final Four'],
-      lffRows: 0, descRows: 3, poRows: 4, ascRows: 3,
+      title: 'Fase 2 · Regional',
+      bullets: [
+        'Por región: 2 N4 (7º–8º) + 6 N5 (1º–6º)',
+        '2 ascensos a N4 por región',
+        '2 descensos a N6 por región',
+        'Playoffs desde octavos',
+      ],
+      ascRows: 2, descRows: 2, poRows: 4, lffRows: 0,
     },
     zonas: ['Norte', 'Oeste', 'Centro', 'Sur'],
-    bracket: 'ff',
+    bracket: 'inter',
   },
   {
     id: 6,
     tab: 'Nivel 6',
-    tabSub: 'Regional',
-    titulo: 'Nivel 6 · Regional',
-    sub: 'Piso del sistema · remanente (objetivo 8/región; cupo actual según plantel)',
+    tabSub: 'Piso · regional',
+    titulo: 'Nivel 6 · Piso',
+    sub: 'Armado: 2 N5 (7º–8º) + restantes N6 · 2 ASC/región · sin descenso',
     tipo: 'regional',
-    kpis: [['Piso', 'sin descenso'], ['4 reg.', 'regiones'], ['Playoff', 'regional'], ['FF', 'Final Four']],
+    kpis: [['Piso', 'sin descenso'], ['Restante', 'por región'], ['2/región', 'ascensos a N5'], ['PO', 'desde octavos']],
     flow: [
-      ['up', 'Ascenso', '1°, 2° y 3° por tira → Nivel 5'],
-      ['stay', 'Mantienen', '4° a 8°'],
+      ['up', 'Ascenso a N5', '2 por región a fin de año (1º–2º F2)'],
+      ['stay', 'Armado', '2 N5 (7º–8º) + restantes N6 por región'],
       ['stay', 'Sin descenso', 'Último nivel del esquema'],
     ],
     fase1: {
-      title: 'Fase 1',
-      bullets: ['Formato regional · 14 fechas', 'Sin descenso de nivel'],
-      lffRows: 0, descRows: 0, poRows: 0, ascRows: 3,
+      title: 'Fase 1 · Regional',
+      bullets: [
+        'Por región: 2 N5 (7º–8º) + restantes N6',
+        '14 fechas · sin descenso de nivel',
+      ],
+      clasifRows: 0, descRows: 0, lffRows: 0, poRows: 0,
     },
     fase2: {
-      title: 'Fase 2',
-      bullets: ['Playoff regional top 4 por categoría', 'Final Four → campeón Nivel 6'],
-      lffRows: 0, descRows: 0, poRows: 4, ascRows: 3,
+      title: 'Fase 2 · piso',
+      bullets: [
+        '2 ascensos a Nivel 5 por región a fin de año',
+        'Sin descenso de nivel',
+        'Playoffs desde octavos',
+      ],
+      ascRows: 2, descRows: 0, poRows: 4, lffRows: 0,
     },
     zonas: ['Norte', 'Oeste', 'Centro', 'Sur'],
-    bracket: 'ff',
+    bracket: 'inter',
   },
 ];
 
@@ -1716,7 +1823,7 @@ const MOCK_CLUBS = [
 ];
 
 function mockRows(faseCfg, modo) {
-  // modo: 'categoria' → LFF / PO · 'tira' → ASC / DESC
+  // modo: 'categoria' → LFF / PO · 'tira' → S32 / →F2 / ASC / DESC
   const rows = [];
   const porCat = modo === 'categoria';
   for (let i = 0; i < 8; i++) {
@@ -1735,6 +1842,12 @@ function mockRows(faseCfg, modo) {
       if (faseCfg.descRows && pos > 8 - faseCfg.descRows) {
         mark = 'DESC';
         cls = 'desc';
+      } else if (faseCfg.s24Rows && pos <= faseCfg.s24Rows) {
+        mark = 'S24';
+        cls = 'asc';
+      } else if (faseCfg.clasifRows && pos <= faseCfg.clasifRows) {
+        mark = '→F2';
+        cls = 'asc';
       } else if (faseCfg.ascRows && pos <= faseCfg.ascRows) {
         mark = 'ASC';
         cls = 'asc';
@@ -1748,11 +1861,18 @@ function mockRows(faseCfg, modo) {
   return rows;
 }
 
+function chipClass(mark) {
+  if (mark === 'DESC') return 'desc';
+  if (mark === 'PO') return 'po';
+  if (mark === 'ASC' || mark === 'S24' || mark === '→F2') return 'asc';
+  return 'lff';
+}
+
 function htmlMockTable(faseCfg, zonaLabel, modo) {
   const rows = mockRows(faseCfg, modo);
   const body = rows.map(r => {
     const chip = r.mark
-      ? `<span class="chip-r ${r.mark === 'DESC' ? 'desc' : (r.mark === 'PO' ? 'po' : (r.mark === 'ASC' ? 'asc' : 'lff'))}">${r.mark}</span>`
+      ? `<span class="chip-r ${chipClass(r.mark)}">${r.mark}</span>`
       : '';
     return `<tr class="${r.cls}">
       <td class="pos">${r.pos}</td>
@@ -1765,7 +1885,7 @@ function htmlMockTable(faseCfg, zonaLabel, modo) {
   const modoLabel = modo === 'categoria' ? 'por categoría' : 'por tira';
   const nota = modo === 'categoria'
     ? 'Mock ilustrativo: marcas LFF / playoff (clasificación por categoría).'
-    : 'Mock ilustrativo: marcas ASC / DESC (movilidad de nivel por tira).';
+    : 'Mock ilustrativo por tira: F1 →F2 (1º–6º) / DESC (7º–8º); F2 ASC (1º–2º) / DESC (7º–8º).';
   return `
     <div class="mock-table-wrap">
       <table class="mock">
@@ -1879,7 +1999,7 @@ function htmlBracketInter() {
     </div>`).join('');
   return `
     <div class="nv-bracket-wrap">
-      <h4>Playoff interregional (por categoría) · mock</h4>
+      <h4>Playoffs desde octavos (por categoría) · mock</h4>
       <div class="bracket-tree">
         <div class="bracket-col">${ofHtml}</div>
         <div class="bracket-col">${cf}</div>
@@ -1994,16 +2114,6 @@ function renderNvMap(equipos, mixScheme) {
   window._nvMap = map;
 }
 
-function movBadge(info) {
-  if (!info) return '';
-  const st = info.status || '';
-  const n = info.nivel_2027;
-  const title = (info.detalle || '').replace(/"/g, '&quot;');
-  if (st === 'ASCIENDE') return ` <span class="chip-r asc" title="${title}">ASC → N${n}</span>`;
-  if (st === 'DESCIENDE') return ` <span class="chip-r desc" title="${title}">DESC → N${n}</span>`;
-  if (st === 'MANTIENE') return ` <span class="chip-r keep" title="${title}">N${n}</span>`;
-  return '';
-}
 function movInfoEquipo(nombre) {
   const mov = (STANDINGS && STANDINGS.movilidad) || {};
   if (mov[nombre]) return mov[nombre];
@@ -2024,11 +2134,10 @@ function htmlStandingsTable(faseKey, zonaKey) {
   const body = filas.map(f => {
     const eq = f.equipo || '';
     const info = movInfoEquipo(eq);
-    const badge = movBadge(info);
     const dest = info && info.nivel_2027 != null ? `N${info.nivel_2027}` : '—';
     return `<tr>
     <td class="pos">${f.pos ?? ''}</td>
-    <td class="club">${eq}${badge}</td>
+    <td class="club">${eq}</td>
     <td class="num">${f.pj ?? '—'}</td>
     <td class="num">${f.g ?? '—'}</td>
     <td class="num">${f.p ?? '—'}</td>
@@ -2041,7 +2150,6 @@ function htmlStandingsTable(faseKey, zonaKey) {
   return `
     <div class="st-meta">${label} · ${zonaKey} · ${filas.length} equipos${STANDINGS.fecha ? ' · act. ' + STANDINGS.fecha : ''}
       · tira U13+U15+U17+U21 (+U11 presentación)
-      · <span class="chip-r asc">ASC</span> asciende · <span class="chip-r desc">DESC</span> desciende · <span class="chip-r keep">N#</span> mantiene
     </div>
     <div class="mock-table-wrap" style="max-height:480px;overflow:auto">
       <table class="mock">
@@ -2078,42 +2186,24 @@ function bindStandingsZoneTabs(containerId, tableId, faseKey, preferredZona) {
 
 function renderNivelFmt(idx, zonaIdx) {
   const n = NIVELES_FMT[idx];
-  const zi = zonaIdx == null ? 0 : zonaIdx;
-  const zona = n.zonas[zi];
   const faseActiva = window.__nvFase || 1;
-  const mixScheme = window.__nvMix || 'NO_CS';
   const cupoModo = window.__nvCupo || 'categoria';
   const faseCfg = faseActiva === 1 ? n.fase1 : n.fase2;
-  const dn = dataNivel(n.id);
+  const zonasActivas = (faseActiva === 1 && n.zonasF1) ? n.zonasF1 : n.zonas;
+  const zi = Math.min(zonaIdx == null ? 0 : zonaIdx, zonasActivas.length - 1);
+  const zona = zonasActivas[zi];
 
   const kpis = n.kpis.map(([a, b]) => `<div class="nv-kpi"><b>${a}</b><span>${b}</span></div>`).join('');
   const flow = n.flow.map(([cls, t, d]) => `<div class="step ${cls}"><b>${t}</b>${d}</div>`).join('');
   const f1li = n.fase1.bullets.map(x => `<li>${x}</li>`).join('');
   const f2li = n.fase2.bullets.map(x => `<li>${x}</li>`).join('');
-  const zoneTabs = n.zonas.map((z, i) =>
+  const zoneTabs = zonasActivas.map((z, i) =>
     `<button type="button" class="${i === zi ? 'active' : ''}" data-z="${i}">${z}</button>`
   ).join('');
   const bracket = n.bracket === 'inter' ? htmlBracketInter() : htmlBracketFF();
-
-  const mapBlock = dn ? `
-    <div class="nv-map-block">
-      <h4>Mapa de equipos · ${dn.nombre}</h4>
-      <div class="legend" style="margin-bottom:10px">
-        <span><i class="dot" style="background:${COLORS.CENTRO}"></i>Centro</span>
-        <span><i class="dot" style="background:${COLORS.NORTE}"></i>Norte</span>
-        <span><i class="dot" style="background:${COLORS.SUR}"></i>Sur</span>
-        <span><i class="dot" style="background:${COLORS.OESTE}"></i>Oeste</span>
-      </div>
-      <div class="nv-mix-toggle">
-        <strong>Media mixta:</strong>
-        <button type="button" class="chip ${mixScheme === 'NO_CS' ? 'active' : ''}" id="nv-mix-nocs">Norte–Oeste | Centro–Sur</button>
-        <button type="button" class="chip ${mixScheme === 'NC_OS' ? 'active' : ''}" id="nv-mix-ncos">Norte–Centro | Oeste–Sur</button>
-      </div>
-      ${htmlDistStats(dn, mixScheme)}
-      <div id="nv-map"></div>
-      <h4 style="margin-top:16px">Proyección de distancias</h4>
-      ${htmlClubsTable(dn, mixScheme)}
-    </div>` : '';
+  const poExtra = (faseActiva === 2 && faseCfg.poNote)
+    ? `<p class="mock-note" style="margin-top:8px">Clasifica además el mejor 6.º entre zonas: ${faseCfg.poNote}</p>`
+    : '';
 
   document.getElementById('nv-content').innerHTML = `
     <div class="nv-panel active">
@@ -2135,7 +2225,6 @@ function renderNivelFmt(idx, zonaIdx) {
           <ul>${f2li}</ul>
         </div>
       </div>
-      ${mapBlock}
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 10px">
         <strong style="font-size:13px">Esquema de cupos (mock por zona)</strong>
         <button type="button" class="chip ${faseActiva === 1 ? 'active' : ''}" id="nv-f1">Fase 1</button>
@@ -2146,22 +2235,69 @@ function renderNivelFmt(idx, zonaIdx) {
       </div>
       <div class="nv-zone-tabs" id="nv-zones">${zoneTabs}</div>
       ${htmlMockTable(faseCfg, zona, cupoModo)}
+      ${poExtra}
       ${bracket}
     </div>`;
 
-  document.getElementById('nv-f1').onclick = () => { window.__nvFase = 1; renderNivelFmt(idx, zi); };
-  document.getElementById('nv-f2').onclick = () => { window.__nvFase = 2; renderNivelFmt(idx, zi); };
+  document.getElementById('nv-f1').onclick = () => { window.__nvFase = 1; renderNivelFmt(idx, 0); };
+  document.getElementById('nv-f2').onclick = () => { window.__nvFase = 2; renderNivelFmt(idx, 0); };
   document.getElementById('nv-cupo-cat').onclick = () => { window.__nvCupo = 'categoria'; renderNivelFmt(idx, zi); };
   document.getElementById('nv-cupo-tira').onclick = () => { window.__nvCupo = 'tira'; renderNivelFmt(idx, zi); };
   document.querySelectorAll('#nv-zones button').forEach(btn => {
     btn.onclick = () => renderNivelFmt(idx, parseInt(btn.dataset.z, 10));
   });
-  const mixA = document.getElementById('nv-mix-nocs');
-  const mixB = document.getElementById('nv-mix-ncos');
-  if (mixA) mixA.onclick = () => { window.__nvMix = 'NO_CS'; renderNivelFmt(idx, zi); };
-  if (mixB) mixB.onclick = () => { window.__nvMix = 'NC_OS'; renderNivelFmt(idx, zi); };
-  if (dn) renderNvMap(dn.equipos || [], mixScheme);
 }
+
+function renderFuturoMap(nivelId) {
+  const mixScheme = window.__futuroMix || 'NO_CS';
+  const dn = dataNivel(nivelId);
+  const wrap = document.getElementById('futuro-map-content');
+  if (!wrap) return;
+  if (!dn) {
+    wrap.innerHTML = '<p class="st-meta">Sin datos de mapa para este nivel.</p>';
+    return;
+  }
+  wrap.innerHTML = `
+    <div class="nv-map-block">
+      <h4>Mapa de equipos · ${dn.nombre}</h4>
+      <div class="legend" style="margin-bottom:10px">
+        <span><i class="dot" style="background:${COLORS.CENTRO}"></i>Centro</span>
+        <span><i class="dot" style="background:${COLORS.NORTE}"></i>Norte</span>
+        <span><i class="dot" style="background:${COLORS.SUR}"></i>Sur</span>
+        <span><i class="dot" style="background:${COLORS.OESTE}"></i>Oeste</span>
+      </div>
+      <div class="nv-mix-toggle">
+        <strong>Media mixta:</strong>
+        <button type="button" class="chip ${mixScheme === 'NO_CS' ? 'active' : ''}" id="futuro-mix-nocs">Norte–Oeste | Centro–Sur</button>
+        <button type="button" class="chip ${mixScheme === 'NC_OS' ? 'active' : ''}" id="futuro-mix-ncos">Norte–Centro | Oeste–Sur</button>
+      </div>
+      ${htmlDistStats(dn, mixScheme)}
+      <div id="nv-map"></div>
+      <h4 style="margin-top:16px">Proyección de distancias</h4>
+      ${htmlClubsTable(dn, mixScheme)}
+    </div>`;
+  const mixA = document.getElementById('futuro-mix-nocs');
+  const mixB = document.getElementById('futuro-mix-ncos');
+  if (mixA) mixA.onclick = () => { window.__futuroMix = 'NO_CS'; renderFuturoMap(nivelId); };
+  if (mixB) mixB.onclick = () => { window.__futuroMix = 'NC_OS'; renderFuturoMap(nivelId); };
+  renderNvMap(dn.equipos || [], mixScheme);
+}
+
+(function initFuturoMaps() {
+  const tabs = document.getElementById('futuro-map-tabs');
+  if (!tabs || !DATA.niveles || !DATA.niveles.length) return;
+  let nivelId = DATA.niveles[0].id;
+  const paint = () => {
+    tabs.innerHTML = DATA.niveles.map(n =>
+      `<button type="button" class="${n.id === nivelId ? 'active' : ''}" data-n="${n.id}">${n.nombre || ('Nivel ' + n.id)}</button>`
+    ).join('');
+    tabs.querySelectorAll('button').forEach(btn => {
+      btn.onclick = () => { nivelId = parseInt(btn.dataset.n, 10); paint(); };
+    });
+    renderFuturoMap(nivelId);
+  };
+  paint();
+})();
 
 (function initStandingsGlobal() {
   const fechaEl = document.getElementById('st-fecha');
@@ -2186,20 +2322,36 @@ function renderNivelFmt(idx, zonaIdx) {
   if (fases.length) paint();
 })();
 
+function origenRank(nivel2026) {
+  const o = (nivel2026 || '').toUpperCase();
+  if (o.includes('INTERCONFERENCIA_A') || o === 'INTER A') return 0;
+  if (o.includes('INTERCONFERENCIA_B') || o === 'INTER B') return 1;
+  if (o.includes('NIVEL_1')) return 2;
+  if (o.includes('NIVEL_2')) return 3;
+  if (o.includes('NIVEL_3')) return 4;
+  return 9;
+}
+
 function renderMovN2027(nivelId) {
   const bloque = ((NIVELES_2027 || {}).niveles || {})[String(nivelId)] || {};
+  const regOrder = { NORTE: 0, CENTRO: 1, OESTE: 2, SUR: 3 };
   const eqs = (bloque.equipos || []).slice().sort((a, b) => {
-    const ra = a.region || '';
-    const rb = b.region || '';
-    if (ra !== rb) return ra.localeCompare(rb);
+    const ra = regOrder[a.region] != null ? regOrder[a.region] : 99;
+    const rb = regOrder[b.region] != null ? regOrder[b.region] : 99;
+    if (ra !== rb) return ra - rb;
+    const oa = origenRank(a.nivel_2026);
+    const ob = origenRank(b.nivel_2026);
+    if (oa !== ob) return oa - ob;
+    const pa = Number(a.puntos) || 0;
+    const pb = Number(b.puntos) || 0;
+    if (pb !== pa) return pb - pa;
     return (a.pos_2026 || 99) - (b.pos_2026 || 99);
   });
   const wrap = document.getElementById('mov-n2027-lista');
   if (!wrap) return;
   const body = eqs.map(e => {
-    const badge = movBadge(e);
     return `<tr>
-      <td class="club">${e.equipo || ''}${badge}</td>
+      <td class="club">${e.equipo || ''}</td>
       <td>${e.region || '—'}</td>
       <td>${(e.nivel_2026 || '').replace(/_/g, ' ')}</td>
       <td>${e.zona_2026 || '—'}</td>
@@ -2219,6 +2371,25 @@ function renderMovN2027(nivelId) {
       </table>
     </div>`;
 }
+(function initVisionRegiones() {
+  const el = document.getElementById('vision-regiones');
+  if (!el || !NIVELES_2027) return;
+  const por = NIVELES_2027.por_region || {};
+  const regs = ['NORTE', 'OESTE', 'CENTRO', 'SUR'];
+  const labels = { NORTE: 'Norte', OESTE: 'Oeste', CENTRO: 'Centro', SUR: 'Sur' };
+  const totals = {};
+  let grand = 0;
+  for (const r of regs) {
+    let t = 0;
+    for (const n of Object.keys(por)) t += Number((por[n] && por[n][r]) || 0);
+    totals[r] = t;
+    grand += t;
+  }
+  el.innerHTML = regs.map(r =>
+    `<div class="stat"><b>${totals[r]}</b><span>${labels[r]}</span></div>`
+  ).join('') + `<div class="stat"><b>${grand}</b><span>Total</span></div>`;
+})();
+
 (function initMovilidad() {
   if (!document.getElementById('movilidad')) return;
   const fechaEl = document.getElementById('mov-fecha');
