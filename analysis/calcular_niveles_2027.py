@@ -10,14 +10,16 @@ Salida:
   data/niveles_2027.json
   outputs/viajes_elite42/niveles_2027_movilidad.json  (detalle + status)
 
-Reglas de cupo / movilidad 2027:
-  Equivalencia: N1↔Inter A, N2↔Inter B, N3↔GES N1, N4↔GES N2, N5↔GES N3, N6 nuevo.
-  Nadie desciende más de 1 nivel respecto de esa equivalencia.
-  - Inter A: bajan últimos 2/grupo (8) → N2
-  - Inter B: suben 2/grupo a N1 (8); bajan 2/grupo a N3 (8)
-  - GES Nivel 1: suben 2/región a N2 (8); al menos 2/región permanecen en N3;
-    el resto entra al pool regional N3–N6
-  - N3–N6: ranking regional (objetivo 8/región) con tope de 1 descenso
+Reglas de armado inicial 2027 (por región):
+  Equivalencia: N1↔Inter A, N2↔Inter B, N3↔GES N1, N4↔GES N2, N5↔GES N3, N6 remanente.
+  - N1: equipos que jugaron Interconferencia A 2026
+  - N2: equipos que jugaron Interconferencia B 2026
+  - N3: los 8 mejores de GES Nivel 1 2026 por región
+  - N4: resto de GES N1 + mejores GES N2 hasta completar 8/región
+  - N5: resto de GES N2 + mejores GES N3 hasta completar 8/región
+  - N6: resto de GES N3 (+ reclasificación / clasificación)
+  Overrides explícitos (NIVEL/REGION) se aplican después; Inter A/B no se
+  mueven de N1/N2 salvo override.
 
   python analysis/calcular_niveles_2027.py
   python analysis/calcular_niveles_2027.py --inyectar-badges
@@ -96,15 +98,19 @@ REGION_OVERRIDES_2027: Dict[str, str] = {
     clave_equipo("NAUTICO BUCHARDO A"): "CENTRO",
     clave_equipo("NUEVA CHICAGO"): "CENTRO",
     clave_equipo("ALL BOYS SAAVEDRA"): "NORTE",
+    clave_equipo("ARMENIA"): "CENTRO",
+    # Pedido explícito: Monte Grande B en Sur (N6).
+    clave_equipo("MONTE GRANDE B NEGRO"): "SUR",
+    clave_equipo("ALDO BONZI"): "OESTE",
 }
 
 # Forzar nivel 2027 (clave → nivel). Se aplica antes del reequilibrio 8/región.
 NIVEL_OVERRIDES_2027: Dict[str, int] = {
-    clave_equipo("VELEZ SARSFIELD AZUL - B"): 3,
+    clave_equipo("VELEZ SARSFIELD AZUL - B"): 4,  # intercambia con Ferro Blanca
     clave_equipo("CLUB ATLETICO HURACAN DE PARQUE PATRICIOS"): 5,
-    clave_equipo("MACABI"): 4,
+    clave_equipo("MACABI"): 5,  # intercambia con Italiano B / Argentinos
     clave_equipo("SAN ANDRES"): 3,
-    clave_equipo("CIRCULO URQUIZA"): 4,
+    clave_equipo("CIRCULO URQUIZA"): 5,  # intercambia con Italiano B / Argentinos
     clave_equipo("HARRODS GATH Y CHAVES"): 3,
     clave_equipo("VICTORIA NEGRO"): 3,
     clave_equipo("DEFENSORES DE SANTOS LUGARES"): 3,
@@ -114,6 +120,16 @@ NIVEL_OVERRIDES_2027: Dict[str, int] = {
     # GES N1 2026: techo de descenso N4 (no empujar más abajo por cupo).
     clave_equipo("YUPANQUI"): 4,
     clave_equipo("ALL BOYS BLANCO"): 4,
+    clave_equipo("DEPORTIVO CROVARA A"): 3,
+    # Ajustes GES (no tocan Inter A→N1 / Inter B→N2).
+    clave_equipo("CASA PADUA B"): 3,
+    clave_equipo("ITALIANO B"): 4,
+    clave_equipo("ARGENTINOS JUNIORS"): 4,
+    # Monte Grande B permanece en N6 (región Sur).
+    clave_equipo("MONTE GRANDE B NEGRO"): 6,
+    # Intercambio Oeste: Bonzi ↔ Ramos Mejía LTC.
+    clave_equipo("ALDO BONZI"): 6,
+    clave_equipo("RAMOS MEJIA LTC"): 5,
 }
 
 # Piso de nivel 2027 por origen 2026 (salvo override explícito).
@@ -207,17 +223,17 @@ def _mapa_regiones(data: dict) -> Dict[str, str]:
 def _aplicar_overrides_y_reequilibrar_nivel(
     equipos: List[dict],
     *,
-    cupo: Optional[int] = CUPO_REGIONAL,
+    cupo: Optional[int] = None,
     strict: bool = True,
 ) -> List[dict]:
     """
-    Aplica REGION_OVERRIDES_2027 y, si `cupo` no es None, reequilibra a ese
-    cupo por región cuando se puede.
+    Aplica solo REGION_OVERRIDES_2027 (cambios de región explícitos).
 
-    Los equipos con override fijo no se mueven a otra región. Si una región queda
-    sobrecargada, se reasignan equipos sin override hacia regiones con cupo libre.
+    No reasigna equipos entre regiones por cupo: eso solo ocurre si el usuario
+    lo indica en REGION_OVERRIDES_2027. Los args `cupo`/`strict` se conservan
+    por compatibilidad de llamadas y se ignoran.
     """
-    fixed = set(REGION_OVERRIDES_2027.keys())
+    del cupo, strict  # sin reequilibrio geográfico automático
     for e in equipos:
         ck = e.get("clave") or clave_equipo(e.get("equipo") or "")
         e["clave"] = ck
@@ -230,52 +246,6 @@ def _aplicar_overrides_y_reequilibrar_nivel(
                 det = e.get("detalle") or ""
                 if extra.strip() not in det:
                     e["detalle"] = det + extra
-
-    if cupo is None:
-        return equipos
-
-    def _counts() -> Counter:
-        return Counter(e.get("region") for e in equipos if e.get("region") in REGIONES)
-
-    # Hasta 3* N ciclos (suficiente para vaciar sobrantes).
-    for _ in range(len(equipos) * 3 + 1):
-        c = _counts()
-        overs = [r for r in REGIONES if c[r] > cupo]
-        unders = [r for r in REGIONES if c[r] < cupo]
-        if not overs:
-            break
-        if not unders:
-            break
-        moved = False
-        for src in sorted(overs, key=lambda r: -c[r]):
-            cands = [
-                e
-                for e in equipos
-                if e.get("region") == src and (e.get("clave") or "") not in fixed
-            ]
-            if not cands:
-                continue
-            # Mover el de peor posición / nombre (menor impacto competitivo percibido).
-            victim = max(
-                cands,
-                key=lambda e: (
-                    int(e.get("pos_2026") or 99),
-                    str(e.get("equipo") or ""),
-                ),
-            )
-            dst = min(unders, key=lambda r: c[r])
-            victim["region"] = dst
-            extra = f" · reequilibrio región → {dst}"
-            det = victim.get("detalle") or ""
-            if extra.strip() not in det:
-                victim["detalle"] = det + extra
-            moved = True
-            break
-        if not moved:
-            break
-
-    if strict:
-        _counts()  # deja contadores listos si se inspecciona en debug
     return equipos
 
 
@@ -353,11 +323,22 @@ def _aplicar_nivel_overrides(niveles: Dict[int, List[dict]]) -> Dict[int, List[d
 
 def _reequilibrar_cupos_n3_a_n6(niveles: Dict[int, List[dict]]) -> Dict[int, List[dict]]:
     """
-    Restaura 8/región en N3–N5 moviendo equipos entre niveles de la misma región.
+    Restaura 8/región en N2–N5 moviendo equipos entre niveles de la misma región.
     N6 absorbe el remanente (sin cupo estricto).
-    No mueve equipos con NIVEL_OVERRIDES_2027.
+    No mueve: NIVEL_OVERRIDES_2027, Inter A en N1, Inter B en N2.
+    Criterio de orden: puntos de tira (suma).
     """
     fixed = set(NIVEL_OVERRIDES_2027.keys())
+    for n, eqs in niveles.items():
+        for e in eqs:
+            ck = e.get("clave") or ""
+            if ck in fixed:
+                continue
+            origen = e.get("nivel_2026") or ""
+            if origen == "INTERCONFERENCIA_A" and n == 1:
+                fixed.add(ck)
+            elif origen == "INTERCONFERENCIA_B" and n == 2:
+                fixed.add(ck)
 
     def _reg_count(n: int, reg: str) -> int:
         return sum(1 for e in niveles.get(n, []) if e.get("region") == reg)
@@ -377,12 +358,14 @@ def _reequilibrar_cupos_n3_a_n6(niveles: Dict[int, List[dict]]) -> Dict[int, Lis
             and (e.get("clave") or "") not in fixed
             and (dst is None or _puede_ir_a(e, dst))
         ]
+        # Peor = menos puntos de tira (suma); mejor = más puntos.
         xs.sort(
             key=lambda e: (
-                int(e.get("pos_2026") or 99),
+                int(e.get("puntos") or 0),
+                -int(e.get("pos_2026") or 99),
                 str(e.get("equipo") or ""),
             ),
-            reverse=worst_first,
+            reverse=not worst_first,
         )
         return xs
 
@@ -396,12 +379,14 @@ def _reequilibrar_cupos_n3_a_n6(niveles: Dict[int, List[dict]]) -> Dict[int, Lis
             e["detalle"] = det + extra
         niveles.setdefault(dst, []).append(e)
 
-    # Cascada N3←N4←N5←N6 y demotes N3→N4→N5→N6 hasta cerrar cupos.
+    # Cascada entre niveles de la misma región.
+    # N2 no recibe ascensos por cupo (solo Inter B + overrides explícitos).
+    demote_pairs = ((2, 3), (3, 4), (4, 5), (5, 6))
+    promote_pairs = ((3, 4), (4, 5), (5, 6))
     for _ in range(200):
         changed = False
         for reg in REGIONES:
-            # Demotes: exceso en N3–N5 hacia el nivel inferior.
-            for n_src, n_dst in ((3, 4), (4, 5), (5, 6)):
+            for n_src, n_dst in demote_pairs:
                 while _reg_count(n_src, reg) > CUPO_REGIONAL:
                     cands = _cands(n_src, reg, worst_first=True, dst=n_dst)
                     if not cands:
@@ -413,8 +398,7 @@ def _reequilibrar_cupos_n3_a_n6(niveles: Dict[int, List[dict]]) -> Dict[int, Lis
                         f"reequilibrio cupo {reg} {n_src}→{n_dst}",
                     )
                     changed = True
-            # Promotes: faltante en N3–N5 desde el nivel inferior.
-            for n_dst, n_src in ((3, 4), (4, 5), (5, 6)):
+            for n_dst, n_src in promote_pairs:
                 while _reg_count(n_dst, reg) < CUPO_REGIONAL:
                     cands = _cands(n_src, reg, worst_first=False, dst=n_dst)
                     if not cands:
@@ -628,122 +612,94 @@ def _entry(
     }
 
 
+def _filas_fase_por_region(
+    tablas: dict,
+    fase: str,
+    region_of,
+) -> Dict[str, List[Tuple[dict, str]]]:
+    """Filas únicas de una fase, agrupadas por región 2027 y ordenadas por tira."""
+    by_reg: Dict[str, List[Tuple[dict, str]]] = defaultdict(list)
+    seen: set = set()
+    for zona, rows in (tablas.get(fase) or {}).items():
+        reg_z = _region_desde_zona(zona)
+        if (
+            fase in ("NIVEL_2", "NIVEL_3")
+            and reg_z in REGIONES
+            and zona != reg_z
+            and reg_z in (tablas.get(fase) or {})
+        ):
+            continue
+        for r in rows:
+            ck = clave_equipo(r["equipo"])
+            if ck in seen:
+                continue
+            seen.add(ck)
+            reg = region_of(r["equipo"])
+            if reg not in REGIONES:
+                continue
+            by_reg[reg].append((r, zona))
+    for reg in by_reg:
+        by_reg[reg].sort(key=lambda t: _sort_key_fila(t[0]))
+    return by_reg
+
+
 def calcular(data: dict) -> dict:
     regiones = _mapa_regiones(data)
     tablas = data["tablas"]
 
     def region_of(equipo: str) -> str:
-        return regiones.get(clave_equipo(equipo), "?")
+        ck = clave_equipo(equipo)
+        if ck in REGION_OVERRIDES_2027:
+            return REGION_OVERRIDES_2027[ck]
+        return regiones.get(ck, "?")
 
-    # --- Inter A / B ---
-    a_keep: List[dict] = []
-    a_down: List[dict] = []
-    for zona, rows in tablas["INTERCONFERENCIA_A"].items():
-        ordered = sorted(rows, key=_sort_key_fila)
-        # respetar orden publicado si ya viene ordenado por pos
-        ordered = list(rows)
-        for r in ordered[:-2]:
-            a_keep.append(
-                _entry(
-                    r,
-                    nivel_2026="INTERCONFERENCIA_A",
-                    zona_2026=zona,
-                    region=region_of(r["equipo"]),
-                    status="MANTIENE",
-                    nivel_2027=1,
-                    detalle="Permanece en Interconferencia A / Nivel 1",
-                )
-            )
-        for r in ordered[-2:]:
-            a_down.append(
-                _entry(
-                    r,
-                    nivel_2026="INTERCONFERENCIA_A",
-                    zona_2026=zona,
-                    region=region_of(r["equipo"]),
-                    status="DESCIENDE",
-                    nivel_2027=2,
-                    detalle="Desciende a Interconferencia B / Nivel 2",
-                )
-            )
-
-    b_up: List[dict] = []
-    b_keep: List[dict] = []
-    b_down: List[dict] = []
-    for zona, rows in tablas["INTERCONFERENCIA_B"].items():
-        ordered = list(rows)
-        for r in ordered[:2]:
-            b_up.append(
-                _entry(
-                    r,
-                    nivel_2026="INTERCONFERENCIA_B",
-                    zona_2026=zona,
-                    region=region_of(r["equipo"]),
-                    status="ASCIENDE",
-                    nivel_2027=1,
-                    detalle="Asciende a Interconferencia A / Nivel 1",
-                )
-            )
-        for r in ordered[2:-2]:
-            b_keep.append(
-                _entry(
-                    r,
-                    nivel_2026="INTERCONFERENCIA_B",
-                    zona_2026=zona,
-                    region=region_of(r["equipo"]),
-                    status="MANTIENE",
-                    nivel_2027=2,
-                    detalle="Permanece en Interconferencia B / Nivel 2",
-                )
-            )
-        for r in ordered[-2:]:
-            b_down.append(
-                _entry(
-                    r,
-                    nivel_2026="INTERCONFERENCIA_B",
-                    zona_2026=zona,
-                    region=region_of(r["equipo"]),
-                    status="DESCIENDE",
-                    nivel_2027=3,
-                    detalle="Desciende a Nivel 3",
-                )
-            )
-
-    # --- Nivel 3 (GES NIVEL_1) ---
-    n3_by_reg: Dict[str, List[Tuple[dict, str]]] = defaultdict(list)
-    for zona, rows in tablas["NIVEL_1"].items():
-        reg = _region_desde_zona(zona)
-        for r in rows:
-            n3_by_reg[reg].append((r, zona))
-
-    n_nivel1 = sum(len(v) for v in n3_by_reg.values())
-    # Plan histórico de descensos (referencia); la permanencia mínima en N3
-    # se fija con MIN_STAY_N3_FROM_GES_N1 y el resto va al pool regional.
-    _plan_descensos_n3(n_nivel1)
-
-    n3_up: List[dict] = []
-    n3_keep: List[dict] = []
-    keep_por_region: Dict[str, int] = {r: 0 for r in REGIONES}
+    # --- N1: Interconferencia A 2026 ---
+    inter_a = _filas_fase_por_region(tablas, "INTERCONFERENCIA_A", region_of)
+    nivel1: List[dict] = []
     for reg in REGIONES:
-        items = n3_by_reg.get(reg, [])
-        n_up = ASCENSOS_N3_A_N2
-        for r, zona in items[:n_up]:
-            n3_up.append(
+        for r, zona in inter_a.get(reg, []):
+            nivel1.append(
                 _entry(
                     r,
-                    nivel_2026="NIVEL_1",
+                    nivel_2026="INTERCONFERENCIA_A",
                     zona_2026=zona,
                     region=reg,
-                    status="ASCIENDE",
-                    nivel_2027=2,
-                    detalle="Asciende a Interconferencia B / Nivel 2",
+                    status="MANTIENE",
+                    nivel_2027=1,
+                    detalle=f"Nivel 1: jugó Interconferencia A 2026 ({reg})",
                 )
             )
-        # Garantía: al menos MIN_STAY_N3_FROM_GES_N1 del GES N1 quedan en N3.
-        restantes = items[n_up:]
-        n_keep = min(MIN_STAY_N3_FROM_GES_N1, len(restantes))
-        for r, zona in restantes[:n_keep]:
-            n3_keep.append(
+
+    # --- N2: Interconferencia B 2026 ---
+    inter_b = _filas_fase_por_region(tablas, "INTERCONFERENCIA_B", region_of)
+    nivel2: List[dict] = []
+    for reg in REGIONES:
+        for r, zona in inter_b.get(reg, []):
+            nivel2.append(
+                _entry(
+                    r,
+                    nivel_2026="INTERCONFERENCIA_B",
+                    zona_2026=zona,
+                    region=reg,
+                    status="MANTIENE",
+                    nivel_2027=2,
+                    detalle=f"Nivel 2: jugó Interconferencia B 2026 ({reg})",
+                )
+            )
+
+    assigned: set = {e["clave"] for e in nivel1 + nivel2}
+
+    # --- N3: 8 mejores GES Nivel 1 2026 por región ---
+    ges_n1 = _filas_fase_por_region(tablas, "NIVEL_1", region_of)
+    nivel3: List[dict] = []
+    resto_ges_n1: Dict[str, List[Tuple[dict, str]]] = {r: [] for r in REGIONES}
+    for reg in REGIONES:
+        items = [
+            t for t in ges_n1.get(reg, [])
+            if clave_equipo(t[0]["equipo"]) not in assigned
+        ]
+        for r, zona in items[:CUPO_REGIONAL]:
+            nivel3.append(
                 _entry(
                     r,
                     nivel_2026="NIVEL_1",
@@ -751,93 +707,165 @@ def calcular(data: dict) -> dict:
                     region=reg,
                     status="MANTIENE",
                     nivel_2027=3,
-                    detalle=(
-                        f"Permanece en Nivel 3 (cupo mínimo GES N1 → N3, {reg})"
-                    ),
+                    detalle=f"Nivel 3: top GES Nivel 1 2026 en {reg}",
                 )
             )
-            keep_por_region[reg] += 1
-        # El resto del GES N1 entra al pool regional (no se fija descenso acá).
+        resto_ges_n1[reg] = items[CUPO_REGIONAL:]
+    assigned |= {e["clave"] for e in nivel3}
 
-    nivel1 = a_keep + b_up
-    nivel2 = b_keep + a_down + n3_up
-    # N3 reservados + N1/N2 ya no compiten en el pool.
-    assigned_top = {e["clave"] for e in nivel1 + nivel2 + n3_keep}
+    # --- N4: resto GES N1 + mejores GES N2 hasta 8/región ---
+    ges_n2 = _filas_fase_por_region(tablas, "NIVEL_2", region_of)
+    nivel4: List[dict] = []
+    overflow_n1: Dict[str, List[Tuple[dict, str]]] = {r: [] for r in REGIONES}
+    resto_ges_n2: Dict[str, List[Tuple[dict, str]]] = {r: [] for r in REGIONES}
+    for reg in REGIONES:
+        tomados = 0
+        for r, zona in resto_ges_n1.get(reg, []):
+            if tomados >= CUPO_REGIONAL:
+                overflow_n1[reg].append((r, zona))
+                continue
+            nivel4.append(
+                _entry(
+                    r,
+                    nivel_2026="NIVEL_1",
+                    zona_2026=zona,
+                    region=reg,
+                    status="DESCIENDE",
+                    nivel_2027=4,
+                    detalle=f"Nivel 4: resto GES Nivel 1 2026 ({reg})",
+                )
+            )
+            tomados += 1
+        cand_n2 = [
+            t for t in ges_n2.get(reg, [])
+            if clave_equipo(t[0]["equipo"]) not in assigned
+        ]
+        need = CUPO_REGIONAL - tomados
+        for r, zona in cand_n2[: max(0, need)]:
+            nivel4.append(
+                _entry(
+                    r,
+                    nivel_2026="NIVEL_2",
+                    zona_2026=zona,
+                    region=reg,
+                    status="MANTIENE",
+                    nivel_2027=4,
+                    detalle=f"Nivel 4: completa cupo con GES Nivel 2 2026 ({reg})",
+                )
+            )
+            tomados += 1
+        resto_ges_n2[reg] = cand_n2[max(0, need):]
+    assigned |= {e["clave"] for e in nivel4}
+
+    # --- N5: overflow N1 + resto GES N2 + mejores GES N3 hasta 8/región ---
+    ges_n3 = _filas_fase_por_region(tablas, "NIVEL_3", region_of)
+    nivel5: List[dict] = []
+    resto_n6_pool: Dict[str, List[Tuple[dict, str, str]]] = {r: [] for r in REGIONES}
+    for reg in REGIONES:
+        tomados = 0
+        cola: List[Tuple[dict, str, str]] = []
+        for r, zona in overflow_n1.get(reg, []):
+            cola.append((r, zona, "NIVEL_1"))
+        for r, zona in resto_ges_n2.get(reg, []):
+            cola.append((r, zona, "NIVEL_2"))
+        for r, zona, fase in cola:
+            if tomados >= CUPO_REGIONAL:
+                resto_n6_pool[reg].append((r, zona, fase))
+                continue
+            if fase == "NIVEL_1":
+                det = f"Nivel 5: overflow GES Nivel 1 2026 ({reg})"
+            else:
+                det = f"Nivel 5: resto GES Nivel 2 2026 ({reg})"
+            nivel5.append(
+                _entry(
+                    r,
+                    nivel_2026=fase,
+                    zona_2026=zona,
+                    region=reg,
+                    status="DESCIENDE",
+                    nivel_2027=5,
+                    detalle=det,
+                )
+            )
+            tomados += 1
+        puestos = {e["clave"] for e in nivel5}
+        cand_n3 = [
+            t for t in ges_n3.get(reg, [])
+            if clave_equipo(t[0]["equipo"]) not in assigned
+            and clave_equipo(t[0]["equipo"]) not in puestos
+        ]
+        need = CUPO_REGIONAL - tomados
+        for r, zona in cand_n3[: max(0, need)]:
+            nivel5.append(
+                _entry(
+                    r,
+                    nivel_2026="NIVEL_3",
+                    zona_2026=zona,
+                    region=reg,
+                    status="MANTIENE",
+                    nivel_2027=5,
+                    detalle=f"Nivel 5: completa cupo con GES Nivel 3 2026 ({reg})",
+                )
+            )
+            tomados += 1
+        for r, zona in cand_n3[max(0, need):]:
+            resto_n6_pool[reg].append((r, zona, "NIVEL_3"))
+    assigned |= {e["clave"] for e in nivel5}
+
+    # --- N6: remanente + clasificación / reclasificación ---
+    nivel6: List[dict] = []
+    for reg in REGIONES:
+        for r, zona, fase in resto_n6_pool.get(reg, []):
+            st, det = _status_por_origen(fase, 6)
+            nivel6.append(
+                _entry(
+                    r,
+                    nivel_2026=fase,
+                    zona_2026=zona,
+                    region=reg,
+                    status=st,
+                    nivel_2027=6,
+                    detalle=f"{det} · remanente → Nivel 6 ({reg})",
+                )
+            )
+    assigned |= {e["clave"] for e in nivel6}
+
+    for fase in ("CLASIFICACION", "RECLASIFICACION"):
+        for reg, items in _filas_fase_por_region(tablas, fase, region_of).items():
+            for r, zona in items:
+                ck = clave_equipo(r["equipo"])
+                if ck in assigned:
+                    continue
+                st, det = _status_por_origen(fase, 6)
+                nivel6.append(
+                    _entry(
+                        r,
+                        nivel_2026=fase,
+                        zona_2026=zona,
+                        region=reg,
+                        status=st,
+                        nivel_2027=6,
+                        detalle=f"{det} · {fase} → Nivel 6 ({reg})",
+                    )
+                )
+                assigned.add(ck)
+
+    keep_por_region = {
+        r: sum(1 for e in nivel3 if e["region"] == r) for r in REGIONES
+    }
     cupo_n3_pool = {
         r: max(0, CUPO_REGIONAL - keep_por_region.get(r, 0)) for r in REGIONES
     }
-
-    # --- N3–N6: 8 por región (32/nivel), ranking regional del remanente ---
-    # Universo priorizando fase actual (N3→N2→N1→…); excluye ya ubicados en N1/N2.
-    prioridad = {
-        "NIVEL_3": 0,
-        "NIVEL_2": 1,
-        "NIVEL_1": 2,
-        "INTERCONFERENCIA_B": 3,
-        "INTERCONFERENCIA_A": 4,
-        "RECLASIFICACION": 5,
-        "CLASIFICACION": 6,
+    pool_counts = {
+        r: sum(1 for e in nivel3 + nivel4 + nivel5 + nivel6 if e["region"] == r)
+        for r in REGIONES
     }
-    fases_universo = (
-        "INTERCONFERENCIA_A",
-        "INTERCONFERENCIA_B",
-        "NIVEL_1",
-        "NIVEL_2",
-        "NIVEL_3",
-        "CLASIFICACION",
-        "RECLASIFICACION",
-    )
-    candidatos: Dict[str, List[Tuple[int, str, str, dict]]] = defaultdict(list)
-    for fase in fases_universo:
-        for zona, rows in tablas.get(fase, {}).items():
-            # Evitar doble conteo de subzonas si ya está la unificada.
-            reg_z = _region_desde_zona(zona)
-            if (
-                fase in ("NIVEL_2", "NIVEL_3")
-                and reg_z in REGIONES
-                and zona != reg_z
-                and reg_z in tablas.get(fase, {})
-            ):
-                continue
-            for r in rows:
-                c = clave_equipo(r["equipo"])
-                candidatos[c].append((prioridad.get(fase, 9), fase, zona, r))
-
-    uniq: Dict[str, dict] = {}
-    meta_row: Dict[str, Tuple[str, str]] = {}
-    for c, opts in candidatos.items():
-        opts.sort(key=lambda t: t[0])
-        _prio, fase, zona, r = opts[0]
-        uniq[c] = r
-        meta_row[c] = (fase, zona)
-
-    pool_reg: Dict[str, List[dict]] = defaultdict(list)
-    for c, r in uniq.items():
-        if c in assigned_top:
-            continue
-        reg = region_of(r["equipo"])
-        if reg not in REGIONES:
-            continue
-        fase, zona = meta_row[c]
-        pool_reg[reg].append(
-            {"row": r, "clave": c, "fase": fase, "zona": zona, "region": reg}
-        )
-
-    for reg in REGIONES:
-        pool_reg[reg].sort(key=lambda x: _sort_key_fila(x["row"]))
-        for i, x in enumerate(pool_reg[reg], 1):
-            x["pos_regional"] = i
-
-    por_nivel, stats_tope = _asignar_n3_a_n6_con_tope_descenso(
-        pool_reg, cupo_n3_por_region=cupo_n3_pool
-    )
-
-    nivel3 = n3_keep + por_nivel[3]
-    nivel4 = por_nivel[4]
-    nivel5 = por_nivel[5]
-    nivel6 = por_nivel[6]
-    fuente_n4 = "RANKING_REGIONAL_8x4_TOPE_1_DESCENSO"
-    pool_counts = {r: len(pool_reg.get(r, [])) for r in REGIONES}
+    stats_tope = {
+        "clampados_tope_descenso": 0,
+        "demotes_reequilibrio": 0,
+        "demotes_forzados_cupo": 0,
+    }
+    fuente_n4 = "CASCADA_GES_N1_N2_N3_8_POR_REGION"
 
     niveles = {
         1: nivel1,
@@ -851,34 +879,19 @@ def calcular(data: dict) -> dict:
     # 1) Forzar niveles puntuales (p.ej. Vélez N3 / Huracán N4).
     niveles = _aplicar_nivel_overrides(niveles)
 
-    # 2) Ajustes geográficos 2027.
-    # N1/N2 son interregionales: solo override, sin forzar 8/región.
-    for n in (1, 2):
-        niveles[n] = _aplicar_overrides_y_reequilibrar_nivel(
-            niveles[n], cupo=None, strict=False
-        )
-    # N3–N5: cupo estricto 8/región (solo región dentro del nivel).
-    for n in (3, 4, 5):
-        niveles[n] = _aplicar_overrides_y_reequilibrar_nivel(
-            niveles[n], cupo=CUPO_REGIONAL, strict=True
-        )
-    # N6: remanente; se intenta acercar a 8/región sin forzar.
-    niveles[6] = _aplicar_overrides_y_reequilibrar_nivel(
-        niveles[6], cupo=CUPO_REGIONAL, strict=False
-    )
+    # 2) Ajustes geográficos 2027: solo REGION_OVERRIDES_2027 (sin mover
+    # equipos entre regiones por cupo).
+    for n in range(1, 7):
+        niveles[n] = _aplicar_overrides_y_reequilibrar_nivel(niveles[n])
 
-    # 3) Cerrar cupos 8/región moviendo entre N3–N6 de la misma región.
+    # 3) Cerrar cupos 8/región moviendo entre N2–N6 de la misma región
+    # (nunca cambia la región del equipo).
     niveles = _reequilibrar_cupos_n3_a_n6(niveles)
     # Reaplicar overrides/caps y región (por si el cupo movió a alguien fijo).
     niveles = _aplicar_nivel_overrides(niveles)
     niveles = _reequilibrar_cupos_n3_a_n6(niveles)
-    for n in (3, 4, 5):
-        niveles[n] = _aplicar_overrides_y_reequilibrar_nivel(
-            niveles[n], cupo=CUPO_REGIONAL, strict=True
-        )
-    niveles[6] = _aplicar_overrides_y_reequilibrar_nivel(
-        niveles[6], cupo=CUPO_REGIONAL, strict=False
-    )
+    for n in range(1, 7):
+        niveles[n] = _aplicar_overrides_y_reequilibrar_nivel(niveles[n])
 
     status_por_clave: Dict[str, dict] = {}
     for n, eqs in niveles.items():
@@ -890,6 +903,28 @@ def calcular(data: dict) -> dict:
                 "region": e["region"],
                 "detalle": e["detalle"],
             }
+
+    # Orden final: región → origen 2026 (Inter A, Inter B, …) → puntos desc.
+    _origen_rank = {
+        "INTERCONFERENCIA_A": 0,
+        "INTERCONFERENCIA_B": 1,
+        "NIVEL_1": 2,
+        "NIVEL_2": 3,
+        "NIVEL_3": 4,
+        "RECLASIFICACION": 5,
+        "CLASIFICACION": 6,
+    }
+    _reg_rank = {r: i for i, r in enumerate(REGIONES)}
+    for n, eqs in niveles.items():
+        eqs.sort(
+            key=lambda e: (
+                _reg_rank.get(e.get("region") or "", 99),
+                _origen_rank.get(e.get("nivel_2026") or "", 9),
+                -int(e.get("puntos") or 0),
+                int(e.get("pos_2026") or 99),
+                str(e.get("equipo") or ""),
+            )
+        )
 
     cupos = {str(n): len(eqs) for n, eqs in niveles.items()}
     por_region = {
@@ -922,9 +957,10 @@ def calcular(data: dict) -> dict:
         "fuente_pool_n4": fuente_n4,
         "equilibrio_regional": {
             "regla": (
-                "N3-N5: cupo estricto 8/región (32/nivel); N6 recibe el remanente. "
-                "Prioriza tope de 1 descenso; si el cupo no cierra, demote forzado. "
-                "(InterA=N1, InterB=N2, GES N1=N3, GES N2=N4, GES N3=N5; N6 nuevo)"
+                "Armado: Inter A→N1, Inter B→N2, top 8 GES N1→N3, resto GES N1 + "
+                "mejores GES N2→N4, resto GES N2 + mejores GES N3→N5, remanente→N6. "
+                "N2-N5: cupo 8/región entre niveles de la misma región (Inter A/B "
+                "fijos en N1/N2 salvo override). Región solo con REGION_OVERRIDES_2027."
             ),
             "pool_remanente_por_region": pool_counts,
             "n1_n2_interregional": True,
