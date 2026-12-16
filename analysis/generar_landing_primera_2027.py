@@ -877,11 +877,6 @@ def _calendario_2027(niveles_ui: list) -> dict:
     sur2 = d2.get("SUR", 0)
     s2a, s2b = (sur2 + 1) // 2, sur2 // 2
 
-    regla = {"nivel": "CIERRE", "titulo": "Regla de la semana",
-             "items": ["Un solo partido por semana en la fase regular",
-                       "Dos o tres partidos en la misma semana solo en series y Playoff: "
-                       "lunes y miércoles (viernes si hace falta)"]}
-
     fase1 = {
         "titulo": "Cómo se juega la Fase 1",
         "lead": (
@@ -889,7 +884,6 @@ def _calendario_2027(niveles_ui: list) -> dict:
             "Termina antes del receso de invierno (19 al 30/7)."
         ),
         "formatos": [
-            regla,
             {"nivel": "METRO", "titulo": "Metro · B · C",
              "items": ["4 zonas de 8 por nivel (una por región)",
                        "Todos contra todos, ida y vuelta: 14 fechas, una por semana (26/2 al 4/6)",
@@ -913,7 +907,6 @@ def _calendario_2027(niveles_ui: list) -> dict:
             "cierre de la Fase 1 y chocarían con los Playoff."
         ),
         "formatos": [
-            regla,
             {"nivel": "METRO", "titulo": "Liga Metropolitana – Prefederal · 48 equipos",
              "items": ["24 de FeBAMBA + 24 que bajan de Liga Federal",
                        "4 zonas de 12, ida y vuelta: 22 fechas (6/8 al 5/11), con 8 semanas dobles (mié + vie)",
@@ -1459,7 +1452,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
     .esq-view-f1 .esq-slot.oculto-f1 { display: none; }
     .esq-view-f2 .esq-grupos-wrap { display: none; }
     #esq-cruces.is-hidden, #esq-legend.is-hidden { display: none; }
-    .cal-panel { margin: 14px 0 18px; }
+    .cal-panel { margin: 36px 0 18px; }
     .cal-head h3 { margin: 0 0 4px; font-size: 20px; }
     .cal-head p { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; }
     .cal-formatos {
@@ -1753,7 +1746,6 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
       <h2 class="sec-title" id="esq-title">Esquema Fase 1 → Fase 2</h2>
       <p class="sec-lead" id="esq-lead"></p>
       <div class="fase-tabs" id="fase-tabs" role="tablist" aria-label="Fases"></div>
-      <div id="esq-cal" class="cal-panel"></div>
       <div class="esq-legend" id="esq-legend">
         <span class="leg ascenso">Por ASCENSO</span>
         <span class="leg permanencia">Por PERMANENCIA</span>
@@ -1764,6 +1756,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
       <div class="esq-detail" id="esq-detail"></div>
       <div id="esq-host" class="esq-view-f1"></div>
       <div id="esq-playoffs" class="esq-playoffs is-hidden"></div>
+      <div id="esq-cal" class="cal-panel"></div>
     </div>
   </section>
 
