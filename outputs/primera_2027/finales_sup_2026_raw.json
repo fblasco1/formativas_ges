@@ -1,0 +1,426 @@
+[
+ {
+  "Fecha": "15/12/2026 21:30",
+  "Local": "BERAZATEGUI",
+  "Visitante": "VILLA MITRE",
+  "fase_ges": "FINAL FOUR COPA DE  ORO",
+  "grupo_ges": "COPA DE ORO",
+  "id_fase": "24222"
+ },
+ {
+  "Fecha": "15/12/2026 21:30",
+  "Local": "ESTUDIANTIL PORTEÑO",
+  "Visitante": "PLATENSE",
+  "fase_ges": "FINAL FOUR COPA DE  ORO",
+  "grupo_ges": "COPA DE ORO",
+  "id_fase": "24222"
+ },
+ {
+  "Fecha": "16/12/2026 21:30",
+  "Local": "- EQUIPO POR DETERMINAR -",
+  "Visitante": "- EQUIPO POR DETERMINAR -",
+  "fase_ges": "FINAL FOUR COPA DE  ORO",
+  "grupo_ges": "COPA DE ORO",
+  "id_fase": "24222"
+ },
+ {
+  "Fecha": "16/12/2026 21:30",
+  "Local": "CLUB GEI",
+  "Visitante": "SPORTIVO ESCOBAR",
+  "fase_ges": "FINAL FOUR COPA DE PLATA",
+  "grupo_ges": "COPA DE PLATA",
+  "id_fase": "24194"
+ },
+ {
+  "Fecha": "17/12/2026 21:30",
+  "Local": "DEFENSORES DE GLEW",
+  "Visitante": "ITALIANO B",
+  "fase_ges": "FINAL FOUR COPA DE PLATA",
+  "grupo_ges": "COPA DE PLATA",
+  "id_fase": "24194"
+ },
+ {
+  "Fecha": "16/12/2026 21:30",
+  "Local": "CLUB GEI",
+  "Visitante": "SPORTIVO ESCOBAR",
+  "fase_ges": "FINAL FOUR COPA DE PLATA",
+  "grupo_ges": "COPA DE PLATA",
+  "id_fase": "24194"
+ },
+ {
+  "Fecha": "20/12/2026 20:00",
+  "Local": "- EQUIPO POR DETERMINAR -",
+  "Visitante": "- EQUIPO POR DETERMINAR -",
+  "fase_ges": "FINAL FOUR COPA DE PLATA",
+  "grupo_ges": "COPA DE PLATA",
+  "id_fase": "24194"
+ },
+ {
+  "Fecha": "20/12/2026 20:00",
+  "Local": "- EQUIPO POR DETERMINAR -",
+  "Visitante": "- EQUIPO POR DETERMINAR -",
+  "fase_ges": "FINAL FOUR COPA DE PLATA",
+  "grupo_ges": "COPA DE PLATA",
+  "id_fase": "24194"
+ },
+ {
+  "Fecha": "14/12/2026 21:30",
+  "Local": "PRESIDENTE DERQUI",
+  "Visitante": "ARGENTINO DE CASTELAR B",
+  "fase_ges": "COPA DE BRONCE TRIANGULAR FINAL",
+  "grupo_ges": "FINAL COPA DE BRONCE",
+  "id_fase": "24180"
+ },
+ {
+  "Fecha": "16/12/2026 21:30",
+  "Local": "ARGENTINO DE CASTELAR B",
+  "Visitante": "MONTE GRANDE B",
+  "fase_ges": "COPA DE BRONCE TRIANGULAR FINAL",
+  "grupo_ges": "FINAL COPA DE BRONCE",
+  "id_fase": "24180"
+ },
+ {
+  "Fecha": "18/12/2026 22:10",
+  "Local": "PRESIDENTE DERQUI",
+  "Visitante": "MONTE GRANDE B",
+  "fase_ges": "COPA DE BRONCE TRIANGULAR FINAL",
+  "grupo_ges": "FINAL COPA DE BRONCE",
+  "id_fase": "24180"
+ },
+ {
+  "Fecha": "14/12/2026 21:00",
+  "Local": "COPELLO",
+  "Visitante": "PLATENSE",
+  "fase_ges": "FINAL ZONAS NORTE 1/2 ORO",
+  "grupo_ges": "NORTE 1/2",
+  "id_fase": "24173"
+ },
+ {
+  "Fecha": "11/12/2026",
+  "Local": "BERAZATEGUI",
+  "Visitante": "OLIMPO",
+  "fase_ges": "FINAL ZONAS SUR 1/2  COPA DE ORO",
+  "grupo_ges": "SUR 1/2",
+  "id_fase": "24135"
+ },
+ {
+  "Fecha": "11/12/2026 21:30",
+  "Local": "BERAZATEGUI",
+  "Visitante": "OLIMPO",
+  "fase_ges": "FINAL ZONAS SUR 1/2  COPA DE ORO",
+  "grupo_ges": "SUR 1/2",
+  "id_fase": "24135"
+ },
+ {
+  "Fecha": "03/12/2026 20:45",
+  "Local": "CLUB GEI",
+  "Visitante": "EL PORVENIR",
+  "fase_ges": "PLAY OFF PLATA OESTE",
+  "grupo_ges": "OESTE",
+  "id_fase": "23809"
+ },
+ {
+  "Fecha": "04/12/2026 21:30",
+  "Local": "CIUDADELA NORTE",
+  "Visitante": "DEFENSORES DE SANTOS LUGARES",
+  "fase_ges": "PLAY OFF PLATA OESTE",
+  "grupo_ges": "OESTE",
+  "id_fase": "23809"
+ },
+ {
+  "Fecha": "10/12/2026 21:30",
+  "Local": "CLUB GEI",
+  "Visitante": "CIUDADELA NORTE",
+  "fase_ges": "PLAY OFF PLATA OESTE",
+  "grupo_ges": "OESTE",
+  "id_fase": "23809"
+ },
+ {
+  "Fecha": "02/12/2026 21:30",
+  "Local": "MIDLAND",
+  "Visitante": "SAN LORENZO B",
+  "fase_ges": "PLAY OFF BRONCE OESTE/CENTRO",
+  "grupo_ges": "BRONCE OESTE/CENTRO",
+  "id_fase": "23737"
+ },
+ {
+  "Fecha": "02/12/2026 21:30",
+  "Local": "ARGENTINO DE CASTELAR B",
+  "Visitante": "SPORTIVO HAEDO",
+  "fase_ges": "PLAY OFF BRONCE OESTE/CENTRO",
+  "grupo_ges": "BRONCE OESTE/CENTRO",
+  "id_fase": "23737"
+ },
+ {
+  "Fecha": "09/12/2026 21:30",
+  "Local": "MIDLAND",
+  "Visitante": "ARGENTINO DE CASTELAR B",
+  "fase_ges": "PLAY OFF BRONCE OESTE/CENTRO",
+  "grupo_ges": "BRONCE OESTE/CENTRO",
+  "id_fase": "23737"
+ },
+ {
+  "Fecha": "04/12/2026 21:30",
+  "Local": "WILDE SPORTING BLANCO B",
+  "Visitante": "MONTE GRANDE B",
+  "fase_ges": "PLAY OFF BRONCE SUR",
+  "grupo_ges": "BRONCE SUR",
+  "id_fase": "23736"
+ },
+ {
+  "Fecha": "04/12/2026 21:30",
+  "Local": "LOBOS  - SUPERIOR",
+  "Visitante": "UNION VILLEGAS",
+  "fase_ges": "PLAY OFF BRONCE SUR",
+  "grupo_ges": "BRONCE SUR",
+  "id_fase": "23736"
+ },
+ {
+  "Fecha": "11/12/2026 22:00",
+  "Local": "LOBOS  - SUPERIOR",
+  "Visitante": "MONTE GRANDE B",
+  "fase_ges": "PLAY OFF BRONCE SUR",
+  "grupo_ges": "BRONCE SUR",
+  "id_fase": "23736"
+ },
+ {
+  "Fecha": "02/12/2026 21:30",
+  "Local": "PRESIDENTE DERQUI",
+  "Visitante": "ALL BOYS SAAVEDRA",
+  "fase_ges": "PLAY OFF BRONCE NORTE/CENTRO",
+  "grupo_ges": "NORTE CENTR0",
+  "id_fase": "23735"
+ },
+ {
+  "Fecha": "03/12/2026 21:30",
+  "Local": "MUNICIPALIDAD DE HURLINGHAM",
+  "Visitante": "VELEZ SARSFIELD - B",
+  "fase_ges": "PLAY OFF BRONCE NORTE/CENTRO",
+  "grupo_ges": "NORTE CENTR0",
+  "id_fase": "23735"
+ },
+ {
+  "Fecha": "09/12/2026 21:00",
+  "Local": "PRESIDENTE DERQUI",
+  "Visitante": "MUNICIPALIDAD DE HURLINGHAM",
+  "fase_ges": "PLAY OFF BRONCE NORTE/CENTRO",
+  "grupo_ges": "NORTE CENTR0",
+  "id_fase": "23735"
+ },
+ {
+  "Fecha": "04/12/2026 21:30",
+  "Local": "LA UNION",
+  "Visitante": "BURZACO FC",
+  "fase_ges": "PLAY OFF PLATA SUR",
+  "grupo_ges": "PLATA SUR",
+  "id_fase": "23734"
+ },
+ {
+  "Fecha": "04/12/2026 22:00",
+  "Local": "GUILLON BÁSQUET",
+  "Visitante": "DEFENSORES DE GLEW",
+  "fase_ges": "PLAY OFF PLATA SUR",
+  "grupo_ges": "PLATA SUR",
+  "id_fase": "23734"
+ },
+ {
+  "Fecha": "11/12/2026 21:30",
+  "Local": "DEFENSORES DE GLEW",
+  "Visitante": "BURZACO FC",
+  "fase_ges": "PLAY OFF PLATA SUR",
+  "grupo_ges": "PLATA SUR",
+  "id_fase": "23734"
+ },
+ {
+  "Fecha": "02/12/2026 21:00",
+  "Local": "GEBA",
+  "Visitante": "ITALIANO B",
+  "fase_ges": "PLAY OFF PLATA CENTRO",
+  "grupo_ges": "PLATA CENTRO",
+  "id_fase": "23733"
+ },
+ {
+  "Fecha": "02/12/2026 21:30",
+  "Local": "PEDRO ECHAGUE B",
+  "Visitante": "CIRCULO URQUIZA",
+  "fase_ges": "PLAY OFF PLATA CENTRO",
+  "grupo_ges": "PLATA CENTRO",
+  "id_fase": "23733"
+ },
+ {
+  "Fecha": "09/12/2026 21:30",
+  "Local": "PEDRO ECHAGUE B",
+  "Visitante": "ITALIANO B",
+  "fase_ges": "PLAY OFF PLATA CENTRO",
+  "grupo_ges": "PLATA CENTRO",
+  "id_fase": "23733"
+ },
+ {
+  "Fecha": "03/12/2026 20:30",
+  "Local": "SPORTIVO ESCOBAR",
+  "Visitante": "ATLETICO PILAR",
+  "fase_ges": "PLAY OFF PLATA NORTE",
+  "grupo_ges": "PLATA NORTE",
+  "id_fase": "23732"
+ },
+ {
+  "Fecha": "04/12/2026 21:30",
+  "Local": "SAN FERNANDO AZUL",
+  "Visitante": "CLUB SOCIAL Y DEPORTIVO ARENAL",
+  "fase_ges": "PLAY OFF PLATA NORTE",
+  "grupo_ges": "PLATA NORTE",
+  "id_fase": "23732"
+ },
+ {
+  "Fecha": "10/12/2026 21:30",
+  "Local": "SPORTIVO ESCOBAR",
+  "Visitante": "CLUB SOCIAL Y DEPORTIVO ARENAL",
+  "fase_ges": "PLAY OFF PLATA NORTE",
+  "grupo_ges": "PLATA NORTE",
+  "id_fase": "23732"
+ },
+ {
+  "Fecha": "03/12/2026 21:30",
+  "Local": "ESTUDIANTIL PORTEÑO",
+  "Visitante": "C.A.S.A PADUA",
+  "fase_ges": "PLAY OFF ORO OESTE",
+  "grupo_ges": "ORO OESTE",
+  "id_fase": "23731"
+ },
+ {
+  "Fecha": "04/12/2026 21:30",
+  "Local": "NOLTING",
+  "Visitante": "UNIVERSIDAD DE LA MATANZA",
+  "fase_ges": "PLAY OFF ORO OESTE",
+  "grupo_ges": "ORO OESTE",
+  "id_fase": "23731"
+ },
+ {
+  "Fecha": "10/12/2026 21:30",
+  "Local": "ESTUDIANTIL PORTEÑO",
+  "Visitante": "NOLTING",
+  "fase_ges": "PLAY OFF ORO OESTE",
+  "grupo_ges": "ORO OESTE",
+  "id_fase": "23731"
+ },
+ {
+  "Fecha": "04/12/2026 21:30",
+  "Local": "EZEIZA",
+  "Visitante": "TEMPERLEY",
+  "fase_ges": "PRECLASIFICATORIO ORO SUR 2",
+  "grupo_ges": "ORO 2",
+  "id_fase": "23730"
+ },
+ {
+  "Fecha": "04/12/2026 21:30",
+  "Local": "OLIMPO",
+  "Visitante": "PAMPERO",
+  "fase_ges": "PRECLASIFICATORIO ORO SUR 2",
+  "grupo_ges": "ORO 2",
+  "id_fase": "23730"
+ },
+ {
+  "Fecha": "07/12/2026 21:30",
+  "Local": "EZEIZA",
+  "Visitante": "OLIMPO",
+  "fase_ges": "PRECLASIFICATORIO ORO SUR 2",
+  "grupo_ges": "ORO 2",
+  "id_fase": "23730"
+ },
+ {
+  "Fecha": "07/12/2026 20:30",
+  "Local": "LANUS",
+  "Visitante": "QUILMES ATLETICO CLUB",
+  "fase_ges": "PRECLASIFICATORIO ORO SUR 1",
+  "grupo_ges": "ORO SUR 1",
+  "id_fase": "23729"
+ },
+ {
+  "Fecha": "04/12/2026 21:30",
+  "Local": "BERAZATEGUI",
+  "Visitante": "VARELA JRS",
+  "fase_ges": "PRECLASIFICATORIO ORO SUR 1",
+  "grupo_ges": "ORO SUR 1",
+  "id_fase": "23729"
+ },
+ {
+  "Fecha": "09/12/2026 20:30",
+  "Local": "LANUS",
+  "Visitante": "BERAZATEGUI",
+  "fase_ges": "PRECLASIFICATORIO ORO SUR 1",
+  "grupo_ges": "ORO SUR 1",
+  "id_fase": "23729"
+ },
+ {
+  "Fecha": "04/12/2026 21:30",
+  "Local": "DEPORTIVO CROVARA",
+  "Visitante": "MACABI",
+  "fase_ges": "PLAY OFF ORO CENTRO",
+  "grupo_ges": "ORO CENTRO",
+  "id_fase": "23728"
+ },
+ {
+  "Fecha": "04/12/2026 21:00",
+  "Local": "VILLA MITRE",
+  "Visitante": "ARGENTINOS JUNIORS",
+  "fase_ges": "PLAY OFF ORO CENTRO",
+  "grupo_ges": "ORO CENTRO",
+  "id_fase": "23728"
+ },
+ {
+  "Fecha": "11/12/2026 21:00",
+  "Local": "DEPORTIVO CROVARA",
+  "Visitante": "VILLA MITRE",
+  "fase_ges": "PLAY OFF ORO CENTRO",
+  "grupo_ges": "ORO CENTRO",
+  "id_fase": "23728"
+ },
+ {
+  "Fecha": "04/12/2026 21:00",
+  "Local": "COPELLO",
+  "Visitante": "DE AGOSTO",
+  "fase_ges": "PLECLASIFICATORIO COPA ORO NORTE  2",
+  "grupo_ges": "ORO NORTE 2",
+  "id_fase": "23727"
+ },
+ {
+  "Fecha": "03/12/2026 21:30",
+  "Local": "OBRAS BASKET",
+  "Visitante": "GEVP CELESTE",
+  "fase_ges": "PLECLASIFICATORIO COPA ORO NORTE  2",
+  "grupo_ges": "ORO NORTE 2",
+  "id_fase": "23727"
+ },
+ {
+  "Fecha": "07/12/2026 21:00",
+  "Local": "COPELLO",
+  "Visitante": "OBRAS BASKET",
+  "fase_ges": "PLECLASIFICATORIO COPA ORO NORTE  2",
+  "grupo_ges": "ORO NORTE 2",
+  "id_fase": "23727"
+ },
+ {
+  "Fecha": "04/12/2026 21:30",
+  "Local": "VICTORIA",
+  "Visitante": "NAUTICO HACOAJ",
+  "fase_ges": "PRECLASIFICATORIO COPA ORO NORTE 1",
+  "grupo_ges": "ORO NORTE 1",
+  "id_fase": "23726"
+ },
+ {
+  "Fecha": "09/12/2026 21:30",
+  "Local": "BANCO PROVINCIA",
+  "Visitante": "PLATENSE",
+  "fase_ges": "PRECLASIFICATORIO COPA ORO NORTE 1",
+  "grupo_ges": "ORO NORTE 1",
+  "id_fase": "23726"
+ },
+ {
+  "Fecha": "10/12/2026 21:30",
+  "Local": "PLATENSE",
+  "Visitante": "NAUTICO HACOAJ",
+  "fase_ges": "PRECLASIFICATORIO COPA ORO NORTE 1",
+  "grupo_ges": "ORO NORTE 1",
+  "id_fase": "23726"
+ }
+]
