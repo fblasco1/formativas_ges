@@ -115,7 +115,7 @@
         },
         {
           "clave": "GEVP A BLANCO",
-          "region_2027": "CENTRO",
+          "region_2027": "NORTE",
           "nivel_2027": 1,
           "status": "MANTIENE"
         },
@@ -210,7 +210,7 @@
         "ALL BOYS NEGRO": "CENTRO",
         "VELEZ SARSFIELD AZUL B": "CENTRO",
         "JOSE HERNANDEZ B": "CENTRO",
-        "GEVP A BLANCO": "CENTRO",
+        "GEVP A BLANCO": "NORTE",
         "HARRODS GATH Y CHAVES": "CENTRO",
         "VICTORIA NEGRO": "NORTE",
         "SPORTIVO VILLA BALLESTER": "NORTE",
@@ -255,8 +255,8 @@
   },
   "por_region": {
     "1": {
-      "NORTE": 7,
-      "CENTRO": 9,
+      "NORTE": 8,
+      "CENTRO": 8,
       "SUR": 8,
       "OESTE": 8
     },
@@ -388,6 +388,22 @@
           "ganados": 21,
           "nivel_2026": "INTERCONFERENCIA_A",
           "zona_2026": "ZONA A4",
+          "region": "NORTE",
+          "status": "MANTIENE",
+          "nivel_2027": 1,
+          "detalle": "Nivel 1: jugó Interconferencia A 2026 (NORTE)"
+        },
+        {
+          "equipo": "GEVP BLANCO A",
+          "clave": "GEVP A BLANCO",
+          "pos_2026": 7,
+          "puntos": 84,
+          "pts_general": 70,
+          "pts_presentacion": 14,
+          "pj_general": 55,
+          "ganados": 15,
+          "nivel_2026": "INTERCONFERENCIA_A",
+          "zona_2026": "ZONA A3",
           "region": "NORTE",
           "status": "MANTIENE",
           "nivel_2027": 1,
@@ -532,22 +548,6 @@
           "ganados": 22,
           "nivel_2026": "INTERCONFERENCIA_A",
           "zona_2026": "ZONA A2",
-          "region": "CENTRO",
-          "status": "MANTIENE",
-          "nivel_2027": 1,
-          "detalle": "Nivel 1: jugó Interconferencia A 2026 (CENTRO)"
-        },
-        {
-          "equipo": "GEVP BLANCO A",
-          "clave": "GEVP A BLANCO",
-          "pos_2026": 7,
-          "puntos": 84,
-          "pts_general": 70,
-          "pts_presentacion": 14,
-          "pj_general": 55,
-          "ganados": 15,
-          "nivel_2026": "INTERCONFERENCIA_A",
-          "zona_2026": "ZONA A3",
           "region": "CENTRO",
           "status": "MANTIENE",
           "nivel_2027": 1,
@@ -3466,6 +3466,13 @@
       "region": "NORTE",
       "detalle": "Nivel 1: jugó Interconferencia A 2026 (NORTE)"
     },
+    "GEVP A BLANCO": {
+      "status": "MANTIENE",
+      "nivel_2027": 1,
+      "nivel_2026": "INTERCONFERENCIA_A",
+      "region": "NORTE",
+      "detalle": "Nivel 1: jugó Interconferencia A 2026 (NORTE)"
+    },
     "SOCBECCAR": {
       "status": "MANTIENE",
       "nivel_2027": 1,
@@ -3523,13 +3530,6 @@
       "detalle": "Nivel 1: jugó Interconferencia A 2026 (CENTRO)"
     },
     "ITALIANO": {
-      "status": "MANTIENE",
-      "nivel_2027": 1,
-      "nivel_2026": "INTERCONFERENCIA_A",
-      "region": "CENTRO",
-      "detalle": "Nivel 1: jugó Interconferencia A 2026 (CENTRO)"
-    },
-    "GEVP A BLANCO": {
       "status": "MANTIENE",
       "nivel_2027": 1,
       "nivel_2026": "INTERCONFERENCIA_A",
