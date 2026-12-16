@@ -16,9 +16,9 @@
         "nivel_b": "Nivel B: 1.º y 2.º de cada región juegan por el ascenso a Liga Metropolitana – Prefederal vs 5.º y 6.º de Liga Metropolitana. El 3.º mantiene. 4.º y 5.º juegan permanencia vs 2.º y 3.º del Nivel C. 6.º, 7.º y 8.º descienden a Nivel C.",
         "nivel_c": "Nivel C: el 1.º de cada región asciende directo a Nivel B. 2.º y 3.º juegan por el ascenso vs 4.º y 5.º del Nivel B. 4.º y 5.º juegan permanencia vs 2.º y 3.º del Nivel D. 6.º, 7.º y 8.º descienden a Nivel D. Los Niveles B y C quedan siempre en 8 por región; el Nivel D se acomoda según disponibilidad.",
         "nivel_d": "Nivel D: en Sur, los 1.º de cada subzona se enfrentan por el ascenso a C; en el resto de las regiones el 1.º asciende a Nivel C. En Sur, el mejor 2.º de las subzonas y el perdedor de la final juegan vs 4.º y 5.º del Nivel C de Sur; en el resto de las regiones, 2.º y 3.º juegan vs 4.º y 5.º del Nivel C.",
-        "segunda_fase": "Segunda Fase: el desarrollo de cada fase queda pendiente de definición."
+        "segunda_fase": "Estas series de ascenso y permanencia se juegan al cierre de la Primera Fase (antes del receso de invierno), porque en la segunda mitad chocarían con los Playoff. Segunda Fase (agosto a noviembre): sin duelos de permanencia; Liga Metropolitana – Prefederal de 48 equipos y fase regular + Playoff en los Niveles B, C y D."
       },
-      "playoffs": "Playoffs (previstos para la Segunda Fase, a definir): los 4 mejores de cada región de los Niveles B, C y D juegan semifinal y final; los finalistas ascienden de nivel.",
+      "playoffs": "Playoffs (Segunda Fase, 27/10 al 19/11): los 4 mejores de cada región de los Niveles B, C y D juegan octavos, cuartos (final regional) y Final Four; los 2 finalistas de cada región ascienden de nivel.",
       "metro_2028": "Liga Metropolitana 2028: se mantiene la regla de los finalistas del Nivel 2: los 2 finalistas regionales del playoff del Nivel B (8 en total) clasifican a Liga Metropolitana 2028 y completan los 32 lugares (24 que permanecen + 8 finalistas).",
       "prefederal": "Prefederal: 48 equipos = 24 de FeBAMBA (1.º–4.º de cada región Metro + 8 ganadores de la reclasificación) + 24 que bajan de Liga Federal. Si un equipo de FeBAMBA asciende a Liga Argentina desde Liga Federal en la primera mitad del año, se agrega un cupo 25 a Liga Metropolitana para completar los 48."
     },

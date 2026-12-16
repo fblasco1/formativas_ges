@@ -71,12 +71,16 @@ REGLAS_OPCION2 = {
             "el resto de las regiones, 2.º y 3.º juegan vs 4.º y 5.º del Nivel C."
         ),
         "segunda_fase": (
-            "Segunda Fase: el desarrollo de cada fase queda pendiente de definición."
+            "Estas series de ascenso y permanencia se juegan al cierre de la Primera Fase "
+            "(antes del receso de invierno), porque en la segunda mitad chocarían con los Playoff. "
+            "Segunda Fase (agosto a noviembre): sin duelos de permanencia; Liga Metropolitana – "
+            "Prefederal de 48 equipos y fase regular + Playoff en los Niveles B, C y D."
         ),
     },
     "playoffs": (
-        "Playoffs (previstos para la Segunda Fase, a definir): los 4 mejores de cada región "
-        "de los Niveles B, C y D juegan semifinal y final; los finalistas ascienden de nivel."
+        "Playoffs (Segunda Fase, 27/10 al 19/11): los 4 mejores de cada región de los Niveles "
+        "B, C y D juegan octavos, cuartos (final regional) y Final Four; los 2 finalistas de "
+        "cada región ascienden de nivel."
     ),
     "metro_2028": (
         "Liga Metropolitana 2028: se mantiene la regla de los finalistas del Nivel 2: los 2 "
