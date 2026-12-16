@@ -929,13 +929,9 @@ function paintEsquema() {
     });
   });
 
-  if (esqFase === "f1" && cruce && hotNiveles.size && esqNivel !== "ALL" && !hotNiveles.has(esqNivel)) {
-    esqNivel = Array.from(hotNiveles)[0];
-  }
   const tabsHost = document.getElementById("esq-nivel-tabs");
   if (tabsHost) {
-    const items = (esq.bloques || []).map(b => ({ id: b.nivel, label: b.titulo }))
-      .concat([{ id: "ALL", label: "Todos" }]);
+    const items = (esq.bloques || []).map(b => ({ id: b.nivel, label: b.titulo }));
     tabsHost.innerHTML = items.map(it => `
       <button type="button" role="tab" class="nivel-pill ${it.id === esqNivel ? "active" : ""} ${esqFase === "f1" && cruce && hotNiveles.has(it.id) ? "hot" : ""}"
               data-nivel="${esc(it.id)}">${esc(it.label)}</button>`).join("");
@@ -947,7 +943,7 @@ function paintEsquema() {
     });
   }
   document.querySelectorAll(".esq-bloque, .po-card").forEach(el => {
-    el.classList.toggle("nv-hide", esqNivel !== "ALL" && el.dataset.nivel !== esqNivel);
+    el.classList.toggle("nv-hide", el.dataset.nivel !== esqNivel);
   });
 
   document.querySelectorAll(".esq-bloque").forEach(el => {
