@@ -17,7 +17,7 @@ import hashlib
 import json
 import os
 import sys
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -659,7 +659,7 @@ RECESO_INVIERNO_2027 = ("2027-07-19", "2027-07-30")
 
 # Regla de la propuesta: máximo 1 partido por semana por equipo en fase regular.
 # Dos partidos en la misma semana solo en series/playoff (lun · mié, vie si hace falta)
-# y, por excepción, en pocas "semanas dobles" (mié + vie) que figuran marcadas.
+# y, por excepción, en pocas "semanas dobles" (mié o vie + domingo) que figuran marcadas.
 
 # Fase 1: fechas 1 a 14 (zonas de 8) un partido por semana, viernes (mié 31/3 por Malvinas).
 CAL_F1_FECHAS = [
@@ -671,8 +671,8 @@ CAL_F1_FECHAS = [
 CAL_F1_REPROG_ABC = ("2027-06-21", "2027-06-25")   # Metro · B · C, antes de las series
 CAL_F1_REPROG_D = ("2027-06-28", "2027-07-02")     # Nivel D, antes de la final de Sur
 CAL_F1_SERIES_A = ["2027-06-28", "2027-06-30", "2027-07-02"]    # Metro↔B y B↔C (lun·mié·vie)
-# Nivel D, zonas de 9 (fechas 15 a 18): dos semanas dobles (mié + vie).
-CAL_F1_D9_DOBLES = [("2027-06-16", "2027-06-18"), ("2027-06-23", "2027-06-25")]
+# Nivel D, zonas de 9 (fechas 15 a 18): dos semanas dobles (viernes + domingo).
+CAL_F1_D9_EXTRA = ["2027-06-13", "2027-06-18", "2027-06-25", "2027-06-27"]
 CAL_F1_FINAL_D = ["2027-07-05", "2027-07-07", "2027-07-08"]     # final D Sur (vie 9/7 feriado → jue 8)
 CAL_F1_SERIES_C = ["2027-07-12", "2027-07-14", "2027-07-16"]    # C↔D (lun·mié·vie)
 
@@ -686,7 +686,7 @@ CAL_F2_SEMANAS = [
     ("2027-10-27", "2027-10-29"), ("2027-11-03", "2027-11-05"), ("2027-11-10", "2027-11-12"),
     ("2027-11-17", None),
 ]
-# Semanas dobles (mié + vie) para completar las 22 fechas de Liga Metropolitana y Nivel D (zonas de 11).
+# Semanas dobles (vie + domingo) para completar las 22 fechas de Liga Metropolitana y Nivel D (zonas de 11).
 CAL_F2_DOBLES = {2, 4, 5, 7, 9, 11, 12, 14}
 # Playoff / series: (lunes, miércoles, viernes si hace falta).
 # Una sola semana de reprogramación (8 al 12/11), previa a todos los Playoff.
@@ -712,7 +712,8 @@ def _slots_f2(n_fechas: int, n_semanas: int, dobles: set) -> list:
     out: list = []
     for i, (mie, vie) in enumerate(CAL_F2_SEMANAS[:n_semanas], 1):
         if i in dobles and vie:
-            out += [mie, vie]
+            dom = (date.fromisoformat(vie) + timedelta(days=2)).isoformat()
+            out += [vie, dom]
         else:
             out.append(vie or mie)
     return out[:n_fechas]
@@ -753,14 +754,16 @@ def _calendario_2027(niveles_ui: list) -> dict:
         if i == 1:
             det = "Inicio de la Primera Fase."
         elif i == 14:
-            det = "Cierra la fase regular de las zonas de 8 (Metro, B, C y D)."
+            det = ("Cierra la fase regular de las zonas de 8 (Metro, B, C y D). "
+                   "Zonas de 9 de D: semana doble, viernes 11 + domingo 13/6.")
         f1.append(_cal_row(f, "regular", f"Fecha {i}", "Metro · B · C · D", det))
-    for k, (a, b) in enumerate(CAL_F1_D9_DOBLES):
-        n1, n2 = 15 + 2 * k, 16 + 2 * k
-        f1.append(_cal_row(a, "regular", f"Fecha {n1}", "Nivel D (zonas de 9)",
-                           "Semana doble (mié + vie): única forma de cerrar las 18 fechas a tiempo."))
-        f1.append(_cal_row(b, "regular", f"Fecha {n2}", "Nivel D (zonas de 9)",
-                           "Cierra la fase regular del Nivel D (zonas de 9)." if n2 == 18 else ""))
+    for n, f in enumerate(CAL_F1_D9_EXTRA, 15):
+        det = ""
+        if n == 17:
+            det = "Semana doble: viernes 25/6 + domingo 27/6."
+        if n == 18:
+            det = "Cierra la fase regular del Nivel D (zonas de 9)."
+        f1.append(_cal_row(f, "regular", f"Fecha {n}", "Nivel D (zonas de 9)", det))
     f1 += [
         _cal_row("2027-03-22", "libre", "Semana Santa · sin fecha", "",
                  "Feriados 24/3 y 26/3 y Jueves Santo 25/3.", hasta="2027-03-28"),
@@ -800,8 +803,8 @@ def _calendario_2027(niveles_ui: list) -> dict:
 
     # ---------------- Fase 2 ----------------
     por_fecha: dict = {}
-    dobles_fechas = {d for i, (m, v) in enumerate(CAL_F2_SEMANAS, 1) if i in CAL_F2_DOBLES
-                     for d in (m, v)}
+    dobles_fechas = {d for i, (m, v) in enumerate(CAL_F2_SEMANAS, 1) if i in CAL_F2_DOBLES and v
+                     for d in (v, (date.fromisoformat(v) + timedelta(days=2)).isoformat())}
 
     def _put(slots: list, etiqueta: str) -> None:
         for n, f in enumerate(slots, 1):
@@ -819,7 +822,7 @@ def _calendario_2027(niveles_ui: list) -> dict:
             det = "Inicio de la Segunda Fase."
         if f in dobles_fechas:
             det = (det + " " if det else "") + (
-                "Semana doble (mié + vie) para Liga Metropolitana y Nivel D: única forma de "
+                "Semana doble (viernes + domingo) para Liga Metropolitana y Nivel D: única forma de "
                 "completar 22 fechas en el año.")
         f2.append(_cal_row(f, "regular", " · ".join(parts), "", det))
 
@@ -893,7 +896,7 @@ def _calendario_2027(niveles_ui: list) -> dict:
              "items": [f"Norte {d_f1['NORTE']} · Centro {d_f1['CENTRO']} · Sur {sur_a}+{sur_b} (2 subzonas) · Oeste {d_f1['OESTE']}",
                        "Zonas de 8: 14 fechas (hasta el 11/6)",
                        "Zonas de 9: 18 fechas; las fechas 15 a 18 se juegan en 2 semanas dobles "
-                       "(16 y 18/6, 23 y 25/6)",
+                       "(vie 11 + dom 13/6 y vie 25 + dom 27/6)",
                        "Semana de reprogramación 28/6 al 2/7",
                        "Final de D Sur 5 al 8/7; series C ↔ D 12 al 16/7"]},
         ],
@@ -909,7 +912,7 @@ def _calendario_2027(niveles_ui: list) -> dict:
         "formatos": [
             {"nivel": "METRO", "titulo": "Liga Metropolitana – Prefederal · 48 equipos",
              "items": ["24 de FeBAMBA + 24 que bajan de Liga Federal",
-                       "4 zonas de 12, ida y vuelta: 22 fechas (6/8 al 5/11), con 8 semanas dobles (mié + vie)",
+                       "4 zonas de 12, ida y vuelta: 22 fechas (6/8 al 7/11), con 8 semanas dobles (vie + dom)",
                        "Reprogramación del 8 al 11/11 (lun a jue)",
                        "2 llaves: Norte–Oeste y Centro–Sur (24 equipos cada una)",
                        "Play In viernes 12/11: 1 juego en cancha del mejor ubicado (5º–12º de cada zona)",
@@ -930,7 +933,7 @@ def _calendario_2027(niveles_ui: list) -> dict:
                        "Finalistas → Nivel B"]},
             {"nivel": "D", "titulo": f"Nivel D · {sum(d2.values())} equipos",
              "items": [f"Norte {d2['NORTE']} · Centro {d2['CENTRO']} · Sur {s2a}+{s2b} (2 subzonas) · Oeste {d2['OESTE']}",
-                       "Ida y vuelta: zonas de 11 = 22 fechas (con 8 semanas dobles), de 10 = 20, de 9 = 18 (6/8 al 5/11)",
+                       "Ida y vuelta: zonas de 11 = 22 fechas (con 8 semanas dobles: vie + dom), de 10 = 20, de 9 = 18 (6/8 al 7/11)",
                        "Semana de reprogramación 8 al 12/11",
                        "Playoff: 4 mejores por región (Sur: 2 por subzona), 15/11 al 10/12",
                        "Finalistas → Nivel C"]},
@@ -941,7 +944,8 @@ def _calendario_2027(niveles_ui: list) -> dict:
         "feriados": [{"fecha": f, "nombre": n} for f, n in FERIADOS_2027],
         "receso_invierno": {"desde": RECESO_INVIERNO_2027[0], "hasta": RECESO_INVIERNO_2027[1]},
         "nota": (
-            "Fechas tentativas. Un partido por semana en fase regular; en series y Playoff lunes y "
+            "Fechas tentativas. Un partido por semana en fase regular; en las semanas dobles de Liga Metropolitana y "
+            "Nivel D, miércoles o viernes + domingo; en series y Playoff lunes y "
             "miércoles (viernes si hace falta). Feriados 2027 según calendario oficial; los días no "
             "laborables turísticos 2027 aún no fueron fijados."
         ),
