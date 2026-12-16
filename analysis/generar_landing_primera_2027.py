@@ -417,6 +417,82 @@ PLAYOFF_DESTINO = {
 }
 
 
+def _playoff_metro() -> dict:
+    """Cuadro de la Liga Metropolitana – Prefederal (48 equipos, 2 llaves)."""
+    llaves = ("Llave Norte–Oeste", "Llave Centro–Sur")
+    nor_oe = ("Norte", "Oeste")
+    cen_sur = ("Centro", "Sur")
+    return {
+        "nivel": "METRO",
+        "titulo": "Playoff Liga Metropolitana – Prefederal",
+        "lead": (
+            "48 equipos en 4 zonas de 12. Se arman 2 llaves, Norte–Oeste y Centro–Sur. En cada una "
+            "juegan los 8 que clasificaron por tabla (1º a 4º de cada zona) más los 8 ganadores del "
+            "Play In (5º a 12º de cada zona). Las series de octavos, cuartos, semifinales y final de "
+            "llave son a 3 juegos; la Superfinal es a juego único en cancha neutral."
+        ),
+        "destino": (
+            "Liga Federal 2028: los 16 ganadores de octavos + los 8 ganadores del Playoff "
+            "Reubicación (24)."
+        ),
+        "nota": "Play In a 1 juego en cancha del mejor ubicado. Series a 3 juegos: lunes y miércoles, viernes si hace falta.",
+        "rondas": [
+            {
+                "id": "playin", "nombre": "Play In",
+                "sub": "1 juego en cancha del mejor ubicado · 4 partidos por zona",
+                "partidos": [
+                    {"reg": "Cada zona de 12", "l": "5º vs 12º · 6º vs 11º", "v": "7º vs 10º · 8º vs 9º"},
+                ],
+            },
+            {
+                "id": "octavos", "nombre": "Octavos de final",
+                "sub": "Series a 3 juegos · 8 series por llave",
+                "partidos": [
+                    {"reg": llaves[0], "l": "8 por tabla (1º–4º de Norte y Oeste)", "v": "8 ganadores del Play In"},
+                    {"reg": llaves[1], "l": "8 por tabla (1º–4º de Centro y Sur)", "v": "8 ganadores del Play In"},
+                ],
+            },
+            {
+                "id": "cuartos", "nombre": "Cuartos de final",
+                "sub": "Series a 3 juegos · 4 series por llave",
+                "partidos": [
+                    {"reg": llaves[0], "l": "8 ganadores de octavos", "v": "4 series"},
+                    {"reg": llaves[1], "l": "8 ganadores de octavos", "v": "4 series"},
+                ],
+            },
+            {
+                "id": "semis", "nombre": "Semifinales de llave",
+                "sub": "Series a 3 juegos · 2 series por llave",
+                "partidos": [
+                    {"reg": llaves[0], "l": "Ganador cuarto 1–2", "v": "Ganador cuarto 3–4"},
+                    {"reg": llaves[1], "l": "Ganador cuarto 1–2", "v": "Ganador cuarto 3–4"},
+                ],
+            },
+            {
+                "id": "final", "nombre": "Final de llave",
+                "sub": "Serie a 3 juegos",
+                "partidos": [
+                    {"reg": llaves[0], "l": "Ganador semifinal 1", "v": "Ganador semifinal 2"},
+                    {"reg": llaves[1], "l": "Ganador semifinal 1", "v": "Ganador semifinal 2"},
+                ],
+            },
+            {
+                "id": "superfinal", "nombre": "SUPERFINAL",
+                "sub": "Juego único en cancha neutral",
+                "partidos": [{"reg": "", "l": "Campeón Norte–Oeste", "v": "Campeón Centro–Sur"}],
+            },
+            {
+                "id": "reub", "nombre": "Playoff Reubicación",
+                "sub": "Series a 3 juegos · perdedores de octavos (puestos 17 a 32)",
+                "partidos": [
+                    {"reg": llaves[0], "l": "8 perdedores de octavos", "v": "4 series · 4 ganadores"},
+                    {"reg": llaves[1], "l": "8 perdedores de octavos", "v": "4 series · 4 ganadores"},
+                ],
+            },
+        ],
+    }
+
+
 def _playoff_cuadros() -> list:
     """Cuadros de playoff de la Segunda Fase para los Niveles B, C y D.
 
@@ -424,7 +500,7 @@ def _playoff_cuadros() -> list:
     octavos y cuartos (final regional); los 4 campeones regionales, el Final Four.
     """
     regs = [("NORTE", "Norte"), ("CENTRO", "Centro"), ("SUR", "Sur"), ("OESTE", "Oeste")]
-    out = []
+    out = [_playoff_metro()]
     for nivel in ("B", "C", "D"):
         octavos = []
         cuartos = []
@@ -611,24 +687,25 @@ CAL_F2_SEMANAS = [
     ("2027-11-17", None),
 ]
 # Semanas dobles (mié + vie) para completar las 22 fechas de Liga Metropolitana y Nivel D (zonas de 11).
-CAL_F2_DOBLES = {3, 5, 7, 9, 11, 13, 15}
+CAL_F2_DOBLES = {2, 4, 5, 7, 9, 11, 12, 14}
 # Playoff / series: (lunes, miércoles, viernes si hace falta).
+# Una sola semana de reprogramación (8 al 12/11), previa a todos los Playoff.
+CAL_F2_REPROG = ("2027-11-08", "2027-11-12")
 CAL_F2_PO_BC = [
     ("2027-11-15", "2027-11-17", "2027-11-19"), ("2027-11-22", "2027-11-24", "2027-11-26"),
     ("2027-11-29", "2027-12-01", "2027-12-03"), ("2027-12-06", "2027-12-09", "2027-12-10"),
 ]
-CAL_F2_PO_D = [
-    ("2027-11-22", "2027-11-24", "2027-11-26"), ("2027-11-29", "2027-12-01", "2027-12-03"),
-    ("2027-12-06", "2027-12-09", "2027-12-10"), ("2027-12-13", "2027-12-15", "2027-12-17"),
-]
+CAL_F2_PO_D = CAL_F2_PO_BC
+# Liga Metropolitana – Prefederal: Play In a 1 juego; luego series a 3 juegos por llave.
 CAL_F2_PO_METRO = {
-    "play_in": ("2027-11-22", "2027-11-24", "2027-11-26"),
-    "po1": ("2027-11-29", "2027-12-01", "2027-12-03"),
-    "po2": ("2027-12-06", "2027-12-09", "2027-12-10"),
+    "play_in": "2027-11-17",
+    "octavos": ("2027-11-22", "2027-11-24", "2027-11-26"),
+    "cuartos": ("2027-11-29", "2027-12-01", "2027-12-03"),
+    "semis": ("2027-12-06", "2027-12-09", "2027-12-10"),
+    "final": ("2027-12-13", "2027-12-15", "2027-12-17"),
+    "reub": ("2027-11-29", "2027-12-01", "2027-12-03"),
+    "superfinal": "2027-12-22",
 }
-# Semanas de reprogramación, siempre previas al Playoff de cada nivel.
-CAL_F2_REPROG_BC = ("2027-11-08", "2027-11-12")
-CAL_F2_REPROG_METRO_D = ("2027-11-15", "2027-11-19")
 
 
 def _slots_f2(n_fechas: int, n_semanas: int, dobles: set) -> list:
@@ -730,7 +807,7 @@ def _calendario_2027(niveles_ui: list) -> dict:
         for n, f in enumerate(slots, 1):
             por_fecha.setdefault(f, []).append(f"{etiqueta} · fecha {n}")
 
-    s_metro = _slots_f2(22, 15, CAL_F2_DOBLES)
+    s_metro = _slots_f2(22, 14, CAL_F2_DOBLES)
     s_bc = _slots_f2(14, 14, set())
     _put(s_metro, "Liga Metropolitana – Prefederal")
     _put(s_bc, "Niveles B y C")
@@ -764,17 +841,24 @@ def _calendario_2027(niveles_ui: list) -> dict:
         f2.append(_trio(CAL_F2_PO_BC[k], nom[k], "Nivel B · Nivel C", det_po[k]))
         f2.append(_trio(CAL_F2_PO_D[k], nom[k], "Nivel D", det_po[k]))
     f2 += [
-        _trio(CAL_F2_PO_METRO["play_in"], "Play In", "Liga Metropolitana",
-              "Clasifican los 8 mejores de cada zona de 12."),
-        _trio(CAL_F2_PO_METRO["po1"], "Play Off 1", "Liga Metropolitana"),
-        _trio(CAL_F2_PO_METRO["po2"], "Play Off 2 y Cruce 17 a 32", "Liga Metropolitana",
-              "Cruce 17 a 32 en paralelo: define 8 de los 24 clasificados a Liga Federal 2028."),
-        _cal_row(CAL_F2_REPROG_BC[0], "reserva", "Semana de reprogramación", "Niveles B y C",
-                 "Partidos suspendidos o postergados, antes del Playoff.", hasta=CAL_F2_REPROG_BC[1]),
-        _cal_row(CAL_F2_REPROG_METRO_D[0], "reserva", "Semana de reprogramación",
-                 "Liga Metropolitana · Nivel D",
-                 "Partidos suspendidos o postergados, antes del Play In y del Playoff.",
-                 hasta=CAL_F2_REPROG_METRO_D[1]),
+        _cal_row(CAL_F2_PO_METRO["play_in"], "playoff", "Play In", "Liga Metropolitana",
+                 "1 juego en cancha del mejor ubicado: 5º–12º de cada zona (5º vs 12º, 6º vs 11º, "
+                 "7º vs 10º, 8º vs 9º). Pasan 4 por zona = 8 por llave. Viernes 19/11 de reserva."),
+        _trio(CAL_F2_PO_METRO["octavos"], "Octavos de final · series a 3 juegos", "Liga Metropolitana",
+              "Llaves Norte–Oeste y Centro–Sur: 8 por tabla (1º–4º de cada zona) + 8 ganadores del "
+              "Play In = 16 por llave."),
+        _trio(CAL_F2_PO_METRO["cuartos"], "Cuartos de final · series a 3 juegos", "Liga Metropolitana"),
+        _trio(CAL_F2_PO_METRO["reub"], "Playoff Reubicación · series a 3 juegos", "Liga Metropolitana",
+              "Los 16 perdedores de octavos (8 por llave) definen los puestos 17 a 32; "
+              "los 8 ganadores completan los 24 de Liga Federal 2028."),
+        _trio(CAL_F2_PO_METRO["semis"], "Semifinales de llave · series a 3 juegos", "Liga Metropolitana"),
+        _trio(CAL_F2_PO_METRO["final"], "Final de llave · series a 3 juegos", "Liga Metropolitana"),
+        _cal_row(CAL_F2_PO_METRO["superfinal"], "playoff", "SUPERFINAL", "Liga Metropolitana",
+                 "Juego único en cancha neutral: campeón Norte–Oeste vs campeón Centro–Sur."),
+        _cal_row(CAL_F2_REPROG[0], "reserva", "Semana de reprogramación",
+                 "Liga Metropolitana · B · C · D",
+                 "Partidos suspendidos o postergados, antes del Play In y de los Playoff.",
+                 hasta=CAL_F2_REPROG[1]),
         _cal_row("2027-08-16", "feriado", "San Martín (lunes)", "", "Sin partidos ese día."),
         _cal_row("2027-10-11", "feriado", "Diversidad Cultural (lunes)", "", "Sin partidos ese día."),
         _cal_row("2027-11-20", "feriado", "Soberanía Nacional (sábado)", "",
@@ -830,11 +914,16 @@ def _calendario_2027(niveles_ui: list) -> dict:
         "formatos": [
             regla,
             {"nivel": "METRO", "titulo": "Liga Metropolitana – Prefederal · 48 equipos",
-             "items": ["24 de FeBAMBA + 24 que bajan de Liga Federal (esquema actual)",
-                       "4 zonas de 12, ida y vuelta: 22 fechas (6/8 al 12/11), con 7 semanas dobles (mié + vie)",
-                       "Semana de reprogramación 15 al 19/11",
-                       "Play In (22–26/11), Play Off 1 (29/11–3/12), Play Off 2 y cruce 17 a 32 (6–10/12)",
-                       "24 clasifican a Liga Federal 2028"]},
+             "items": ["24 de FeBAMBA + 24 que bajan de Liga Federal",
+                       "4 zonas de 12, ida y vuelta: 22 fechas (6/8 al 5/11), con 8 semanas dobles (mié + vie)",
+                       "Semana de reprogramación 8 al 12/11",
+                       "2 llaves: Norte–Oeste y Centro–Sur (24 equipos cada una)",
+                       "Play In 17/11: 1 juego en cancha del mejor ubicado (5º–12º de cada zona)",
+                       "Por llave: 8 por tabla + 8 ganadores del Play In; octavos, cuartos, semis y "
+                       "final a 3 juegos (22/11 al 17/12)",
+                       "Superfinal: juego único en cancha neutral (22/12)",
+                       "Playoff Reubicación a 3 juegos: los 16 perdedores de octavos (29/11 al 3/12)",
+                       "24 a Liga Federal 2028: 16 ganadores de octavos + 8 de la Reubicación"]},
             {"nivel": "B", "titulo": "Nivel B · 32 equipos",
              "items": ["4 zonas de 8, ida y vuelta: 14 fechas, una por semana (6/8 al 5/11)",
                        "Semana de reprogramación 8 al 12/11",
@@ -847,9 +936,9 @@ def _calendario_2027(niveles_ui: list) -> dict:
                        "Finalistas → Nivel B"]},
             {"nivel": "D", "titulo": f"Nivel D · {sum(d2.values())} equipos",
              "items": [f"Norte {d2['NORTE']} · Centro {d2['CENTRO']} · Sur {s2a}+{s2b} (2 subzonas) · Oeste {d2['OESTE']}",
-                       "Ida y vuelta: zonas de 11 = 22 fechas (con 7 semanas dobles), de 10 = 20, de 9 = 18 (6/8 al 12/11)",
-                       "Semana de reprogramación 15 al 19/11",
-                       "Playoff: 4 mejores por región (Sur: 2 por subzona), 22/11 al 17/12",
+                       "Ida y vuelta: zonas de 11 = 22 fechas (con 8 semanas dobles), de 10 = 20, de 9 = 18 (6/8 al 5/11)",
+                       "Semana de reprogramación 8 al 12/11",
+                       "Playoff: 4 mejores por región (Sur: 2 por subzona), 15/11 al 10/12",
                        "Finalistas → Nivel C"]},
         ],
         "eventos": f2,
@@ -2038,10 +2127,10 @@ function renderPlayoffs(esq) {
     </div>`;
   host.innerHTML = `<div class="po-head">
       <h3>Segunda Fase · Playoffs por nivel</h3>
-      <p>Niveles B, C y D. Los 4 mejores de cada región de la fase regular ingresan a estos cuadros. Cada llave se juega en una semana (lunes y miércoles; viernes si hace falta): B y C del 15/11 al 10/12, D del 22/11 al 17/12.</p>
+      <p>Liga Metropolitana – Prefederal y Niveles B, C y D. Cada llave se juega en una semana (lunes y miércoles; viernes si hace falta). Niveles B, C y D: 15/11 al 10/12. Liga Metropolitana: Play In 17/11, llaves del 22/11 al 17/12 y Superfinal el 22/12.</p>
     </div>` + cuadros.map(c => `
     <div class="po-card">
-      <h4><span class="tag ${tagClass(c.nivel)}">Nivel ${esc(c.nivel)}</span> ${esc(c.titulo)}</h4>
+      <h4><span class="tag ${tagClass(c.nivel)}">${c.nivel === "METRO" ? "Liga Metropolitana" : "Nivel " + esc(c.nivel)}</span> ${esc(c.titulo)}</h4>
       <p class="po-lead">${esc(c.lead)}</p>
       <span class="po-dest">${esc(c.destino)}</span>
       <div class="po-bracket">
@@ -2051,7 +2140,7 @@ function renderPlayoffs(esq) {
           <div class="po-matches">${(r.partidos || []).map(m => match(m, r)).join("")}</div>
         </div>`).join("")}
       </div>
-      <p class="po-note">Cruces del Final Four como en 2026 (Sur–Centro y Oeste–Norte). Formato de las series a definir.</p>
+      <p class="po-note">${esc(c.nota || "Los 4 mejores de cada región; cruces del Final Four como en 2026 (Sur–Centro y Oeste–Norte). Series a 3 juegos: lunes y miércoles, viernes si hace falta.")}</p>
     </div>`).join("");
 }
 

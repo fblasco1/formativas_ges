@@ -74,7 +74,9 @@ REGLAS_OPCION2 = {
             "Estas series de ascenso y permanencia se juegan al cierre de la Primera Fase "
             "(antes del receso de invierno), porque en la segunda mitad chocarían con los Playoff. "
             "Segunda Fase (agosto a diciembre): sin duelos de permanencia; Liga Metropolitana – "
-            "Prefederal de 48 equipos y fase regular + Playoff en los Niveles B, C y D."
+            "Prefederal de 48 equipos (4 zonas de 12; llaves Norte–Oeste y Centro–Sur con Play In a "
+            "1 juego, series a 3 juegos, Superfinal a juego único en cancha neutral y Playoff "
+            "Reubicación) y fase regular + Playoff en los Niveles B, C y D."
         ),
     },
     "playoffs": (
