@@ -195,7 +195,7 @@ ESQUEMA_FORMATO = {
             "nombre": "Fase 1",
             "hint": "Marzo a julio · cierra antes del receso de invierno",
             "items": [
-                "26/2 al 8/7 (con semana de reprogramación previa a las series)",
+                "5/3 al 16/7 (con semana de reprogramación previa a las series)",
                 "Zonas por región · 14 fechas (zonas de 8)",
                 "Series 1-1-1 de ascenso y permanencia al cierre (lun · mié · vie)",
             ],
@@ -663,18 +663,18 @@ RECESO_INVIERNO_2027 = ("2027-07-19", "2027-07-30")
 
 # Fase 1: fechas 1 a 14 (zonas de 8) un partido por semana, viernes (mié 31/3 por Malvinas).
 CAL_F1_FECHAS = [
-    "2027-02-26", "2027-03-05", "2027-03-12", "2027-03-19", "2027-03-31", "2027-04-09",
-    "2027-04-16", "2027-04-23", "2027-04-30", "2027-05-07", "2027-05-14", "2027-05-21",
-    "2027-05-28", "2027-06-04",
+    "2027-03-05", "2027-03-12", "2027-03-19", "2027-03-31", "2027-04-09", "2027-04-16",
+    "2027-04-23", "2027-04-30", "2027-05-07", "2027-05-14", "2027-05-21", "2027-05-28",
+    "2027-06-04", "2027-06-11",
 ]
 # Semanas de reprogramación: siempre ANTES de las series/Playoff de cada nivel.
-CAL_F1_REPROG_ABC = ("2027-06-07", "2027-06-11")   # Metro · B · C, antes de las series
-CAL_F1_REPROG_D = ("2027-06-21", "2027-06-25")     # Nivel D, antes de la final de Sur
-CAL_F1_SERIES_A = ["2027-06-14", "2027-06-16", "2027-06-18"]    # Metro↔B y B↔C (lun·mié·vie)
+CAL_F1_REPROG_ABC = ("2027-06-21", "2027-06-25")   # Metro · B · C, antes de las series
+CAL_F1_REPROG_D = ("2027-06-28", "2027-07-02")     # Nivel D, antes de la final de Sur
+CAL_F1_SERIES_A = ["2027-06-28", "2027-06-30", "2027-07-02"]    # Metro↔B y B↔C (lun·mié·vie)
 # Nivel D, zonas de 9 (fechas 15 a 18): dos semanas dobles (mié + vie).
-CAL_F1_D9_DOBLES = [("2027-06-09", "2027-06-11"), ("2027-06-16", "2027-06-18")]
-CAL_F1_FINAL_D = ["2027-06-28", "2027-06-30", "2027-07-02"]     # final D Sur (lun·mié·vie)
-CAL_F1_SERIES_C = ["2027-07-05", "2027-07-07", "2027-07-08"]    # C↔D (vie 9/7 feriado → jue 8)
+CAL_F1_D9_DOBLES = [("2027-06-16", "2027-06-18"), ("2027-06-23", "2027-06-25")]
+CAL_F1_FINAL_D = ["2027-07-05", "2027-07-07", "2027-07-08"]     # final D Sur (vie 9/7 feriado → jue 8)
+CAL_F1_SERIES_C = ["2027-07-12", "2027-07-14", "2027-07-16"]    # C↔D (lun·mié·vie)
 
 # Fase 2 (agosto a diciembre). Cada semana: (miércoles, viernes). Semana 16: solo miércoles
 # (el sábado 20/11 es feriado con traslado a confirmar).
@@ -781,12 +781,12 @@ def _calendario_2027(niveles_ui: list) -> dict:
         f1.append(_cal_row(
             f, "serie", f"Final Nivel D Sur 1-1-1 · partido {k}", "Nivel D (Sur)",
             "Los 1º de cada subzona definen el ascenso a C; el perdedor juega la serie vs C."
-            + (" Solo si hace falta." if k == 3 else "")))
+            + (" Solo si hace falta (viernes 9/7 es feriado: se juega el jueves 8/7)." if k == 3 else "")))
     for k, f in enumerate(CAL_F1_SERIES_C, 1):
         f1.append(_cal_row(
             f, "serie", f"Series 1-1-1 · partido {k}", "C ↔ D",
             "Ascenso y permanencia: C 4º–5º vs D 2º–3º (Sur: mejor 2º y perdedor de la final)."
-            + (" Solo si hace falta (viernes 9/7 es feriado)." if k == 3 else "")))
+            + (" Solo si hace falta." if k == 3 else "")))
     f1.append(_cal_row(CAL_F1_REPROG_ABC[0], "reserva", "Semana de reprogramación", "Metro · B · C",
                        "Partidos suspendidos o postergados, antes de las series de ascenso y permanencia.",
                        hasta=CAL_F1_REPROG_ABC[1]))
@@ -880,22 +880,22 @@ def _calendario_2027(niveles_ui: list) -> dict:
     fase1 = {
         "titulo": "Cómo se juega la Fase 1",
         "lead": (
-            "Del viernes 26/2 al jueves 8/7, con una semana de reprogramación antes de las series de cada nivel. "
+            "Del viernes 5/3 al viernes 16/7, con una semana de reprogramación antes de las series de cada nivel. "
             "Termina antes del receso de invierno (19 al 30/7)."
         ),
         "formatos": [
             {"nivel": "METRO", "titulo": "Metro · B · C",
              "items": ["4 zonas de 8 por nivel (una por región)",
-                       "Todos contra todos, ida y vuelta: 14 fechas, una por semana (26/2 al 4/6)",
-                       "Semana de reprogramación 7 al 11/6",
-                       "Series de ascenso y permanencia 14 al 18/6 (lun · mié · vie si hace falta)"]},
+                       "Todos contra todos, ida y vuelta: 14 fechas, una por semana (5/3 al 11/6)",
+                       "Semana de reprogramación 21 al 25/6",
+                       "Series de ascenso y permanencia 28/6 al 2/7 (lun · mié · vie si hace falta)"]},
             {"nivel": "D", "titulo": "Nivel D",
              "items": [f"Norte {d_f1['NORTE']} · Centro {d_f1['CENTRO']} · Sur {sur_a}+{sur_b} (2 subzonas) · Oeste {d_f1['OESTE']}",
-                       "Zonas de 8: 14 fechas (hasta el 4/6)",
+                       "Zonas de 8: 14 fechas (hasta el 11/6)",
                        "Zonas de 9: 18 fechas; las fechas 15 a 18 se juegan en 2 semanas dobles "
-                       "(9 y 11/6, 16 y 18/6)",
-                       "Semana de reprogramación 21 al 25/6",
-                       "Final de D Sur 28/6 al 2/7; series C ↔ D 5 al 8/7"]},
+                       "(16 y 18/6, 23 y 25/6)",
+                       "Semana de reprogramación 28/6 al 2/7",
+                       "Final de D Sur 5 al 8/7; series C ↔ D 12 al 16/7"]},
         ],
         "eventos": f1,
     }
