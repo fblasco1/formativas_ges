@@ -698,13 +698,13 @@ CAL_F2_PO_BC = [
 CAL_F2_PO_D = CAL_F2_PO_BC
 # Liga Metropolitana – Prefederal: Play In a 1 juego; luego series a 3 juegos por llave.
 CAL_F2_PO_METRO = {
-    "play_in": "2027-11-17",
-    "octavos": ("2027-11-22", "2027-11-24", "2027-11-26"),
-    "cuartos": ("2027-11-29", "2027-12-01", "2027-12-03"),
-    "semis": ("2027-12-06", "2027-12-09", "2027-12-10"),
-    "final": ("2027-12-13", "2027-12-15", "2027-12-17"),
-    "reub": ("2027-11-29", "2027-12-01", "2027-12-03"),
-    "superfinal": "2027-12-22",
+    "play_in": "2027-11-12",   # viernes, cierra la semana de reprogramación (lun a jue)
+    "octavos": ("2027-11-15", "2027-11-17", "2027-11-19"),
+    "cuartos": ("2027-11-22", "2027-11-24", "2027-11-26"),
+    "reub": ("2027-11-22", "2027-11-24", "2027-11-26"),
+    "semis": ("2027-11-29", "2027-12-01", "2027-12-03"),
+    "final": ("2027-12-06", "2027-12-09", "2027-12-10"),
+    "superfinal": "2027-12-15",
 }
 
 
@@ -843,7 +843,7 @@ def _calendario_2027(niveles_ui: list) -> dict:
     f2 += [
         _cal_row(CAL_F2_PO_METRO["play_in"], "playoff", "Play In", "Liga Metropolitana",
                  "1 juego en cancha del mejor ubicado: 5º–12º de cada zona (5º vs 12º, 6º vs 11º, "
-                 "7º vs 10º, 8º vs 9º). Pasan 4 por zona = 8 por llave. Viernes 19/11 de reserva."),
+                 "7º vs 10º, 8º vs 9º). Pasan 4 por zona = 8 por llave. Si se posterga, sábado 13/11."),
         _trio(CAL_F2_PO_METRO["octavos"], "Octavos de final · series a 3 juegos", "Liga Metropolitana",
               "Llaves Norte–Oeste y Centro–Sur: 8 por tabla (1º–4º de cada zona) + 8 ganadores del "
               "Play In = 16 por llave."),
@@ -857,7 +857,8 @@ def _calendario_2027(niveles_ui: list) -> dict:
                  "Juego único en cancha neutral: campeón Norte–Oeste vs campeón Centro–Sur."),
         _cal_row(CAL_F2_REPROG[0], "reserva", "Semana de reprogramación",
                  "Liga Metropolitana · B · C · D",
-                 "Partidos suspendidos o postergados, antes del Play In y de los Playoff.",
+                 "Partidos suspendidos o postergados, antes del Play In y de los Playoff. "
+                 "En Liga Metropolitana llega hasta el jueves 11/11: el viernes 12/11 se juega el Play In.",
                  hasta=CAL_F2_REPROG[1]),
         _cal_row("2027-08-16", "feriado", "San Martín (lunes)", "", "Sin partidos ese día."),
         _cal_row("2027-10-11", "feriado", "Diversidad Cultural (lunes)", "", "Sin partidos ese día."),
@@ -916,13 +917,13 @@ def _calendario_2027(niveles_ui: list) -> dict:
             {"nivel": "METRO", "titulo": "Liga Metropolitana – Prefederal · 48 equipos",
              "items": ["24 de FeBAMBA + 24 que bajan de Liga Federal",
                        "4 zonas de 12, ida y vuelta: 22 fechas (6/8 al 5/11), con 8 semanas dobles (mié + vie)",
-                       "Semana de reprogramación 8 al 12/11",
+                       "Reprogramación del 8 al 11/11 (lun a jue)",
                        "2 llaves: Norte–Oeste y Centro–Sur (24 equipos cada una)",
-                       "Play In 17/11: 1 juego en cancha del mejor ubicado (5º–12º de cada zona)",
+                       "Play In viernes 12/11: 1 juego en cancha del mejor ubicado (5º–12º de cada zona)",
                        "Por llave: 8 por tabla + 8 ganadores del Play In; octavos, cuartos, semis y "
-                       "final a 3 juegos (22/11 al 17/12)",
-                       "Superfinal: juego único en cancha neutral (22/12)",
-                       "Playoff Reubicación a 3 juegos: los 16 perdedores de octavos (29/11 al 3/12)",
+                       "final a 3 juegos (15/11 al 10/12)",
+                       "Superfinal: juego único en cancha neutral (miércoles 15/12)",
+                       "Playoff Reubicación a 3 juegos: los 16 perdedores de octavos (22 al 26/11)",
                        "24 a Liga Federal 2028: 16 ganadores de octavos + 8 de la Reubicación"]},
             {"nivel": "B", "titulo": "Nivel B · 32 equipos",
              "items": ["4 zonas de 8, ida y vuelta: 14 fechas, una por semana (6/8 al 5/11)",
@@ -2127,7 +2128,7 @@ function renderPlayoffs(esq) {
     </div>`;
   host.innerHTML = `<div class="po-head">
       <h3>Segunda Fase · Playoffs por nivel</h3>
-      <p>Liga Metropolitana – Prefederal y Niveles B, C y D. Cada llave se juega en una semana (lunes y miércoles; viernes si hace falta). Niveles B, C y D: 15/11 al 10/12. Liga Metropolitana: Play In 17/11, llaves del 22/11 al 17/12 y Superfinal el 22/12.</p>
+      <p>Liga Metropolitana – Prefederal y Niveles B, C y D. Cada llave se juega en una semana (lunes y miércoles; viernes si hace falta). Niveles B, C y D: 15/11 al 10/12. Liga Metropolitana: Play In 12/11, llaves del 15/11 al 10/12 y Superfinal el 15/12.</p>
     </div>` + cuadros.map(c => `
     <div class="po-card">
       <h4><span class="tag ${tagClass(c.nivel)}">${c.nivel === "METRO" ? "Liga Metropolitana" : "Nivel " + esc(c.nivel)}</span> ${esc(c.titulo)}</h4>
