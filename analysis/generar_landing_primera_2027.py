@@ -17,6 +17,7 @@ import hashlib
 import json
 import os
 import sys
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -184,30 +185,29 @@ def _p(pid, pos, frm, to, destino, cls, stake, cruce=None, **extra):
 ESQUEMA_FORMATO = {
     "titulo": "Esquema Fase 1 → Fase 2",
     "resumen": (
-        "Tocá Fase 2 y un cruce: se pintan los puestos que lo juegan. "
-        "El de abajo siempre juega por ASCENSO; el de arriba por permanencia. "
-        "El desarrollo de cada fase está pendiente de definición."
+        "Fase 1: cómo se juega, calendario y cruces de cierre (tocá un cruce para pintar "
+        "los puestos que lo juegan; el de abajo juega por ASCENSO, el de arriba por permanencia). "
+        "Fase 2: la segunda mitad del año, cómo queda cada nivel y los Playoff."
     ),
     "fases": [
         {
             "id": "f1",
             "nombre": "Fase 1",
-            "hint": "Por región · se define la tabla",
+            "hint": "Marzo a julio · cierra antes del receso de invierno",
             "items": [
-                "Metro: 4 regiones × 8",
-                "Niveles B y C: 4×8",
-                "Nivel D: 43 · Sur en 2 subzonas",
+                "12/3 al 2/7 (reserva hasta el 16/7)",
+                "Zonas por región · 14 fechas (zonas de 8)",
+                "Series 1-1-1 de ascenso y permanencia al cierre",
             ],
         },
         {
             "id": "f2",
             "nombre": "Fase 2",
-            "hint": "Cómo quedan los equipos tras ascensos y descensos",
+            "hint": "Agosto a noviembre · Liga Metropolitana 48 + Playoff",
             "items": [
-                "1º–4º Metro → Prefederal (24 + 24 de Liga Federal)",
-                "1º de C y 1º de D ascienden directo",
-                "Series de ascenso y permanencia entre niveles",
-                "7º–8º de Metro y 6º–8º de B y C descienden",
+                "Liga Metropolitana – Prefederal: 48 equipos desde el 6/8",
+                "Niveles B, C y D: fase regular + Playoff",
+                "Sin duelos de permanencia (chocan con los Playoff)",
             ],
         },
     ],
@@ -558,6 +558,239 @@ def _grupos_esquema(nivel_ui: dict, *, opcion_id: str) -> list:
     return out
 
 
+_DIAS_ES = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"]
+
+# Feriados 2027 (fuente: calendario oficial; los días no laborables turísticos de 2027
+# todavía no fueron fijados por decreto y el traslado del 20/11 está por confirmarse).
+FERIADOS_2027 = [
+    ("2027-02-08", "Carnaval"),
+    ("2027-02-09", "Carnaval"),
+    ("2027-03-24", "Día de la Memoria"),
+    ("2027-03-25", "Jueves Santo (no laborable)"),
+    ("2027-03-26", "Viernes Santo"),
+    ("2027-04-02", "Día de Malvinas"),
+    ("2027-05-25", "Revolución de Mayo"),
+    ("2027-06-20", "Paso a la Inmortalidad de Belgrano"),
+    ("2027-06-21", "Güemes (trasladado del 17/6)"),
+    ("2027-07-09", "Día de la Independencia"),
+    ("2027-08-16", "San Martín (trasladado del 17/8)"),
+    ("2027-10-11", "Diversidad Cultural (trasladado del 12/10)"),
+    ("2027-11-20", "Soberanía Nacional (sábado; traslado a confirmar)"),
+    ("2027-12-08", "Inmaculada Concepción"),
+]
+RECESO_INVIERNO_2027 = ("2027-07-19", "2027-07-30")
+
+# Fase 1: 18 fechas (mié/vie 21:30). Zonas de 8 → 14 fechas; zonas de 9 → 18.
+CAL_F1_REGULAR = [
+    "2027-03-12", "2027-03-19", "2027-04-09", "2027-04-14", "2027-04-16", "2027-04-21",
+    "2027-04-23", "2027-04-28", "2027-04-30", "2027-05-05", "2027-05-07", "2027-05-12",
+    "2027-05-14", "2027-05-19", "2027-05-21", "2027-05-28", "2027-06-04", "2027-06-11",
+]
+CAL_F1_SERIES_A = ["2027-05-28", "2027-06-04", "2027-06-11"]   # Metro↔B y B↔C
+CAL_F1_FINAL_D = ["2027-06-16", "2027-06-18", "2027-06-23"]     # final D Sur
+CAL_F1_SERIES_C = ["2027-06-25", "2027-06-30", "2027-07-02"]    # C↔D
+CAL_F1_RESERVA = ["2027-07-07", "2027-07-14", "2027-07-16"]
+
+# Fase 2 (agosto a noviembre).
+CAL_F2_METRO = [  # 22 fechas, Liga Metropolitana – Prefederal (48 equipos)
+    "2027-08-06", "2027-08-11", "2027-08-13", "2027-08-20", "2027-08-25", "2027-08-27",
+    "2027-09-01", "2027-09-03", "2027-09-10", "2027-09-15", "2027-09-17", "2027-09-22",
+    "2027-09-24", "2027-10-01", "2027-10-06", "2027-10-08", "2027-10-15", "2027-10-20",
+    "2027-10-22", "2027-10-27", "2027-10-29", "2027-11-05",
+]
+CAL_F2_BC = [  # 14 fechas, zonas de 8
+    "2027-08-13", "2027-08-20", "2027-08-27", "2027-09-03", "2027-09-08", "2027-09-10",
+    "2027-09-17", "2027-09-22", "2027-09-24", "2027-10-01", "2027-10-06", "2027-10-08",
+    "2027-10-15", "2027-10-22",
+]
+CAL_F2_D = [  # hasta 22 fechas (zonas de 11)
+    "2027-08-06", "2027-08-11", "2027-08-13", "2027-08-18", "2027-08-20", "2027-08-25",
+    "2027-08-27", "2027-09-01", "2027-09-03", "2027-09-08", "2027-09-10", "2027-09-15",
+    "2027-09-17", "2027-09-22", "2027-09-24", "2027-09-29", "2027-10-01", "2027-10-06",
+    "2027-10-08", "2027-10-13", "2027-10-15", "2027-10-20",
+]
+
+
+def _cal_row(fecha: str, tipo: str, titulo: str, niveles: str = "", detalle: str = "",
+             hasta: str | None = None) -> dict:
+    d0 = date.fromisoformat(fecha)
+    r = {
+        "fecha": fecha,
+        "dia": _DIAS_ES[d0.weekday()],
+        "tipo": tipo,
+        "titulo": titulo,
+        "niveles": niveles,
+        "detalle": detalle,
+    }
+    if hasta:
+        r["hasta"] = hasta
+        r["dia_hasta"] = _DIAS_ES[date.fromisoformat(hasta).weekday()]
+    return r
+
+
+def _fecha_larga(iso: str) -> str:
+    d0 = date.fromisoformat(iso)
+    return f"{d0.day}/{d0.month}"
+
+
+def _calendario_2027(niveles_ui: list) -> dict:
+    """Calendario tentativo 2027: Fase 1 (marzo–julio) y Fase 2 (agosto–noviembre)."""
+    by_id = {n["id"]: n for n in niveles_ui}
+    d_pr = (by_id.get("D") or {}).get("por_region") or {}
+    regs = ("NORTE", "CENTRO", "SUR", "OESTE")
+
+    # ---------------- Fase 1 ----------------
+    f1: list = []
+    for i, f in enumerate(CAL_F1_REGULAR, 1):
+        if i <= 14:
+            niv = "Metro · B · C · D"
+        else:
+            niv = "Nivel D (zonas de 9)"
+        det = ""
+        if i == 1:
+            det = "Inicio de la Primera Fase."
+        elif i == 14:
+            det = "Cierra la fase regular de las zonas de 8 (Metro, B, C y D)."
+        elif i == 18:
+            det = "Cierra la fase regular del Nivel D (zonas de 9)."
+        f1.append(_cal_row(f, "regular", f"Fecha {i}", niv, det))
+    f1 += [
+        _cal_row("2027-03-24", "libre", "Semana Santa · sin fecha", "",
+                 "Feriados 24/3 y 26/3 y Jueves Santo 25/3.", hasta="2027-03-28"),
+        _cal_row("2027-04-02", "libre", "Día de Malvinas · sin fecha", "",
+                 "Fin de semana largo 2 al 4/4.", hasta="2027-04-04"),
+        _cal_row("2027-05-25", "feriado", "Revolución de Mayo (martes)", "", "Sin partidos ese día."),
+        _cal_row("2027-06-19", "feriado", "Fin de semana largo Belgrano/Güemes", "",
+                 "Sin partidos sáb 19 a lun 21.", hasta="2027-06-21"),
+        _cal_row("2027-07-09", "libre", "Día de la Independencia · sin fecha", "",
+                 "Fin de semana largo 9 al 11/7.", hasta="2027-07-11"),
+    ]
+    for k, f in enumerate(CAL_F1_SERIES_A, 1):
+        f1.append(_cal_row(
+            f, "serie", f"Series 1-1-1 · partido {k}", "Metro ↔ B · B ↔ C",
+            "Ascenso y permanencia: Metro 5º–6º vs B 1º–2º; B 4º–5º vs C 2º–3º."))
+    for k, f in enumerate(CAL_F1_FINAL_D, 1):
+        f1.append(_cal_row(
+            f, "serie", f"Final Nivel D Sur 1-1-1 · partido {k}", "Nivel D (Sur)",
+            "Los 1º de cada subzona definen el ascenso a C; el perdedor juega la serie vs C."))
+    for k, f in enumerate(CAL_F1_SERIES_C, 1):
+        f1.append(_cal_row(
+            f, "serie", f"Series 1-1-1 · partido {k}", "C ↔ D",
+            "Ascenso y permanencia: C 4º–5º vs D 2º–3º (Sur: mejor 2º y perdedor de la final)."))
+    for f in CAL_F1_RESERVA:
+        f1.append(_cal_row(f, "reserva", "Fecha de reprogramación", "Todos",
+                           "Reserva para partidos suspendidos o postergados."))
+    f1.append(_cal_row(RECESO_INVIERNO_2027[0], "receso", "Receso de invierno (CABA)", "",
+                       "La Provincia de Buenos Aires aún no publicó su calendario 2027.",
+                       hasta=RECESO_INVIERNO_2027[1]))
+    f1.sort(key=lambda r: (r["fecha"], r["tipo"]))
+
+    # ---------------- Fase 2 ----------------
+    por_fecha: dict = {}
+
+    def _put(slots: list, etiqueta: str) -> None:
+        for n, f in enumerate(slots, 1):
+            por_fecha.setdefault(f, []).append(f"{etiqueta} · fecha {n}")
+
+    _put(CAL_F2_METRO, "Liga Metropolitana – Prefederal")
+    _put(CAL_F2_BC, "Niveles B y C")
+    _put(CAL_F2_D, "Nivel D")
+    f2: list = []
+    for f, parts in por_fecha.items():
+        det = ""
+        if f == CAL_F2_D[0]:
+            det = "Inicio de la Segunda Fase."
+        f2.append(_cal_row(f, "regular", " · ".join(parts), "", det))
+    f2 += [
+        _cal_row("2027-08-16", "feriado", "San Martín (lunes)", "", "Sin partidos ese día."),
+        _cal_row("2027-10-11", "feriado", "Diversidad Cultural (lunes)", "", "Sin partidos ese día."),
+        _cal_row("2027-11-20", "feriado", "Soberanía Nacional (sábado)", "",
+                 "Traslado a confirmar (viernes 19 o lunes 22)."),
+        _cal_row("2027-10-27", "playoff", "Octavos de final", "B · C · D",
+                 "Por región: 1º vs 4º y 2º vs 3º.", hasta="2027-10-29"),
+        _cal_row("2027-11-03", "playoff", "Cuartos de final · Final regional", "B · C · D",
+                 "Los 2 finalistas de cada región ascienden.", hasta="2027-11-05"),
+        _cal_row("2027-11-10", "playoff", "Semifinales · Final Four", "B · C · D",
+                 "Campeones regionales: Sur–Centro y Oeste–Norte.", hasta="2027-11-12"),
+        _cal_row("2027-11-19", "playoff", "Final", "B · C · D", "Campeón de cada nivel."),
+        _cal_row("2027-11-11", "playoff", "Play In", "Liga Metropolitana",
+                 "Un partido; clasifican los 8 mejores de cada zona de 12."),
+        _cal_row("2027-11-13", "playoff", "Play Off 1", "Liga Metropolitana", "", hasta="2027-11-17"),
+        _cal_row("2027-11-19", "playoff", "Play Off 2", "Liga Metropolitana", "", hasta="2027-11-28"),
+        _cal_row("2027-11-22", "playoff", "Cruce 17 a 32", "Liga Metropolitana",
+                 "Un partido; define 8 de los 24 clasificados a Liga Federal 2028."),
+    ]
+    f2.sort(key=lambda r: (r["fecha"], r["tipo"]))
+
+    # ---------------- Formatos ----------------
+    d_f1 = {r: int(d_pr.get(r) or 0) for r in regs}
+    sur_f1 = d_f1.get("SUR", 0)
+    sur_a, sur_b = (sur_f1 + 1) // 2, sur_f1 // 2
+    d2 = {r: int(d_pr.get(r) or 0) + 2 for r in regs}
+    sur2 = d2.get("SUR", 0)
+    s2a, s2b = (sur2 + 1) // 2, sur2 // 2
+
+    fase1 = {
+        "titulo": "Cómo se juega la Fase 1",
+        "lead": (
+            "Del viernes 12/3 al viernes 2/7; fechas de reprogramación hasta el viernes 16/7. "
+            "Termina antes del receso de invierno (19 al 30/7)."
+        ),
+        "formatos": [
+            {"nivel": "METRO", "titulo": "Metro · B · C",
+             "items": ["4 zonas de 8 por nivel (una por región)",
+                       "Todos contra todos, ida y vuelta: 14 fechas (12/3 al 19/5)"]},
+            {"nivel": "D", "titulo": "Nivel D",
+             "items": [f"Norte {d_f1['NORTE']} · Centro {d_f1['CENTRO']} · Sur {sur_a}+{sur_b} (2 subzonas) · Oeste {d_f1['OESTE']}",
+                       "Zonas de 8: 14 fechas; zonas de 9: 18 fechas (hasta el 11/6)"]},
+            {"nivel": "CIERRE", "titulo": "Cierre: ascensos y permanencias",
+             "items": ["Series de 3 partidos (1-1-1): Metro ↔ B y B ↔ C del 28/5 al 11/6",
+                       "Final de D Sur del 16 al 23/6 y series C ↔ D del 25/6 al 2/7",
+                       "Se juegan acá porque en la segunda mitad chocarían con los Playoff"]},
+        ],
+        "eventos": f1,
+    }
+    fase2 = {
+        "titulo": "Cómo se juega la Fase 2",
+        "lead": (
+            "De agosto a noviembre. La Liga Metropolitana arranca el 6/8 (en 2026 arrancó el 19/8) "
+            "para repartir la carga de partidos. No hay duelos de permanencia: ya se resolvieron al "
+            "cierre de la Fase 1 y chocarían con los Playoff."
+        ),
+        "formatos": [
+            {"nivel": "METRO", "titulo": "Liga Metropolitana – Prefederal · 48 equipos",
+             "items": ["24 de FeBAMBA + 24 que bajan de Liga Federal (esquema actual)",
+                       "4 zonas de 12, ida y vuelta: 22 fechas (6/8 al 5/11)",
+                       "Play In, Play Off 1, Play Off 2 y cruce 17 a 32 (11 al 28/11)",
+                       "24 clasifican a Liga Federal 2028"]},
+            {"nivel": "B", "titulo": "Nivel B · 32 equipos",
+             "items": ["4 zonas de 8, ida y vuelta: 14 fechas (13/8 al 22/10)",
+                       "Playoff entre los 4 mejores de cada región (27/10 al 19/11)",
+                       "Finalistas → Liga Metropolitana 2028"]},
+            {"nivel": "C", "titulo": "Nivel C · 32 equipos",
+             "items": ["4 zonas de 8, ida y vuelta: 14 fechas (13/8 al 22/10)",
+                       "Playoff entre los 4 mejores de cada región (27/10 al 19/11)",
+                       "Finalistas → Nivel B"]},
+            {"nivel": "D", "titulo": f"Nivel D · {sum(d2.values())} equipos",
+             "items": [f"Norte {d2['NORTE']} · Centro {d2['CENTRO']} · Sur {s2a}+{s2b} (2 subzonas) · Oeste {d2['OESTE']}",
+                       "Ida y vuelta: zonas de 11 = 22 fechas, de 10 = 20, de 9 = 18 (6/8 al 20/10)",
+                       "Playoff: 4 mejores por región (Sur: 2 por subzona), 27/10 al 19/11",
+                       "Finalistas → Nivel C"]},
+        ],
+        "eventos": f2,
+    }
+    return {
+        "feriados": [{"fecha": f, "nombre": n} for f, n in FERIADOS_2027],
+        "receso_invierno": {"desde": RECESO_INVIERNO_2027[0], "hasta": RECESO_INVIERNO_2027[1]},
+        "nota": (
+            "Fechas tentativas, partidos mayormente vie/mié 21:30. Feriados 2027 según calendario "
+            "oficial; los días no laborables turísticos 2027 aún no fueron fijados."
+        ),
+        "fase1": fase1,
+        "fase2": fase2,
+    }
+
+
 def _esquema_ui(esquema: dict, niveles_ui: list, *, opcion_id: str) -> dict:
     by_id = {n["id"]: n for n in niveles_ui}
     bloques = []
@@ -581,6 +814,7 @@ def _esquema_ui(esquema: dict, niveles_ui: list, *, opcion_id: str) -> dict:
         "cruces": esquema.get("cruces") or [],
         "bloques": bloques,
         "playoffs": _playoff_cuadros(),
+        "calendario": _calendario_2027(niveles_ui),
     }
 
 
@@ -1058,7 +1292,44 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
     .esq-view-f2 .esq-f2-only { display: block; }
     .esq-view-f1 .esq-slot.oculto-f1 { display: none; }
     .esq-view-f2 .esq-grupos-wrap { display: none; }
-    #esq-cruces.is-hidden { display: none; }
+    #esq-cruces.is-hidden, #esq-legend.is-hidden { display: none; }
+    .cal-panel { margin: 14px 0 18px; }
+    .cal-head h3 { margin: 0 0 4px; font-size: 20px; }
+    .cal-head p { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; }
+    .cal-formatos {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px; margin-bottom: 14px;
+    }
+    .cal-fmt {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px;
+    }
+    .cal-fmt h4 { margin: 0 0 6px; font-size: 14px; }
+    .cal-fmt ul { margin: 0; padding-left: 1.1rem; color: var(--muted); font-size: 12.5px; }
+    .cal-fmt li { margin-bottom: 3px; }
+    .cal-wrap {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+      overflow: auto; max-height: 520px;
+    }
+    .cal-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .cal-table th {
+      position: sticky; top: 0; background: #f1f5f9; text-align: left; padding: 8px 10px;
+      font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: #475569;
+    }
+    .cal-table td { padding: 6px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+    .cal-table td.cal-d { white-space: nowrap; font-weight: 600; }
+    .cal-table td.cal-n { color: var(--muted); }
+    .cal-table tr.cal-mes td {
+      background: #e2e8f0; font-weight: 700; font-size: 11.5px; text-transform: uppercase;
+      letter-spacing: .05em; color: #334155;
+    }
+    .cal-table tr.t-feriado td, .cal-table tr.t-libre td { background: #f8fafc; color: #64748b; }
+    .cal-table tr.t-receso td { background: #dbeafe; color: #1e3a8a; font-weight: 600; }
+    .cal-table tr.t-serie td { background: #fff7ed; }
+    .cal-table tr.t-serie td.cal-t { color: #c2410c; font-weight: 600; }
+    .cal-table tr.t-playoff td { background: #ecfdf5; }
+    .cal-table tr.t-playoff td.cal-t { color: #047857; font-weight: 600; }
+    .cal-table tr.t-reserva td { color: #64748b; font-style: italic; }
+    .cal-nota { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
     .esq-playoffs { margin-top: 28px; }
     .esq-playoffs.is-hidden { display: none; }
     .po-head h3 { font-family: var(--font-display, inherit); margin: 0 0 4px; font-size: 20px; }
@@ -1316,7 +1587,8 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
       <h2 class="sec-title" id="esq-title">Esquema Fase 1 → Fase 2</h2>
       <p class="sec-lead" id="esq-lead"></p>
       <div class="fase-tabs" id="fase-tabs" role="tablist" aria-label="Fases"></div>
-      <div class="esq-legend">
+      <div id="esq-cal" class="cal-panel"></div>
+      <div class="esq-legend" id="esq-legend">
         <span class="leg ascenso">Por ASCENSO</span>
         <span class="leg permanencia">Por PERMANENCIA</span>
         <span class="leg continua">Continúa / directo</span>
@@ -1519,7 +1791,7 @@ function slotMatchesPos(slot, orden, zd) {
 function slotFor(bloque, ord, zd, hotSlots) {
   const cands = ((bloque && bloque.puestos) || []).filter(p => slotMatchesPos(p, ord, zd));
   if (!cands.length) return null;
-  if (esqFase === "f2" && hotSlots && hotSlots.size) {
+  if (esqFase === "f1" && hotSlots && hotSlots.size) {
     const hot = cands.find(p => hotSlots.has(p.id));
     if (hot) return hot;
   }
@@ -1538,9 +1810,12 @@ function paintEsquema() {
   host.classList.toggle("esq-view-f1", esqFase === "f1");
   host.classList.toggle("esq-view-f2", esqFase === "f2");
   const crucesHost = document.getElementById("esq-cruces");
-  crucesHost.classList.toggle("is-hidden", esqFase !== "f2");
+  crucesHost.classList.toggle("is-hidden", esqFase !== "f1");
+  const legend = document.getElementById("esq-legend");
+  if (legend) legend.classList.toggle("is-hidden", esqFase !== "f1");
   const poHost = document.getElementById("esq-playoffs");
   if (poHost) poHost.classList.toggle("is-hidden", esqFase !== "f2");
+  renderCalendario(esq);
 
   document.querySelectorAll("#fase-tabs .fase-tab").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.fase === esqFase);
@@ -1550,7 +1825,7 @@ function paintEsquema() {
   });
 
   const detail = document.getElementById("esq-detail");
-  if (esqFase === "f2" && cruce) {
+  if (esqFase === "f1" && cruce) {
     let html = `<b>${esc(cruce.titulo)}</b> · ${esc(cruce.formato || "")}`;
     if (cruce.abajo && cruce.arriba) {
       html += `<div style="margin-top:8px">Arriba: <b>${esc(cruce.arriba.label)}</b> — ${esc(cruce.arriba.enjuego)}. `;
@@ -1562,10 +1837,10 @@ function paintEsquema() {
     detail.classList.add("show");
   } else {
     detail.classList.remove("show");
-    detail.innerHTML = esqFase === "f2"
-      ? "Elegí un cruce para pintar los puestos que juegan."
+    detail.innerHTML = esqFase === "f1"
+      ? "Elegí un cruce de cierre de la Fase 1 para pintar los puestos que lo juegan."
       : "";
-    if (esqFase === "f2") detail.classList.add("show");
+    if (esqFase === "f1") detail.classList.add("show");
   }
 
   const hotSlots = new Set((cruce && cruce.slots) || []);
@@ -1578,14 +1853,14 @@ function paintEsquema() {
 
   document.querySelectorAll(".esq-bloque").forEach(el => {
     const niv = el.dataset.nivel;
-    const dim = esqFase === "f2" && cruce && !hotNiveles.has(niv);
+    const dim = esqFase === "f1" && cruce && !hotNiveles.has(niv);
     el.classList.toggle("dim", !!dim);
-    el.classList.toggle("hot", !!(esqFase === "f2" && cruce && hotNiveles.has(niv)));
+    el.classList.toggle("hot", !!(esqFase === "f1" && cruce && hotNiveles.has(niv)));
   });
 
   document.querySelectorAll(".esq-slot").forEach(el => {
     const id = el.dataset.slot;
-    const on = esqFase === "f2" && hotSlots.has(id);
+    const on = esqFase === "f1" && hotSlots.has(id);
     el.classList.toggle("on", on);
     el.classList.toggle("pulse", on);
   });
@@ -1597,7 +1872,7 @@ function paintEsquema() {
     if (!bloque) return;
     const slot = slotFor(bloque, ord, li.dataset.zd === "1", hotSlots);
     if (!slot) return;
-    if (esqFase === "f2" && cruce && hotSlots.has(slot.id)) {
+    if (esqFase === "f1" && cruce && hotSlots.has(slot.id)) {
       li.classList.add("hi-" + (slot.stake || slot.cls || "continua"));
     }
   });
@@ -1611,10 +1886,10 @@ function paintEsquema() {
       const ord = Number(chip.dataset.ord);
       const slot = slotFor(bloque, ord, false, hotSlots);
       if (!slot) return;
-      if (esqFase === "f1") {
+      if (esqFase === "f1" && !cruce) {
         chip.classList.add("on-" + (slot.cls || "mid"));
         chip.title = `${ord}º · ${slot.destino || ""}`;
-      } else if (cruce && hotSlots.has(slot.id)) {
+      } else if (esqFase === "f1" && cruce && hotSlots.has(slot.id)) {
         chip.classList.add("on-" + (slot.stake || slot.cls || "continua"));
         chip.title = `${ord}º · ${stakeLabel(slot.stake) || slot.destino || ""}`;
       } else {
@@ -1622,6 +1897,57 @@ function paintEsquema() {
       }
     });
   });
+}
+
+const MESES_ES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+
+function fmtDM(iso) {
+  const p = iso.split("-");
+  return `${Number(p[2])}/${Number(p[1])}`;
+}
+
+function renderCalendario(esq) {
+  const host = document.getElementById("esq-cal");
+  if (!host) return;
+  const cal = esq.calendario;
+  if (!cal) { host.innerHTML = ""; return; }
+  const fase = esqFase === "f2" ? cal.fase2 : cal.fase1;
+  const fmts = (fase.formatos || []).map(f => `
+    <div class="cal-fmt">
+      <h4><span class="tag ${tagClass(f.nivel === "CIERRE" ? "X" : f.nivel)}">${esc(f.titulo)}</span></h4>
+      <ul>${(f.items || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+    </div>`).join("");
+  let mesActual = -1;
+  const rows = (fase.eventos || []).map(e => {
+    const m = Number(e.fecha.split("-")[1]) - 1;
+    let pre = "";
+    if (m !== mesActual) {
+      mesActual = m;
+      pre = `<tr class="cal-mes"><td colspan="3">${esc(MESES_ES[m])} 2027</td></tr>`;
+    }
+    const fechaTxt = e.hasta
+      ? `${esc(e.dia)} ${fmtDM(e.fecha)} al ${esc(e.dia_hasta)} ${fmtDM(e.hasta)}`
+      : `${esc(e.dia)} ${fmtDM(e.fecha)}`;
+    const det = e.detalle ? `<br><span class="cal-n">${esc(e.detalle)}</span>` : "";
+    return pre + `<tr class="t-${esc(e.tipo)}">
+      <td class="cal-d">${fechaTxt}</td>
+      <td class="cal-t">${esc(e.titulo)}${det}</td>
+      <td class="cal-n">${esc(e.niveles || "")}</td>
+    </tr>`;
+  }).join("");
+  host.innerHTML = `
+    <div class="cal-head">
+      <h3>${esc(fase.titulo)}</h3>
+      <p>${esc(fase.lead)}</p>
+    </div>
+    <div class="cal-formatos">${fmts}</div>
+    <div class="cal-wrap">
+      <table class="cal-table">
+        <thead><tr><th>Fecha</th><th>Qué se juega</th><th>Niveles</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <p class="cal-nota">${esc(cal.nota || "")}</p>`;
 }
 
 function renderPlayoffs(esq) {
@@ -1636,7 +1962,7 @@ function renderPlayoffs(esq) {
     </div>`;
   host.innerHTML = `<div class="po-head">
       <h3>Segunda Fase · Playoffs por nivel</h3>
-      <p>Niveles B, C y D. El desarrollo de la fase regular de la Segunda Fase está pendiente: ella define a los 4 mejores de cada región que ingresan a estos cuadros.</p>
+      <p>Niveles B, C y D. Los 4 mejores de cada región de la fase regular (6/8 al 22/10) ingresan a estos cuadros, que se juegan del 27/10 al 19/11.</p>
     </div>` + cuadros.map(c => `
     <div class="po-card">
       <h4><span class="tag ${tagClass(c.nivel)}">Nivel ${esc(c.nivel)}</span> ${esc(c.titulo)}</h4>
@@ -1671,8 +1997,7 @@ function renderEsquema() {
   tabs.querySelectorAll(".fase-tab").forEach(btn => {
     btn.addEventListener("click", () => {
       esqFase = btn.dataset.fase;
-      if (esqFase === "f1") esqCruce = null;
-      else if (!esqCruce && (esq.cruces || []).length) esqCruce = esq.cruces[0].id;
+      if (esqFase === "f2") esqCruce = null;
       paintEsquema();
     });
   });
@@ -1699,10 +2024,9 @@ function renderEsquema() {
   }).join("");
   crucesHost.querySelectorAll(".esq-cruce").forEach(btn => {
     btn.addEventListener("click", () => {
-      esqFase = "f2";
-      esqCruce = btn.dataset.cruce;
+      esqFase = "f1";
+      esqCruce = (esqCruce === btn.dataset.cruce) ? null : btn.dataset.cruce;
       paintEsquema();
-      document.getElementById("esquema").scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
 
@@ -1760,7 +2084,7 @@ function renderEsquema() {
     el.addEventListener("click", () => {
       const cid = el.dataset.cruce;
       if (cid) {
-        esqFase = "f2";
+        esqFase = "f1";
         esqCruce = cid;
         paintEsquema();
       }
