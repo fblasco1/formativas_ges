@@ -409,6 +409,86 @@ def _fase2_pasos(nivel: str, por_region: dict) -> list:
     return []
 
 
+PLAYOFF_DESTINO = {
+    "B": "Los 2 finalistas de cada región (8 en total) clasifican a Liga Metropolitana 2028.",
+    "C": "Los 2 finalistas de cada región (8 en total) ascienden a Nivel B (propuesta).",
+    "D": "Los 2 finalistas de cada región (8 en total) ascienden a Nivel C (propuesta).",
+}
+
+
+def _playoff_cuadros() -> list:
+    """Cuadros de playoff de la Segunda Fase para los Niveles B, C y D.
+
+    Los 4 mejores de cada región (en D Sur, los 2 mejores de cada subzona) juegan
+    octavos y cuartos (final regional); los 4 campeones regionales, el Final Four.
+    """
+    regs = [("NORTE", "Norte"), ("CENTRO", "Centro"), ("SUR", "Sur"), ("OESTE", "Oeste")]
+    out = []
+    for nivel in ("B", "C", "D"):
+        octavos = []
+        cuartos = []
+        for rid, rn in regs:
+            if nivel == "D" and rid == "SUR":
+                octavos.append({"reg": rn, "l": "1º Subzona 1", "v": "2º Subzona 2"})
+                octavos.append({"reg": rn, "l": "1º Subzona 2", "v": "2º Subzona 1"})
+            else:
+                octavos.append({"reg": rn, "l": f"1º {rn}", "v": f"4º {rn}"})
+                octavos.append({"reg": rn, "l": f"2º {rn}", "v": f"3º {rn}"})
+            cuartos.append(
+                {
+                    "reg": rn,
+                    "l": f"Ganador octavos 1 · {rn}",
+                    "v": f"Ganador octavos 2 · {rn}",
+                    "final_regional": True,
+                }
+            )
+        out.append(
+            {
+                "nivel": nivel,
+                "titulo": f"Playoff Nivel {nivel}",
+                "lead": (
+                    "Los 4 mejores de cada región de la Segunda Fase"
+                    + (" (en Sur, los 2 mejores de cada subzona)" if nivel == "D" else "")
+                    + " juegan octavos y cuartos (final regional); los 4 campeones regionales "
+                    "juegan el Final Four."
+                ),
+                "destino": PLAYOFF_DESTINO[nivel],
+                "rondas": [
+                    {
+                        "id": "octavos",
+                        "nombre": "Octavos de final",
+                        "sub": "Por región · 8 partidos",
+                        "partidos": octavos,
+                    },
+                    {
+                        "id": "cuartos",
+                        "nombre": "Cuartos de final · Final regional",
+                        "sub": "Los 2 equipos de cada final regional son los finalistas",
+                        "partidos": cuartos,
+                    },
+                    {
+                        "id": "semis",
+                        "nombre": "Semifinales · Final Four",
+                        "sub": "Campeones regionales",
+                        "partidos": [
+                            {"reg": "", "l": "Campeón Sur", "v": "Campeón Centro"},
+                            {"reg": "", "l": "Campeón Oeste", "v": "Campeón Norte"},
+                        ],
+                    },
+                    {
+                        "id": "final",
+                        "nombre": "Final",
+                        "sub": "Campeón del nivel",
+                        "partidos": [
+                            {"reg": "", "l": "Ganador semifinal 1", "v": "Ganador semifinal 2"}
+                        ],
+                    },
+                ],
+            }
+        )
+    return out
+
+
 def _grupos_esquema(nivel_ui: dict, *, opcion_id: str) -> list:
     """Arma grupos/zonas/regiones con equipos ordenados para el esquema visual."""
     equipos = list(nivel_ui.get("equipos") or [])
@@ -500,6 +580,7 @@ def _esquema_ui(esquema: dict, niveles_ui: list, *, opcion_id: str) -> dict:
         "fases": esquema.get("fases") or [],
         "cruces": esquema.get("cruces") or [],
         "bloques": bloques,
+        "playoffs": _playoff_cuadros(),
     }
 
 
@@ -978,6 +1059,41 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
     .esq-view-f1 .esq-slot.oculto-f1 { display: none; }
     .esq-view-f2 .esq-grupos-wrap { display: none; }
     #esq-cruces.is-hidden { display: none; }
+    .esq-playoffs { margin-top: 28px; }
+    .esq-playoffs.is-hidden { display: none; }
+    .po-head h3 { font-family: var(--font-display, inherit); margin: 0 0 4px; font-size: 20px; }
+    .po-head p { margin: 0 0 14px; color: var(--muted); font-size: 13.5px; }
+    .po-card {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
+      padding: 16px 18px; margin-bottom: 18px;
+    }
+    .po-card h4 { margin: 0 0 4px; font-size: 16px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .po-lead { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
+    .po-dest {
+      display: inline-block; margin: 0 0 12px; padding: 4px 10px; border-radius: 999px;
+      background: #dcfce7; color: #166534; font-size: 12px; font-weight: 600;
+    }
+    .po-bracket {
+      display: grid; grid-template-columns: repeat(4, minmax(170px, 1fr));
+      gap: 14px; overflow-x: auto; align-items: stretch;
+    }
+    .po-round { display: flex; flex-direction: column; gap: 8px; min-width: 170px; }
+    .po-round > h5 { margin: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #1d4ed8; }
+    .po-round > small { color: var(--muted); font-size: 11px; margin-top: -4px; }
+    .po-matches { display: flex; flex-direction: column; justify-content: space-around; gap: 8px; flex: 1; }
+    .po-match {
+      border: 1px solid var(--line); border-radius: 10px; background: #f8fafc;
+      font-size: 12.5px; overflow: hidden;
+    }
+    .po-match .po-reg {
+      display: block; padding: 2px 8px; font-size: 10.5px; font-weight: 700; letter-spacing: .04em;
+      text-transform: uppercase; background: #e2e8f0; color: #334155;
+    }
+    .po-match.fin-reg-m .po-reg { background: #dcfce7; color: #166534; }
+    .po-match .po-t { display: block; padding: 5px 8px; }
+    .po-match .po-t + .po-t { border-top: 1px dashed var(--line); }
+    .po-note { margin: 10px 0 0; font-size: 12px; color: var(--muted); }
+    @media (max-width: 760px) { .po-bracket { grid-template-columns: repeat(4, 200px); } }
 
     .tag-fin { background: #dcfce7; color: #166534; }
     .fin-metro {
@@ -1209,6 +1325,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
       <div class="esq-cruces" id="esq-cruces"></div>
       <div class="esq-detail" id="esq-detail"></div>
       <div id="esq-host" class="esq-view-f1"></div>
+      <div id="esq-playoffs" class="esq-playoffs is-hidden"></div>
     </div>
   </section>
 
@@ -1422,6 +1539,8 @@ function paintEsquema() {
   host.classList.toggle("esq-view-f2", esqFase === "f2");
   const crucesHost = document.getElementById("esq-cruces");
   crucesHost.classList.toggle("is-hidden", esqFase !== "f2");
+  const poHost = document.getElementById("esq-playoffs");
+  if (poHost) poHost.classList.toggle("is-hidden", esqFase !== "f2");
 
   document.querySelectorAll("#fase-tabs .fase-tab").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.fase === esqFase);
@@ -1505,9 +1624,39 @@ function paintEsquema() {
   });
 }
 
+function renderPlayoffs(esq) {
+  const host = document.getElementById("esq-playoffs");
+  if (!host) return;
+  const cuadros = esq.playoffs || [];
+  if (!cuadros.length) { host.innerHTML = ""; return; }
+  const match = (m, r) => `<div class="po-match ${m.final_regional ? "fin-reg-m" : ""}">
+      ${m.reg ? `<span class="po-reg">${esc(m.reg)}${m.final_regional ? " · final regional" : ""}</span>` : ""}
+      <span class="po-t">${esc(m.l)}</span>
+      <span class="po-t">${esc(m.v)}</span>
+    </div>`;
+  host.innerHTML = `<div class="po-head">
+      <h3>Segunda Fase · Playoffs por nivel</h3>
+      <p>Niveles B, C y D. El desarrollo de la fase regular de la Segunda Fase está pendiente: ella define a los 4 mejores de cada región que ingresan a estos cuadros.</p>
+    </div>` + cuadros.map(c => `
+    <div class="po-card">
+      <h4><span class="tag ${tagClass(c.nivel)}">Nivel ${esc(c.nivel)}</span> ${esc(c.titulo)}</h4>
+      <p class="po-lead">${esc(c.lead)}</p>
+      <span class="po-dest">${esc(c.destino)}</span>
+      <div class="po-bracket">
+        ${(c.rondas || []).map(r => `<div class="po-round">
+          <h5>${esc(r.nombre)}</h5>
+          <small>${esc(r.sub || "")}</small>
+          <div class="po-matches">${(r.partidos || []).map(m => match(m, r)).join("")}</div>
+        </div>`).join("")}
+      </div>
+      <p class="po-note">Cruces del Final Four como en 2026 (Sur–Centro y Oeste–Norte). Formato de las series a definir.</p>
+    </div>`).join("");
+}
+
 function renderEsquema() {
   const op = activeOpt();
   const esq = op.esquema || {};
+  renderPlayoffs(esq);
   document.getElementById("esq-title").textContent = esq.titulo || "Esquema Fase 1 → Fase 2";
   document.getElementById("esq-lead").textContent = esq.resumen || "";
 
