@@ -73,12 +73,12 @@ REGLAS_OPCION2 = {
         "segunda_fase": (
             "Estas series de ascenso y permanencia se juegan al cierre de la Primera Fase "
             "(antes del receso de invierno), porque en la segunda mitad chocarían con los Playoff. "
-            "Segunda Fase (agosto a noviembre): sin duelos de permanencia; Liga Metropolitana – "
+            "Segunda Fase (agosto a diciembre): sin duelos de permanencia; Liga Metropolitana – "
             "Prefederal de 48 equipos y fase regular + Playoff en los Niveles B, C y D."
         ),
     },
     "playoffs": (
-        "Playoffs (Segunda Fase, 27/10 al 19/11): los 4 mejores de cada región de los Niveles "
+        "Playoffs (Segunda Fase, noviembre y diciembre; cada llave en una semana: lunes y miércoles, viernes si hace falta): los 4 mejores de cada región de los Niveles "
         "B, C y D juegan octavos, cuartos (final regional) y Final Four; los 2 finalistas de "
         "cada región ascienden de nivel."
     ),
