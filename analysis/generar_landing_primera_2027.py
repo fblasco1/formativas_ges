@@ -1293,6 +1293,21 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
     .fase-tab .ft-t { display: block; font-family: Outfit, sans-serif; font-size: 1.15rem; margin: 2px 0 4px; }
     .fase-tab .ft-h { margin: 0; color: var(--muted); font-size: 13px; }
     .fase-tab ul { margin: 8px 0 0; padding-left: 1.1rem; color: var(--muted); font-size: 12px; }
+    .nivel-pills {
+      display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 14px;
+    }
+    .nivel-pill {
+      border: 1px solid var(--line); background: var(--paper); border-radius: 999px;
+      padding: 8px 16px; font-size: 14px; font-weight: 600; cursor: pointer; color: #334155;
+      transition: border-color .15s, box-shadow .15s;
+    }
+    .nivel-pill:hover { border-color: #99f6e4; }
+    .nivel-pill.active {
+      border-color: var(--brand); color: var(--brand); background: #f0fdfa;
+      box-shadow: 0 0 0 3px rgba(15,118,110,.12);
+    }
+    .nivel-pill.hot::after { content: " ●"; color: #ea580c; font-size: 10px; vertical-align: middle; }
+    .esq-bloque.nv-hide, .po-card.nv-hide { display: none; }
     .esq-legend {
       display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px;
     }
@@ -1754,6 +1769,7 @@ _HTML_TEMPLATE = """<!DOCTYPE html>
       </div>
       <div class="esq-cruces" id="esq-cruces"></div>
       <div class="esq-detail" id="esq-detail"></div>
+      <div class="nivel-pills" id="esq-nivel-tabs" role="tablist" aria-label="Niveles"></div>
       <div id="esq-host" class="esq-view-f1"></div>
       <div id="esq-playoffs" class="esq-playoffs is-hidden"></div>
       <div id="esq-cal" class="cal-panel"></div>
@@ -1929,6 +1945,7 @@ function renderFlow() {
 
 let esqFase = "f1";
 let esqCruce = null;
+let esqNivel = "METRO";
 
 function stakeLabel(s) {
   if (s === "ascenso") return "Por ASCENSO";
@@ -2008,6 +2025,27 @@ function paintEsquema() {
     (b.puestos || []).forEach(p => {
       if (hotSlots.has(p.id)) hotNiveles.add(b.nivel);
     });
+  });
+
+  if (esqFase === "f1" && cruce && hotNiveles.size && esqNivel !== "ALL" && !hotNiveles.has(esqNivel)) {
+    esqNivel = Array.from(hotNiveles)[0];
+  }
+  const tabsHost = document.getElementById("esq-nivel-tabs");
+  if (tabsHost) {
+    const items = (esq.bloques || []).map(b => ({ id: b.nivel, label: b.titulo }))
+      .concat([{ id: "ALL", label: "Todos" }]);
+    tabsHost.innerHTML = items.map(it => `
+      <button type="button" role="tab" class="nivel-pill ${it.id === esqNivel ? "active" : ""} ${esqFase === "f1" && cruce && hotNiveles.has(it.id) ? "hot" : ""}"
+              data-nivel="${esc(it.id)}">${esc(it.label)}</button>`).join("");
+    tabsHost.querySelectorAll(".nivel-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        esqNivel = btn.dataset.nivel;
+        paintEsquema();
+      });
+    });
+  }
+  document.querySelectorAll(".esq-bloque, .po-card").forEach(el => {
+    el.classList.toggle("nv-hide", esqNivel !== "ALL" && el.dataset.nivel !== esqNivel);
   });
 
   document.querySelectorAll(".esq-bloque").forEach(el => {
@@ -2123,7 +2161,7 @@ function renderPlayoffs(esq) {
       <h3>Segunda Fase · Playoffs por nivel</h3>
       <p>Liga Metropolitana – Prefederal y Niveles B, C y D. Cada llave se juega en una semana (lunes y miércoles; viernes si hace falta). Niveles B, C y D: 15/11 al 10/12. Liga Metropolitana: Play In 12/11, llaves del 15/11 al 10/12 y Superfinal el 15/12.</p>
     </div>` + cuadros.map(c => `
-    <div class="po-card">
+    <div class="po-card" data-nivel="${esc(c.nivel)}">
       <h4><span class="tag ${tagClass(c.nivel)}">${c.nivel === "METRO" ? "Liga Metropolitana" : "Nivel " + esc(c.nivel)}</span> ${esc(c.titulo)}</h4>
       <p class="po-lead">${esc(c.lead)}</p>
       <span class="po-dest">${esc(c.destino)}</span>
