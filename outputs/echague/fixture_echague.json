@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "febamba_ges",
-  "generated_at": "2026-12-27T14:21:02-03:00",
+  "generated_at": "2026-12-27T23:47:01-03:00",
   "club": "PEDRO ECHAGUE",
   "partidos": [
     {
@@ -4682,19 +4682,6 @@
       "localia": "Local",
       "direccion": "Portela 836, CABA (CP 1406)",
       "resultado": "52-38",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
-      "external_id": "3EIzjwJvvp7wBtRIt3utdg",
-      "fecha": "2026-08-23",
-      "hora": "0:00",
-      "tira": "—",
-      "categoria": "U13 Fem",
-      "rival": "HURACAN DE SAN JUSTO",
-      "localia": "Visitante",
-      "direccion": "Dr Ignacio Arieta 2967, CP 1754",
-      "resultado": "",
       "espacio": null
     },
     {
