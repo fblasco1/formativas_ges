@@ -1,7 +1,7 @@
 {
   "version": 1,
   "source": "febamba_ges",
-  "generated_at": "2026-12-27T23:47:01-03:00",
+  "generated_at": "2026-12-28T18:28:08-03:00",
   "club": "PEDRO ECHAGUE",
   "partidos": [
     {
@@ -4725,19 +4725,6 @@
     },
     {
       "source": "febamba_ges",
-      "external_id": "dELTgzRjadVOICU6ikLo4g",
-      "fecha": "2026-08-23",
-      "hora": "21:00",
-      "tira": "A",
-      "categoria": "Liga Metro",
-      "rival": "JOSE HERNANDEZ",
-      "localia": "Visitante",
-      "direccion": "Bragado 5950, CP 1440",
-      "resultado": "77-78",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
       "external_id": "9kWdLCAfvDZqKYYMcx1E4A",
       "fecha": "2026-08-25",
       "hora": "18:30",
@@ -4760,19 +4747,6 @@
       "localia": "Local",
       "direccion": "Portela 836, CABA (CP 1406)",
       "resultado": "81-68",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
-      "external_id": "bEd9aDeLU5Fu_TGx6m5YfQ",
-      "fecha": "2026-08-28",
-      "hora": "21:15",
-      "tira": "A",
-      "categoria": "Liga Metro",
-      "rival": "CLUB SPORTIVO ESCOBAR LM",
-      "localia": "Local",
-      "direccion": "Portela 836, CABA (CP 1406)",
-      "resultado": "72-83",
       "espacio": null
     },
     {
@@ -5037,19 +5011,6 @@
     },
     {
       "source": "febamba_ges",
-      "external_id": "GHz0DrmIE_sUhMKbDFBh_w",
-      "fecha": "2026-08-30",
-      "hora": "21:00",
-      "tira": "A",
-      "categoria": "Liga Metro",
-      "rival": "CLUB ATLETICO PILAR",
-      "localia": "Visitante",
-      "direccion": "ITUZAINGO 759, CP 2800",
-      "resultado": "59-69",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
       "external_id": "W8pGKGGMopotVqq8PQoMqQ",
       "fecha": "2026-08-31",
       "hora": "21:00",
@@ -5085,19 +5046,6 @@
       "localia": "Local",
       "direccion": "Portela 836, CABA (CP 1406)",
       "resultado": "20-0",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
-      "external_id": "2NhcAQEUH0oMywZf4s1KTQ",
-      "fecha": "2026-09-02",
-      "hora": "20:15",
-      "tira": "A",
-      "categoria": "Liga Metro",
-      "rival": "CLUB EL TALAR",
-      "localia": "Local",
-      "direccion": "Portela 836, CABA (CP 1406)",
-      "resultado": "70-98",
       "espacio": null
     },
     {
@@ -5219,19 +5167,6 @@
     },
     {
       "source": "febamba_ges",
-      "external_id": "DWF292TrH2UYhGfFi8nxlA",
-      "fecha": "2026-09-06",
-      "hora": "21:00",
-      "tira": "A",
-      "categoria": "Liga Metro",
-      "rival": "CLUB ITALIANO",
-      "localia": "Visitante",
-      "direccion": "Av Rivadavia 4731, CP 1424",
-      "resultado": "69-53",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
       "external_id": "akbHNkDH8pppXRdlpADaUg",
       "fecha": "2026-09-07",
       "hora": "20:00",
@@ -5254,19 +5189,6 @@
       "localia": "Local",
       "direccion": "Portela 836, CABA (CP 1406)",
       "resultado": "58-56",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
-      "external_id": "YmKcy7BN_Nc4CII6DBD1KA",
-      "fecha": "2026-09-11",
-      "hora": "20:45",
-      "tira": "A",
-      "categoria": "Liga Metro",
-      "rival": "CLUB NAUTICO BUCHARDO",
-      "localia": "Local",
-      "direccion": "Portela 836, CABA (CP 1406)",
-      "resultado": "78-63",
       "espacio": null
     },
     {
@@ -5436,45 +5358,6 @@
       "localia": "Local",
       "direccion": "Portela 836, CABA (CP 1406)",
       "resultado": "41-65",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
-      "external_id": "67qAWJjbjeJFLoPFNx1w-w",
-      "fecha": "2026-09-13",
-      "hora": "21:00",
-      "tira": "A",
-      "categoria": "Liga Metro",
-      "rival": "IMPERIO JRS",
-      "localia": "Visitante",
-      "direccion": "",
-      "resultado": "77-62",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
-      "external_id": "gpqsczr39gYJHjsIZO_O7w",
-      "fecha": "2026-09-16",
-      "hora": "21:00",
-      "tira": "A",
-      "categoria": "Liga Metro",
-      "rival": "CLUB SOCIAL y DEPORTIVO PRESIDENTE DERQUI",
-      "localia": "Local",
-      "direccion": "Portela 836, CABA (CP 1406)",
-      "resultado": "69-75",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
-      "external_id": "yMVfCA4FNgNbqjQvka-Lxg",
-      "fecha": "2026-09-18",
-      "hora": "20:45",
-      "tira": "A",
-      "categoria": "Liga Metro",
-      "rival": "CLUB DEPORTIVO y SOCIAL COLEGIALES",
-      "localia": "Local",
-      "direccion": "Portela 836, CABA (CP 1406)",
-      "resultado": "73-71",
       "espacio": null
     },
     {
@@ -5713,19 +5596,6 @@
     },
     {
       "source": "febamba_ges",
-      "external_id": "Y70-zO_g8IDDnn98fANRGQ",
-      "fecha": "2026-09-20",
-      "hora": "21:00",
-      "tira": "A",
-      "categoria": "Liga Metro",
-      "rival": "CLUB SOCIAL y DEPORTIVO PINOCHO",
-      "localia": "Visitante",
-      "direccion": "Manuela Pedraza 5139, CP 1431",
-      "resultado": "75-71",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
       "external_id": "r-oR3g5e8Bi9JVxm_BppEg",
       "fecha": "2026-09-21",
       "hora": "21:00",
@@ -5748,19 +5618,6 @@
       "localia": "Local",
       "direccion": "Portela 836, CABA (CP 1406)",
       "resultado": "56-62",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
-      "external_id": "pMIRm_wBQdt4WpAoMSaVyg",
-      "fecha": "2026-09-25",
-      "hora": "21:00",
-      "tira": "A",
-      "categoria": "Liga Metro",
-      "rival": "CLUB ATLETICO 3 DE FEBRERO",
-      "localia": "Local",
-      "direccion": "Portela 836, CABA (CP 1406)",
-      "resultado": "68-85",
       "espacio": null
     },
     {
@@ -6012,19 +5869,6 @@
     },
     {
       "source": "febamba_ges",
-      "external_id": "64s90o8h0FZc6IxXEaPgUQ",
-      "fecha": "2026-09-27",
-      "hora": "21:00",
-      "tira": "A",
-      "categoria": "Liga Metro",
-      "rival": "JOSE HERNANDEZ",
-      "localia": "Local",
-      "direccion": "Portela 836, CABA (CP 1406)",
-      "resultado": "84-74",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
       "external_id": "1MC1jdXBLr6PWT_2eiVhZQ",
       "fecha": "2026-09-28",
       "hora": "21:45",
@@ -6034,19 +5878,6 @@
       "localia": "Visitante",
       "direccion": "manual",
       "resultado": "67-61",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
-      "external_id": "a0ybvdKWmu363Ws7MX-pdg",
-      "fecha": "2026-09-30",
-      "hora": "21:00",
-      "tira": "A",
-      "categoria": "Liga Metro",
-      "rival": "CLUB DEPORTIVO y SOCIAL COLEGIALES",
-      "localia": "Visitante",
-      "direccion": "Teodoro Garcia 2860, CP 1426",
-      "resultado": "70-61",
       "espacio": null
     },
     {
@@ -6311,19 +6142,6 @@
     },
     {
       "source": "febamba_ges",
-      "external_id": "gWY_ozO9XUxw6_h0W1ZbLw",
-      "fecha": "2026-10-09",
-      "hora": "21:00",
-      "tira": "A",
-      "categoria": "Liga Metro",
-      "rival": "CLUB SPORTIVO ESCOBAR LM",
-      "localia": "Visitante",
-      "direccion": "COLON 533, CP 1625",
-      "resultado": "77-84",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
       "external_id": "iG6-ABM0H4V0uHx0PxFFQw",
       "fecha": "2026-10-11",
       "hora": "18:00",
@@ -6350,19 +6168,6 @@
     },
     {
       "source": "febamba_ges",
-      "external_id": "HqSd9uR7DgReo15Oevo04w",
-      "fecha": "2026-10-11",
-      "hora": "21:00",
-      "tira": "A",
-      "categoria": "Liga Metro",
-      "rival": "CLUB ATLETICO PILAR",
-      "localia": "Local",
-      "direccion": "Portela 836, CABA (CP 1406)",
-      "resultado": "66-67",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
       "external_id": "WaR35bc-4JWx77GMGHYslg",
       "fecha": "2026-10-12",
       "hora": "20:30",
@@ -6372,19 +6177,6 @@
       "localia": "Visitante",
       "direccion": "",
       "resultado": "42-92",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
-      "external_id": "fwt6JxfSu5_0pLqUtdywlA",
-      "fecha": "2026-10-14",
-      "hora": "21:00",
-      "tira": "A",
-      "categoria": "Liga Metro",
-      "rival": "CLUB EL TALAR",
-      "localia": "Visitante",
-      "direccion": "Nueva York 2944, CP 1419",
-      "resultado": "66-83",
       "espacio": null
     },
     {
@@ -6493,19 +6285,6 @@
     },
     {
       "source": "febamba_ges",
-      "external_id": "GfMo8UPyXWB97MVaATSnfw",
-      "fecha": "2026-10-18",
-      "hora": "21:00",
-      "tira": "A",
-      "categoria": "Liga Metro",
-      "rival": "CLUB ITALIANO",
-      "localia": "Local",
-      "direccion": "Portela 836, CABA (CP 1406)",
-      "resultado": "76-49",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
       "external_id": "4gQ_UL-xpNgA2sP7_evp1g",
       "fecha": "2026-10-21",
       "hora": "22:00",
@@ -6515,19 +6294,6 @@
       "localia": "Visitante",
       "direccion": "manual",
       "resultado": "85-81",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
-      "external_id": "O0CfgMYU6BCiIajZLM-4Gw",
-      "fecha": "2026-10-23",
-      "hora": "21:15",
-      "tira": "A",
-      "categoria": "Liga Metro",
-      "rival": "CLUB NAUTICO BUCHARDO",
-      "localia": "Visitante",
-      "direccion": "Comodoro Rivadavia 1250",
-      "resultado": "75-66",
       "espacio": null
     },
     {
@@ -6753,32 +6519,6 @@
     },
     {
       "source": "febamba_ges",
-      "external_id": "ggBWaK-zeaai9oXObgBWLg",
-      "fecha": "2026-10-25",
-      "hora": "21:00",
-      "tira": "A",
-      "categoria": "Liga Metro",
-      "rival": "IMPERIO JRS",
-      "localia": "Local",
-      "direccion": "Portela 836, CABA (CP 1406)",
-      "resultado": "74-70",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
-      "external_id": "A5t-VJsWKMR7igWYH_hgig",
-      "fecha": "2026-10-28",
-      "hora": "21:00",
-      "tira": "A",
-      "categoria": "Liga Metro",
-      "rival": "CLUB SOCIAL y DEPORTIVO PRESIDENTE DERQUI",
-      "localia": "Visitante",
-      "direccion": "Dorrego 866, CP 1635",
-      "resultado": "71-95",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
       "external_id": "5uzp62LdNSesnSj_7fBdVQ",
       "fecha": "2026-10-30",
       "hora": "21:30",
@@ -7000,19 +6740,6 @@
     },
     {
       "source": "febamba_ges",
-      "external_id": "eC9fNQSCWHDCP4IjgBQ6LQ",
-      "fecha": "2026-11-04",
-      "hora": "21:00",
-      "tira": "A",
-      "categoria": "Liga Metro",
-      "rival": "CLUB ATLETICO 3 DE FEBRERO",
-      "localia": "Visitante",
-      "direccion": "Islas Malvinas 2681, CP 1702",
-      "resultado": "55-84",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
       "external_id": "CNnn9tVa5o_61y1YV9Z-IQ",
       "fecha": "2026-11-04",
       "hora": "21:30",
@@ -7022,19 +6749,6 @@
       "localia": "Local",
       "direccion": "Portela 836, CABA (CP 1406)",
       "resultado": "65-36",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
-      "external_id": "KCOAm1ktleD7PWkWKGgS2Q",
-      "fecha": "2026-11-06",
-      "hora": "21:00",
-      "tira": "A",
-      "categoria": "Liga Metro",
-      "rival": "CLUB SOCIAL y DEPORTIVO PINOCHO",
-      "localia": "Local",
-      "direccion": "Portela 836, CABA (CP 1406)",
-      "resultado": "66-74",
       "espacio": null
     },
     {
@@ -7130,19 +6844,6 @@
     },
     {
       "source": "febamba_ges",
-      "external_id": "r_3RIsPnbmMEhzNhP-eL4w",
-      "fecha": "2026-11-12",
-      "hora": "21:00",
-      "tira": "A",
-      "categoria": "Liga Metro",
-      "rival": "CLUB DEPORTIVO y SOCIAL COLEGIALES",
-      "localia": "Local",
-      "direccion": "Portela 836, CABA (CP 1406)",
-      "resultado": "73-71",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
       "external_id": "2XYVKNDPToehUf0F5-omuA",
       "fecha": "2026-11-14",
       "hora": "9:30",
@@ -7217,19 +6918,6 @@
       "localia": "Local",
       "direccion": "Portela 836, CABA (CP 1406)",
       "resultado": "30-39",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
-      "external_id": "phkwkz3kTQ5EYBhPYCksJQ",
-      "fecha": "2026-11-14",
-      "hora": "21:30",
-      "tira": "A",
-      "categoria": "Liga Metro",
-      "rival": "CLUB ATLETICO CAZA y PESCA",
-      "localia": "Visitante",
-      "direccion": "Balbastro Y Ruta 202, CP 1611",
-      "resultado": "52-97",
       "espacio": null
     },
     {
@@ -7321,19 +7009,6 @@
       "localia": "Visitante",
       "direccion": "",
       "resultado": "43-79",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
-      "external_id": "rwPj9rH3jb20tMYpCAc_aQ",
-      "fecha": "2026-11-16",
-      "hora": "21:30",
-      "tira": "A",
-      "categoria": "Liga Metro",
-      "rival": "CLUB ATLETICO CAZA y PESCA",
-      "localia": "Local",
-      "direccion": "Portela 836, CABA (CP 1406)",
-      "resultado": "66-91",
       "espacio": null
     },
     {
@@ -7464,19 +7139,6 @@
       "localia": "Visitante",
       "direccion": "manual",
       "resultado": "49-41",
-      "espacio": null
-    },
-    {
-      "source": "febamba_ges",
-      "external_id": "SOtTRpWoftfrT1j0UsGajQ",
-      "fecha": "2026-11-23",
-      "hora": "21:30",
-      "tira": "A",
-      "categoria": "Liga Metro",
-      "rival": "CLUB SAN FERNANDO",
-      "localia": "Visitante",
-      "direccion": "Sarmiento Y Escalada S/N, CP 1646",
-      "resultado": "74-82",
       "espacio": null
     },
     {
